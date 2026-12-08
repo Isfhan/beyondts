@@ -8,9 +8,8 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { COMPLETED_KEY, LEGACY_COMPLETED_KEY } from "@/lib/profile-storage";
 
-const STORAGE_KEY = "beyondts:completed:v1";
-const LEGACY_STORAGE_KEY = "typebridge:completed:v1";
 const EMPTY: string[] = [];
 
 let snapshot: string[] = EMPTY;
@@ -23,10 +22,9 @@ function parse(value: string | null): string[] {
   try {
     const parsed: unknown = JSON.parse(value);
     if (!Array.isArray(parsed)) return EMPTY;
-    const unique = Array.from(
+    return Array.from(
       new Set(parsed.filter((item): item is string => typeof item === "string")),
     );
-    return unique;
   } catch {
     return EMPTY;
   }
@@ -34,11 +32,12 @@ function parse(value: string | null): string[] {
 
 function getSnapshot(): string[] {
   if (typeof window === "undefined") return EMPTY;
+
   let raw: string | null = null;
   try {
     raw =
-      window.localStorage.getItem(STORAGE_KEY) ??
-      window.localStorage.getItem(LEGACY_STORAGE_KEY);
+      window.localStorage.getItem(COMPLETED_KEY) ??
+      window.localStorage.getItem(LEGACY_COMPLETED_KEY);
   } catch {
     return snapshot;
   }
@@ -60,8 +59,8 @@ function subscribe(listener: () => void) {
 
   function onStorage(event: StorageEvent) {
     if (
-      event.key === STORAGE_KEY ||
-      event.key === LEGACY_STORAGE_KEY ||
+      event.key === COMPLETED_KEY ||
+      event.key === LEGACY_COMPLETED_KEY ||
       event.key === null
     ) {
       lastRaw = null;
@@ -87,7 +86,7 @@ function writeCompleted(next: string[]) {
   hasLoaded = true;
 
   try {
-    window.localStorage.setItem(STORAGE_KEY, lastRaw);
+    window.localStorage.setItem(COMPLETED_KEY, lastRaw);
   } catch {
     // Storage can be unavailable in private modes; progress stays in memory.
   }
@@ -126,8 +125,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   const toggleLesson = useCallback((slug: string) => {
     const current = getSnapshot();
+    const removing = current.includes(slug);
     writeCompleted(
-      current.includes(slug) ? current.filter((item) => item !== slug) : [...current, slug],
+      removing ? current.filter((item) => item !== slug) : [...current, slug],
     );
   }, []);
 
@@ -143,8 +143,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     lastRaw = null;
     hasLoaded = true;
     try {
-      window.localStorage.removeItem(STORAGE_KEY);
-      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+      window.localStorage.removeItem(COMPLETED_KEY);
+      window.localStorage.removeItem(LEGACY_COMPLETED_KEY);
     } catch {
       // Ignore storage failures.
     }

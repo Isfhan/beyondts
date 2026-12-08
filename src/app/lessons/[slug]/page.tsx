@@ -291,7 +291,7 @@ export default async function LessonPage({
                 This exercise is small on purpose.
               </p>
               <div className="mt-6">
-                <ExerciseCard exercise={lesson.exercise} />
+                <ExerciseCard exercise={lesson.exercise} lessonSlug={lesson.slug} />
               </div>
             </section>
 
@@ -306,7 +306,7 @@ export default async function LessonPage({
                 before it becomes a compiler error.
               </p>
               <div className="mt-6">
-                <Quiz questions={lesson.quiz} />
+                <Quiz questions={lesson.quiz} lessonSlug={lesson.slug} />
               </div>
             </section>
 

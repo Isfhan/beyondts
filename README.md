@@ -60,7 +60,7 @@ BeyondTS is a side-by-side learning app for experienced TypeScript developers. E
   - previous/next navigation, mark-complete and course progress.
 - Responsive layouts: three code columns on desktop, language tabs on tablet and mobile.
 - Light and dark themes that follow the system by default.
-- Progress persisted in `localStorage`.
+- Progress, quiz answers, exercise notes and learning focus saved in `localStorage`, with a downloadable profile file to move progress between devices.
 
 ## Stack
 
@@ -170,13 +170,20 @@ The validator must be run in an environment with Go installed. Rust validation n
 
 ## Progress storage
 
-`src/components/progress-provider.tsx` wraps `localStorage` behind a small external store and a React context. Components only use:
+All learner data lives in this browser's `localStorage`. There are no accounts and no server-side storage.
 
-```ts
-useProgress();
-```
+- `src/components/progress-provider.tsx` wraps completed lessons behind a small external store and a React context. Components only use `useProgress()`.
+- `src/lib/profile-storage.ts` owns the storage keys, the profile file format, and validation for imports.
+- `src/lib/use-local-storage.ts` lets quiz answers, exercise notes, and learning focus update live when they change.
 
-That boundary is intentional. Replacing browser storage with an authenticated API later should not require changes to the lesson UI. The storage key is `beyondts:completed:v1`.
+Stored keys:
+
+- `beyondts:completed:v1`: completed lesson slugs
+- `beyondts:focus:v1`: `both`, `go`, or `rust`
+- `beyondts:quiz:<lesson-slug>`: quiz answers
+- `beyondts:exercise:<lesson-slug>`: exercise notes and done state
+
+The dashboard's **Your profile** card downloads these as a `beyondts-profile-YYYY-MM-DD.json` file and imports one, replacing the progress in the current browser. Import validates the file before writing anything.
 
 ## Project layout
 
@@ -214,7 +221,7 @@ scripts/
 
 ## Roadmap ready points
 
-- Accounts and synced progress: replace the progress store with a server-backed adapter.
+- Accounts and synced progress: replace the browser storage adapter in `profile-storage.ts` with a server-backed one.
 - Interactive playgrounds: each `CodeSample` is already isolated and has a known expected output.
 - AI explanations: lesson content is structured by concept, language and section, not embedded in JSX.
 - More lessons: the 26 planned lessons are already represented in the curriculum catalog.

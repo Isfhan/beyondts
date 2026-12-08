@@ -9,18 +9,31 @@ import {
   Clock,
   RotateCcw,
   Sparkles,
+  Target,
 } from "lucide-react";
 import { availableLessons, courseStats, modulesWithLessons } from "@/content/catalog";
 import { useProgress } from "@/components/progress-provider";
+import { ProfileBackup } from "@/components/dashboard/profile-backup";
 import { ContinueLearningButton } from "@/components/continue-learning-button";
 import { LanguageMark } from "@/components/language-mark";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { ProgressBar, ProgressRing } from "@/components/ui/progress";
+import {
+  FOCUS_KEY,
+  parseLearningFocus,
+  type LearningFocus,
+} from "@/lib/profile-storage";
+import { useLocalStorageValue, writeLocalStorage } from "@/lib/use-local-storage";
 import { cn } from "@/lib/utils";
 
 export function DashboardContent() {
   const { completed, hydrated, isComplete, resetProgress } = useProgress();
+  const focusLanguage = parseLearningFocus(useLocalStorageValue(FOCUS_KEY));
+
+  function handleFocusChange(next: LearningFocus) {
+    writeLocalStorage(FOCUS_KEY, next);
+  }
 
   const completedAvailable = availableLessons.filter((lesson) => completed.includes(lesson.slug));
   const percent = availableLessons.length
@@ -35,7 +48,7 @@ export function DashboardContent() {
   );
 
   function handleReset() {
-    if (window.confirm("Reset all lesson progress stored in this browser?")) {
+    if (window.confirm("Reset all lesson progress?")) {
       resetProgress();
     }
   }
@@ -54,8 +67,8 @@ export function DashboardContent() {
             </h1>
             <p className="mt-3 max-w-xl text-[16px] leading-7 text-muted-foreground">
               {completedAvailable.length > 0
-                ? "Pick up where you stopped. Your completed lessons are marked across the course."
-                : "Pick a concept, compare the three versions, and see what actually changes."}
+                ? "Pick up where you stopped. Your completed lessons are saved across the course."
+                : "Pick one concept, compare Go and Rust side by side, and learn faster."}
             </p>
           </div>
           <Link
@@ -75,19 +88,19 @@ export function DashboardContent() {
               Overall progress
             </p>
             <span className="inline-flex items-center gap-1.5 text-[11.5px] text-muted-foreground">
-              <span className="size-1.5 rounded-full bg-[var(--brand)]" aria-hidden="true" />
-              Saved locally
+              <span className="size-1.5 rounded-full bg-[var(--success)]" aria-hidden="true" />
+              Saved in this browser
             </span>
           </div>
 
           <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-7">
-            <ProgressRing value={hydrated ? percent : 0} size={116} strokeWidth={7}>
-              <div className="text-center">
-                <span className="block text-[26px] font-semibold leading-none tracking-[-0.045em]">
-                  {hydrated ? Math.round(percent) : "–"}
+            <ProgressRing value={hydrated ? percent : 0} size={120} strokeWidth={7}>
+              <div className="flex flex-col items-center justify-center text-center">
+                <span className="inline-flex items-baseline gap-0.5 text-[26px] font-semibold leading-none tracking-[-0.04em]">
+                  <span>{hydrated ? Math.round(percent) : "–"}</span>
                   <span className="text-[13px] font-medium text-muted-foreground">%</span>
                 </span>
-                <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
+                <span className="mt-2 block font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted-foreground">
                   complete
                 </span>
               </div>
@@ -95,12 +108,12 @@ export function DashboardContent() {
 
             <div className="min-w-0 flex-1">
               <h2 className="text-[23px] font-semibold tracking-[-0.03em]">
-                {hydrated ? completedAvailable.length : "–"} of {availableLessons.length} available
-                lessons completed
+                {hydrated ? completedAvailable.length : "–"} of {availableLessons.length} lessons
+                completed
               </h2>
               <p className="mt-1.5 text-[14px] leading-6 text-muted-foreground">
                 {allComplete
-                  ? "You have completed every available lesson. Revisit the comparisons or wait for the next module."
+                  ? "You completed every lesson! Revisit any comparison whenever you like."
                   : "Mark lessons complete as you go. You can undo this anytime."}
               </p>
               <div className="mt-5">
@@ -120,11 +133,7 @@ export function DashboardContent() {
               value={hydrated ? availableLessons.length - completedAvailable.length : "–"}
               suffix="ready"
             />
-            <MiniStat
-              label="Path"
-              value={courseStats.totalLessons}
-              suffix="lessons"
-            />
+            <MiniStat label="Path" value={courseStats.totalLessons} suffix="lessons" />
           </div>
         </section>
 
@@ -304,22 +313,53 @@ export function DashboardContent() {
             )}
           </div>
 
-          <div className="mt-3 rounded-2xl border border-dashed border-border-strong bg-card/40 p-4">
-            <p className="text-[12px] leading-5 text-muted-foreground">
-              Your progress lives in this browser for now. Accounts and synced progress are part of
-              the roadmap.
-            </p>
-            {completedAvailable.length > 0 ? (
+          <div className="mt-3 rounded-2xl border border-border bg-card p-4">
+            <div className="flex items-center justify-between gap-2">
+              <p className="inline-flex items-center gap-1.5 text-[13px] font-semibold">
+                <Target className="size-3.5 text-[var(--brand)]" />
+                Learning focus
+              </p>
+              <span className="font-mono text-[10px] text-muted-foreground">Saved</span>
+            </div>
+            <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-xl border border-border bg-muted/40 p-1">
+              {(
+                [
+                  { id: "both", label: "Go + Rust" },
+                  { id: "go", label: "Go" },
+                  { id: "rust", label: "Rust" },
+                ] as const
+              ).map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => handleFocusChange(option.id)}
+                  className={cn(
+                    "rounded-lg py-1.5 text-[12px] font-medium transition-all",
+                    focusLanguage === option.id
+                      ? "bg-background text-foreground shadow-xs"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <ProfileBackup />
+
+          {completedAvailable.length > 0 ? (
+            <div className="mt-3 rounded-2xl border border-dashed border-border-strong bg-card/40 p-4">
               <button
                 type="button"
                 onClick={handleReset}
-                className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-medium text-muted-foreground transition-colors hover:text-[var(--rust)]"
+                className="inline-flex items-center gap-1.5 text-[12px] font-medium text-muted-foreground transition-colors hover:text-[var(--rust)]"
               >
                 <RotateCcw className="size-3" />
                 Reset progress
               </button>
-            ) : null}
-          </div>
+            </div>
+          ) : null}
         </aside>
       </div>
     </main>

@@ -43,12 +43,8 @@ export function SiteFooter() {
           <FooterColumn title="Reference" links={referenceLinks} external />
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 border-t border-border pt-6 text-[13px] text-muted-foreground">
           <p>© {new Date().getFullYear()} BeyondTS. Learn by comparison.</p>
-          <p className="max-w-lg text-muted-foreground">
-            Not affiliated with Microsoft, the Go team, or the Rust Foundation. Language names and
-            marks belong to their respective owners.
-          </p>
         </div>
       </div>
     </footer>

@@ -4,6 +4,8 @@ import { useMemo, useRef, useState } from "react";
 import { CheckCircle2, RotateCcw, XCircle } from "lucide-react";
 import type { QuizQuestion } from "@/content/lessons/types";
 import { InlineCode } from "@/components/inline-code";
+import { QUIZ_PREFIX, parseQuizAnswers } from "@/lib/profile-storage";
+import { useLocalStorageValue, writeLocalStorage } from "@/lib/use-local-storage";
 import { cn } from "@/lib/utils";
 
 function hashQuestion(value: string) {
@@ -52,10 +54,29 @@ function prepareQuestions(questions: QuizQuestion[]): QuizQuestion[] {
   });
 }
 
-export function Quiz({ questions }: { questions: QuizQuestion[] }) {
-  const [answers, setAnswers] = useState<Record<number, number>>({});
+export function Quiz({
+  questions,
+  lessonSlug,
+}: {
+  questions: QuizQuestion[];
+  lessonSlug?: string;
+}) {
+  const storageKey = lessonSlug ? `${QUIZ_PREFIX}${lessonSlug}` : null;
+  const storedAnswers = useLocalStorageValue(storageKey);
+  const answers = useMemo(
+    () => parseQuizAnswers(storedAnswers) as Record<number, number>,
+    [storedAnswers],
+  );
+  const [savedNotice, setSavedNotice] = useState(false);
   const quizRef = useRef<HTMLDivElement>(null);
   const displayQuestions = useMemo(() => prepareQuestions(questions), [questions]);
+
+  function selectAnswer(questionIndex: number, optionIndex: number) {
+    if (!storageKey) return;
+    const next = { ...answers, [questionIndex]: optionIndex };
+    writeLocalStorage(storageKey, JSON.stringify(next));
+    setSavedNotice(true);
+  }
 
   const answeredCount = Object.keys(answers).length;
   const correctCount = useMemo(
@@ -73,7 +94,8 @@ export function Quiz({ questions }: { questions: QuizQuestion[] }) {
     "inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-[11.5px] font-medium text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground";
 
   function resetQuiz() {
-    setAnswers({});
+    setSavedNotice(false);
+    if (storageKey) writeLocalStorage(storageKey, null);
     quizRef.current?.scrollIntoView({ block: "start" });
   }
 
@@ -93,6 +115,11 @@ export function Quiz({ questions }: { questions: QuizQuestion[] }) {
                 ? `${correctCount} of ${displayQuestions.length} correct`
                 : `${answeredCount}/${displayQuestions.length} answered`}
             </span>
+            {savedNotice ? (
+              <span className="rounded-full bg-[var(--success-soft)] px-2 py-0.5 font-mono text-[10px] text-[var(--success)]">
+                Saved
+              </span>
+            ) : null}
           </div>
           {answeredCount > 0 && !allAnswered ? (
             <button type="button" onClick={resetQuiz} className={resetControlClass}>
@@ -169,9 +196,7 @@ export function Quiz({ questions }: { questions: QuizQuestion[] }) {
                         type="radio"
                         name={`quiz-question-${questionIndex}`}
                         checked={selected}
-                        onChange={() =>
-                          setAnswers((current) => ({ ...current, [questionIndex]: optionIndex }))
-                        }
+                        onChange={() => selectAnswer(questionIndex, optionIndex)}
                         className="sr-only"
                       />
                       <span
@@ -233,7 +258,9 @@ export function Quiz({ questions }: { questions: QuizQuestion[] }) {
                     <XCircle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
                   )}
                   <div>
-                    <span className="font-semibold">{isCorrect ? "Correct. " : "Not quite. "}</span>
+                    <span className="font-semibold">
+                      {isCorrect ? "Correct. " : "Not quite. "}
+                    </span>
                     <span className="text-foreground">
                       <InlineCode text={question.explanation} />
                     </span>
@@ -249,9 +276,9 @@ export function Quiz({ questions }: { questions: QuizQuestion[] }) {
         <p className="text-[12.5px] text-muted-foreground" aria-live="polite">
           {allAnswered
             ? correctCount === displayQuestions.length
-              ? `All ${displayQuestions.length} correct. The mental model is holding.`
-              : "Review the explanations, then try the questions you missed again."
-            : "Pick an answer to see the explanation. You can change it after reading."}
+              ? `All ${displayQuestions.length} correct. You've got the mental model down.`
+              : "Review the explanations, then try any missed questions again."
+            : "Pick an answer to see the explanation."}
         </p>
         {allAnswered ? (
           <button type="button" onClick={resetQuiz} className={resetControlClass}>
