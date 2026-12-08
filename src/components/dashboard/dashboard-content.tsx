@@ -1,0 +1,349 @@
+"use client";
+
+import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Check,
+  Clock,
+  RotateCcw,
+  Sparkles,
+} from "lucide-react";
+import { availableLessons, courseStats, modulesWithLessons } from "@/content/catalog";
+import { useProgress } from "@/components/progress-provider";
+import { ContinueLearningButton } from "@/components/continue-learning-button";
+import { LanguageMark } from "@/components/language-mark";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { ProgressBar, ProgressRing } from "@/components/ui/progress";
+import { cn } from "@/lib/utils";
+
+export function DashboardContent() {
+  const { completed, hydrated, isComplete, resetProgress } = useProgress();
+
+  const completedAvailable = availableLessons.filter((lesson) => completed.includes(lesson.slug));
+  const percent = availableLessons.length
+    ? (completedAvailable.length / availableLessons.length) * 100
+    : 0;
+  const nextLesson =
+    availableLessons.find((lesson) => !completed.includes(lesson.slug)) ??
+    availableLessons[availableLessons.length - 1];
+  const allComplete = hydrated && completedAvailable.length === availableLessons.length;
+  const nextModule = modulesWithLessons.find((module) =>
+    module.lessons.some((lesson) => lesson.number === nextLesson?.number),
+  );
+
+  function handleReset() {
+    if (window.confirm("Reset all lesson progress stored in this browser?")) {
+      resetProgress();
+    }
+  }
+
+  return (
+    <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="reveal">
+        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+          <span className="size-1 rounded-full bg-[var(--brand)]" aria-hidden="true" />
+          Learning dashboard
+        </div>
+        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
+              {completedAvailable.length > 0 ? "Welcome back." : "Your path starts here."}
+            </h1>
+            <p className="mt-3 max-w-xl text-[16px] leading-7 text-muted-foreground">
+              {completedAvailable.length > 0
+                ? "Pick up where you stopped. Your completed lessons are marked across the course."
+                : "Pick a concept, compare the three versions, and see what actually changes."}
+            </p>
+          </div>
+          <Link
+            href="/course"
+            className={buttonVariants({ variant: "outline", size: "sm", className: "w-fit shrink-0" })}
+          >
+            Full curriculum
+            <ArrowRight className="size-3.5" />
+          </Link>
+        </div>
+      </div>
+
+      <div className="mt-10 grid gap-4 lg:grid-cols-[1.12fr_0.88fr]">
+        <section className="rounded-3xl border border-border bg-card p-6 card-shadow sm:p-7">
+          <div className="flex items-center justify-between gap-3">
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted-foreground">
+              Overall progress
+            </p>
+            <span className="inline-flex items-center gap-1.5 text-[11.5px] text-muted-foreground">
+              <span className="size-1.5 rounded-full bg-[var(--brand)]" aria-hidden="true" />
+              Saved locally
+            </span>
+          </div>
+
+          <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-7">
+            <ProgressRing value={hydrated ? percent : 0} size={116} strokeWidth={7}>
+              <div className="text-center">
+                <span className="block text-[26px] font-semibold leading-none tracking-[-0.045em]">
+                  {hydrated ? Math.round(percent) : "–"}
+                  <span className="text-[13px] font-medium text-muted-foreground">%</span>
+                </span>
+                <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
+                  complete
+                </span>
+              </div>
+            </ProgressRing>
+
+            <div className="min-w-0 flex-1">
+              <h2 className="text-[23px] font-semibold tracking-[-0.03em]">
+                {hydrated ? completedAvailable.length : "–"} of {availableLessons.length} available
+                lessons completed
+              </h2>
+              <p className="mt-1.5 text-[14px] leading-6 text-muted-foreground">
+                {allComplete
+                  ? "You have completed every available lesson. Revisit the comparisons or wait for the next module."
+                  : "Mark lessons complete as you go. You can undo this anytime."}
+              </p>
+              <div className="mt-5">
+                <ContinueLearningButton />
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-6 grid grid-cols-3 divide-x divide-border border-t border-border pt-5">
+            <MiniStat
+              label="Completed"
+              value={hydrated ? completedAvailable.length : "–"}
+              suffix={`/ ${availableLessons.length}`}
+            />
+            <MiniStat
+              label="Remaining"
+              value={hydrated ? availableLessons.length - completedAvailable.length : "–"}
+              suffix="ready"
+            />
+            <MiniStat
+              label="Path"
+              value={courseStats.totalLessons}
+              suffix="lessons"
+            />
+          </div>
+        </section>
+
+        <section className="relative overflow-hidden rounded-3xl bg-[#181512] p-6 text-[#f6f2ec] sm:p-7">
+          <div
+            className="pointer-events-none absolute -right-14 -top-16 size-48 rounded-full border border-white/[0.06]"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute -right-4 -top-6 size-32 rounded-full border border-white/[0.05]"
+            aria-hidden="true"
+          />
+
+          <div className="relative flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#8f8780]">
+              <Sparkles className="size-3 text-[#5eead4]" />
+              {allComplete ? "Review" : completedAvailable.length > 0 ? "Up next" : "Start here"}
+            </span>
+            <div className="flex -space-x-1.5 opacity-90" aria-hidden="true">
+              <LanguageMark language="typescript" size="sm" className="ring-2 ring-[#181512]" />
+              <LanguageMark language="go" size="sm" className="ring-2 ring-[#181512]" />
+              <LanguageMark language="rust" size="sm" className="ring-2 ring-[#181512]" />
+            </div>
+          </div>
+
+          {nextLesson ? (
+            <div className="relative mt-7">
+              <div className="flex items-center gap-2 font-mono text-[11px] text-[#8f8780]">
+                <span>Lesson {String(nextLesson.number).padStart(2, "0")}</span>
+                <span className="size-1 rounded-full bg-[#5eead4]" aria-hidden="true" />
+                <span>{nextModule?.title}</span>
+              </div>
+              <h2 className="mt-3 text-balance text-[27px] font-semibold leading-[1.12] tracking-[-0.035em]">
+                {nextLesson.title}
+              </h2>
+              <p className="mt-3 text-[14px] leading-6 text-[#b6afa8]">{nextLesson.description}</p>
+
+              <div className="mt-5 flex items-center gap-4 text-[11.5px] text-[#8f8780]">
+                <span className="inline-flex items-center gap-1.5">
+                  <span
+                    className={cn(
+                      "size-1.5 rounded-full",
+                      nextLesson.difficulty === "Beginner" && "bg-emerald-400",
+                      nextLesson.difficulty === "Intermediate" && "bg-amber-400",
+                      nextLesson.difficulty === "Advanced" && "bg-rose-400",
+                    )}
+                  />
+                  {nextLesson.difficulty}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="size-3" />
+                  {nextLesson.minutes} min
+                </span>
+              </div>
+
+              <Link
+                href={`/lessons/${nextLesson.slug}`}
+                className="mt-6 inline-flex h-10 items-center gap-2 rounded-full bg-[#f6f2ec] px-5 text-[14px] font-medium text-[#181512] transition-colors hover:bg-white"
+              >
+                {allComplete ? "Review lesson" : "Open lesson"}
+                <ArrowRight className="size-3.5" />
+              </Link>
+            </div>
+          ) : null}
+        </section>
+      </div>
+
+      <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_300px]">
+        <section>
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted-foreground">
+                Module progress
+              </p>
+              <h2 className="mt-2 text-[23px] font-semibold tracking-[-0.03em]">Where you are</h2>
+            </div>
+            <Link
+              href="/course"
+              className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--brand)] underline-offset-4 hover:underline"
+            >
+              Curriculum
+              <ArrowUpRight className="size-3.5" />
+            </Link>
+          </div>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {modulesWithLessons.map((module) => {
+              const ready = module.lessons.filter((lesson) => lesson.available);
+              const done = ready.filter((lesson) => isComplete(lesson.slug)).length;
+              const modulePercent = ready.length ? (done / ready.length) * 100 : 0;
+              const containsNext = ready.some((lesson) => lesson.number === nextLesson?.number);
+
+              return (
+                <Link
+                  key={module.id}
+                  href={`/course#${module.id}`}
+                  className={cn(
+                    "group rounded-2xl border bg-card p-4 transition-[border-color,box-shadow] duration-200 hover:border-border-strong hover:shadow-sm",
+                    containsNext && "border-[var(--brand-border)]",
+                  )}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                      Module {String(module.number).padStart(2, "0")}
+                    </span>
+                    {ready.length > 0 ? (
+                      <span className="font-mono text-[10px] text-muted-foreground">
+                        {hydrated ? done : "–"}/{ready.length} complete
+                      </span>
+                    ) : (
+                      <Badge variant="soon" className="px-2 text-[10px]">
+                        Soon
+                      </Badge>
+                    )}
+                  </div>
+                  <h3 className="mt-2.5 text-[15px] font-semibold tracking-[-0.015em]">
+                    {module.title}
+                  </h3>
+                  <div className="mt-3">
+                    <ProgressBar value={modulePercent} className="h-1" label={`${module.title} progress`} />
+                  </div>
+                  <div className="mt-2 flex items-center justify-between">
+                    <span className="text-[11.5px] text-muted-foreground">
+                      {module.lessons.length} lessons in module
+                    </span>
+                    <ArrowRight className="size-3 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        <aside>
+          <div className="rounded-2xl border border-border bg-card">
+            <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3.5">
+              <h2 className="text-[14.5px] font-semibold">Completed lessons</h2>
+              <span className="grid size-5 place-items-center rounded-full bg-muted font-mono text-[10px] text-muted-foreground">
+                {hydrated ? completedAvailable.length : 0}
+              </span>
+            </div>
+
+            {completedAvailable.length === 0 ? (
+              <div className="px-4 py-7 text-center">
+                <span className="mx-auto grid size-9 place-items-center rounded-full bg-muted text-muted-foreground">
+                  <BookOpen className="size-4" />
+                </span>
+                <p className="mt-3 text-[13.5px] font-medium">Nothing marked complete yet.</p>
+                <p className="mx-auto mt-1 max-w-[210px] text-[12.5px] leading-5 text-muted-foreground">
+                  Lesson 01 takes about eight minutes. The comparison does the heavy lifting.
+                </p>
+              </div>
+            ) : (
+              <div className="max-h-[380px] overflow-y-auto">
+                {completedAvailable.map((lesson, index) => (
+                  <Link
+                    key={lesson.slug}
+                    href={`/lessons/${lesson.slug}`}
+                    className={cn(
+                      "group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/50",
+                      index !== completedAvailable.length - 1 && "border-b border-border",
+                    )}
+                  >
+                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[var(--success-soft)] text-[var(--success)]">
+                      <Check className="size-3" strokeWidth={2.5} />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[13px] font-medium">{lesson.title}</span>
+                      <span className="mt-0.5 block font-mono text-[10px] text-muted-foreground">
+                        {String(lesson.number).padStart(2, "0")} · {lesson.minutes} min
+                      </span>
+                    </span>
+                    <ArrowRight className="size-3 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="mt-3 rounded-2xl border border-dashed border-border-strong bg-card/40 p-4">
+            <p className="text-[12px] leading-5 text-muted-foreground">
+              Your progress lives in this browser for now. Accounts and synced progress are part of
+              the roadmap.
+            </p>
+            {completedAvailable.length > 0 ? (
+              <button
+                type="button"
+                onClick={handleReset}
+                className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-medium text-muted-foreground transition-colors hover:text-[var(--rust)]"
+              >
+                <RotateCcw className="size-3" />
+                Reset progress
+              </button>
+            ) : null}
+          </div>
+        </aside>
+      </div>
+    </main>
+  );
+}
+
+function MiniStat({
+  label,
+  value,
+  suffix,
+}: {
+  label: string;
+  value: string | number;
+  suffix: string;
+}) {
+  return (
+    <div className="px-3 first:pl-0 last:pr-0">
+      <p className="font-mono text-[9.5px] uppercase tracking-[0.13em] text-muted-foreground">
+        {label}
+      </p>
+      <p className="mt-1.5 flex items-baseline gap-1">
+        <span className="text-[18px] font-semibold tracking-[-0.03em]">{value}</span>
+        <span className="text-[11px] text-muted-foreground">{suffix}</span>
+      </p>
+    </div>
+  );
+}
