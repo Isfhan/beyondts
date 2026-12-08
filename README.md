@@ -14,9 +14,39 @@ Every lesson teaches one concept through three complete, verified programs: **Ty
 [![Bun](https://img.shields.io/badge/Bun-1.4-FBF0DF?style=flat-square&logo=bun&logoColor=000000)](https://bun.sh/)
 [![Examples](https://img.shields.io/badge/Lessons-34_/_102_Verified_Examples-0D9488?style=flat-square)](#code-validation)
 
-[Features](#features) · [Curriculum](#curriculum) · [Quick Start](#quick-start) · [Code Validation](#code-validation) · [Local-First Storage](#local-first-storage) · [Project Structure](#project-structure)
+[Preview](#preview) · [Features](#features) · [Curriculum](#curriculum) · [Quick Start](#quick-start) · [Code Validation](#code-validation) · [Local-First Storage](#local-first-storage) · [Project Structure](#project-structure)
+
+<br />
+
+<img src="docs/screenshots/home.png" alt="BeyondTS Home Page — You know TypeScript. Now learn Go and Rust." width="100%" />
 
 </div>
+
+---
+
+## Preview
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Side-by-Side Lesson View</strong><br />
+      <sub>Compare TypeScript, Go, and Rust with inline line comments, verified stdout, and full-screen mode.</sub><br /><br />
+      <img src="docs/screenshots/lesson.png" alt="BeyondTS Lesson View" width="100%" />
+    </td>
+    <td width="50%" valign="top">
+      <strong>Full 6-Module Curriculum</strong><br />
+      <sub>34 ready lessons ordered from first program to backend services and real projects.</sub><br /><br />
+      <img src="docs/screenshots/course.png" alt="BeyondTS Course Curriculum" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <strong>Local-First Learning Dashboard</strong><br />
+      <sub>Track completed lessons, module progress, learning focus, and export/import your profile JSON—no account required.</sub><br /><br />
+      <img src="docs/screenshots/dashboard.png" alt="BeyondTS Learning Dashboard" width="100%" />
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -47,9 +77,9 @@ All **6 modules** and **34 lessons** (**102 verified code examples**) are comple
 | # | Module | Focus | Lessons |
 | :-: | :--- | :--- | :-: |
 | 1 | **Getting started** | Why Go & Rust, language differences, first program | 3 |
-| 2 | **Core language fundamentals** | Variables, types, functions, control flow, slices/vectors, structs/enums, maps | 7 |
-| 3 | **Intermediate concepts** | Methods, composition, interfaces, traits, generics | 4 |
-| 4 | **Important language differences** | Errors & `Result`, `Option`, pointers, ownership, mutability, memory, iterators | 7 |
+| 2 | **Core language fundamentals** | Variables, types, functions, control flow, slices/vectors, structs/enums | 6 |
+| 3 | **Intermediate concepts** | Maps, methods, interfaces, traits, generics, errors & `Result`, `Option` | 7 |
+| 4 | **Important language differences** | Pointers, ownership & borrowing, mutability, memory management, iterators | 5 |
 | 5 | **Practical backend development** | Files, JSON, HTTP servers, REST APIs, SQLite, async, goroutines, threads, testing | 9 |
 | 6 | **Real projects** | CLI app, REST API, URL shortener, concurrent task processor | 4 |
 
