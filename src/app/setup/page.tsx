@@ -8,11 +8,11 @@ import { buttonVariants } from "@/components/ui/button";
 export const metadata: Metadata = {
   title: "Local setup",
   description:
-    "Install Node.js, Go and Rust, then compile and run the BeyondTS examples on your own computer.",
+    "Install Bun, Go and Rust, then compile and run the BeyondTS examples on your own computer.",
 };
 
 const anchors = [
-  { href: "#node", label: "Node & TypeScript" },
+  { href: "#bun", label: "Bun & TypeScript" },
   { href: "#go", label: "Go" },
   { href: "#rust", label: "Rust" },
   { href: "#project", label: "BeyondTS" },
@@ -66,22 +66,21 @@ export default function SetupPage() {
 
         <div className="mt-10 space-y-10">
           <SetupSection
-            id="node"
+            id="bun"
             number="01"
-            title="Node.js and TypeScript"
-            description="Node runs the TypeScript examples and the BeyondTS app. Install the current LTS release from nodejs.org."
-            link={{ href: "https://nodejs.org/en/download", label: "Download Node.js" }}
+            title="Bun and TypeScript"
+            description="Bun is the JavaScript runtime and package manager for BeyondTS. It runs TypeScript files directly. Install it from bun.sh."
+            link={{ href: "https://bun.sh/docs/installation", label: "Install Bun" }}
           >
-            <CommandBlock command={"node --version\nnpm --version"} label="Verify" />
+            <CommandBlock command={"bun --version"} label="Verify" />
             <p className="mt-3 text-[12px] leading-6 text-muted-foreground">
-              To run a standalone TypeScript file inside this project, use the installed
-              <InlineCode text="`tsx`" /> runner:
+              Bun runs a TypeScript file directly, without a separate compile step:
             </p>
-            <CommandBlock command={"npx tsx hello.ts"} label="Run TypeScript" />
+            <CommandBlock command={"bun hello.ts"} label="Run TypeScript" />
             <p className="mt-3 text-[12px] leading-6 text-muted-foreground">
-              Or compile it with TypeScript and run the emitted JavaScript:
+              Or compile it with the TypeScript compiler and run the emitted JavaScript:
             </p>
-            <CommandBlock command={"npx tsc hello.ts --outDir dist\nnode dist/hello.js"} label="Compile + run" />
+            <CommandBlock command={"bunx tsc hello.ts --outDir dist\nbun dist/hello.js"} label="Compile + run" />
           </SetupSection>
 
           <SetupSection
@@ -143,7 +142,7 @@ export default function SetupPage() {
             title="Run BeyondTS"
             description="The project is a Next.js app. Install its dependencies, start the development server, and open the local URL."
           >
-            <CommandBlock command={"npm install\nnpm run dev"} label="Start BeyondTS" />
+            <CommandBlock command={"bun install\nbun run dev"} label="Start BeyondTS" />
             <p className="mt-3 text-[12px] leading-6 text-muted-foreground">
               The terminal prints a local address such as http://localhost:3000. Open it in your
               browser.
@@ -151,7 +150,7 @@ export default function SetupPage() {
             <p className="mt-3 text-[12px] leading-6 text-muted-foreground">
               To type-check, lint, build and compile every lesson example:
             </p>
-            <CommandBlock command={"npm run typecheck\nnpm run lint\nnpm run build\nnpm run validate:examples"} label="Verify the project" />
+            <CommandBlock command={"bun run typecheck\nbun run lint\nbun run build\nbun run validate:examples"} label="Verify the project" />
           </SetupSection>
         </div>
 

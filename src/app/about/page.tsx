@@ -243,7 +243,7 @@ export default function AboutPage() {
               </span>
             </div>
             <div className="bg-[#151310] p-5 font-mono text-[12.5px] leading-6 text-[#cfc8c1]">
-              <p className="text-[#8f8780]">$ npm run validate:examples</p>
+              <p className="text-[#8f8780]">$ bun run validate:examples</p>
               <p className="mt-3">
                 <span className="text-[#7dd3c7]">✓</span> Curriculum and lesson files consistent
               </p>

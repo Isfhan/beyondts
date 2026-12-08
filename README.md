@@ -7,7 +7,7 @@ BeyondTS is a side-by-side learning app for experienced TypeScript developers. E
 ## What is built
 
 - A polished marketing home page with a live three-language preview.
-- A local setup guide with install, compile and run commands for Node/TypeScript, Go and Rust.
+- A local setup guide with install, compile and run commands for Bun/TypeScript, Go and Rust.
 - An AI prompt builder and copy-ready lesson prompts for explaining, generating, reviewing and debugging code without storing API keys.
 - An AI-native workflow: generate a small variation, understand every unfamiliar line, then review it against a checklist before running it.
 - A learning dashboard with progress, up-next lesson, module tracking and completed lessons.
@@ -64,6 +64,7 @@ BeyondTS is a side-by-side learning app for experienced TypeScript developers. E
 
 ## Stack
 
+- **Bun** as the package manager and script runner (`bun.lock` is the lockfile)
 - **Next.js 16** (App Router, static generation for lesson pages)
 - **TypeScript** with strict settings
 - **Tailwind CSS 4** with a custom design token system
@@ -76,20 +77,24 @@ BeyondTS is a side-by-side learning app for experienced TypeScript developers. E
 
 ## Run locally
 
+Install [Bun](https://bun.sh/docs/installation) first, then:
+
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 Open `http://localhost:3000`.
 
 ```bash
-npm run build      # production build
-npm run start      # serve the production build
-npm run lint
-npm run typecheck
-npm run validate:examples
+bun run build      # production build
+bun run start      # serve the production build
+bun run lint
+bun run typecheck
+bun run validate:examples
 ```
+
+This project uses Bun only. Avoid `npm install`: it would create a competing `package-lock.json`, which is git-ignored.
 
 ## Content architecture
 
@@ -141,7 +146,7 @@ src/content/catalog.ts
 2. Export every code sample with its expected stdout and a complete filename.
 3. Register it in `src/content/lessons/index.ts`.
 4. Add the slug to `availableSlugs` in `src/content/catalog.ts`.
-5. Run `npm run validate:examples` and `npm run build`.
+5. Run `bun run validate:examples` and `bun run build`.
 
 All lesson copy is content data, not hardcoded into page components. A future CMS or database can replace the content loader without touching the comparison UI.
 
@@ -149,7 +154,7 @@ Go and Rust samples also carry `lineNotes`: plain-English line groups with expli
 
 ## Code validation
 
-`npm run validate:examples` is a real verification pass, not a formality:
+`bun run validate:examples` is a real verification pass, not a formality:
 
 - **TypeScript:** every sample is type-checked with strict compiler settings and executed with `tsx`.
 - **Go:** every sample is compiled and executed with the local Go toolchain.

@@ -1,5 +1,9 @@
 # dependencies
 /node_modules
+# Bun is the package manager; bun.lock is the lockfile
+/package-lock.json
+/yarn.lock
+/pnpm-lock.yaml
 /.pnp
 .pnp.*
 .yarn/*

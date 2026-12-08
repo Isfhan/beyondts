@@ -339,7 +339,7 @@ export default function HomePage() {
             </div>
 
             <div className="w-full rounded-xl border border-white/10 bg-white/[0.035] p-4 font-mono text-[12.5px] leading-6 text-[#cfc8c1] lg:min-w-[310px]">
-              <div className="text-[#8f8780]">$ npm run validate:examples</div>
+              <div className="text-[#8f8780]">$ bun run validate:examples</div>
               <div className="mt-2 text-[#7dd3c7]">✓ TypeScript type-checked</div>
               <div className="text-[#7dd3c7]">✓ Go compiled &amp; executed</div>
               <div className="text-[#7dd3c7]">✓ Rust compiled &amp; executed</div>
