@@ -20,7 +20,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "BeyondTS — You know TypeScript. Now learn Go and Rust.",
+    default: "BeyondTS: You know TypeScript. Now learn Go and Rust.",
     template: "%s · BeyondTS",
   },
   description:
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   keywords: ["TypeScript", "Go", "Rust", "learn Go", "learn Rust", "programming languages"],
   authors: [{ name: "BeyondTS" }],
   openGraph: {
-    title: "BeyondTS — You know TypeScript. Now learn Go and Rust.",
+    title: "BeyondTS: You know TypeScript. Now learn Go and Rust.",
     description:
       "Learn Go and Rust side by side, using the TypeScript you already know.",
     type: "website",

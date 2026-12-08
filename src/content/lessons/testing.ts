@@ -197,7 +197,7 @@ PASS adds negatives`,
       },
     },
     note:
-      "This is a deliberately tiny harness so the output and control flow are visible. Real TypeScript, Go and Rust projects use a test runner to discover tests and report failures. The concepts shown here — named cases, expectations and clear failure messages — carry over directly.",
+      "This is a deliberately tiny harness so the output and control flow are visible. Real TypeScript, Go and Rust projects use a test runner to discover tests and report failures. The concepts shown here (named cases, expectations and clear failure messages) carry over directly.",
   },
   differences: {
     go: {
