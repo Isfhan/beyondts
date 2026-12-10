@@ -41,21 +41,20 @@ export function LessonAiHelp({
             </span>
           </div>
           <p className="mt-1.5 max-w-2xl text-[12px] leading-5 text-muted-foreground">
-            Let AI write the first draft, then use this page to understand and review it. Copy a
-            prompt into ChatGPT, Claude, Gemini or any assistant. It includes this lesson&apos;s
-            code and asks for simple words, line explanations and TypeScript comparisons.
+            Let AI write code, then use this page to understand and review it.
+            Copy a prompt into any AI tool. It includes this lesson&apos;s code.
           </p>
 
           <div className="mt-3.5 flex flex-wrap items-center gap-2">
             <CopyPromptButton prompt={explainPrompt}>
               <Sparkles className="size-3.5" />
-              Explain this lesson simply
+              Explain this lesson
             </CopyPromptButton>
             <CopyPromptButton prompt={quizPrompt} variant="outline">
-              Quiz me on this lesson
+              Quiz me
             </CopyPromptButton>
             <CopyPromptButton prompt={generatePrompt} variant="outline">
-              Generate a variation
+              Generate similar code
             </CopyPromptButton>
             <CopyPromptButton prompt={reviewPrompt} variant="outline">
               Review this code
@@ -70,8 +69,8 @@ export function LessonAiHelp({
           </div>
 
           <p className="mt-3 text-[11.5px] leading-5 text-muted-foreground">
-            No AI service is connected. The prompt is copied to your clipboard. Verify generated
-            code before running it.
+            No AI service is connected. The prompt is copied to your clipboard.
+            Always check AI code before you run it.
           </p>
         </div>
       </div>

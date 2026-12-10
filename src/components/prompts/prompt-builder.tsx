@@ -22,37 +22,37 @@ const goals: {
   {
     id: "explain",
     label: "Explain a topic",
-    description: "Simple words, TS first, then Go and Rust.",
+    description: "Start with TypeScript, then Go and Rust.",
     icon: <GraduationCap className="size-4" />,
   },
   {
     id: "quiz",
     label: "Quiz me",
-    description: "Five questions, one at a time, with feedback.",
+    description: "Five questions, one at a time.",
     icon: <ClipboardList className="size-4" />,
   },
   {
     id: "debug",
     label: "Debug my code",
-    description: "Explain the error and find the smallest fix.",
+    description: "Explain the error and show a small fix.",
     icon: <Bug className="size-4" />,
   },
   {
     id: "generate",
     label: "Generate code",
-    description: "AI writes a variation; you review it.",
+    description: "AI writes code for you to review.",
     icon: <Code2 className="size-4" />,
   },
   {
     id: "review",
     label: "Review AI code",
-    description: "Find bugs, unsafe shortcuts and missing tests.",
+    description: "Find bugs, unsafe code, and missing tests.",
     icon: <ShieldCheck className="size-4" />,
   },
   {
     id: "project",
     label: "Give me a project",
-    description: "A small practice task with hints, not a full solution.",
+    description: "A small task with hints, not the full answer.",
     icon: <Braces className="size-4" />,
   },
 ];
@@ -78,7 +78,7 @@ export function PromptBuilder() {
             id="prompt-topic"
             value={topic}
             onChange={(event) => setTopic(event.target.value)}
-            placeholder="e.g. Rust ownership, Go interfaces, HTTP handlers"
+            placeholder="e.g. Rust ownership, Go interfaces, HTTP"
             className="mt-2 h-11 w-full rounded-xl border border-border bg-background px-3.5 text-[13.5px] outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-border)]"
           />
         </div>
@@ -128,13 +128,13 @@ export function PromptBuilder() {
             value={code}
             onChange={(event) => setCode(event.target.value)}
             rows={5}
-            placeholder="Paste a snippet or compiler error here. Do not include secrets."
+            placeholder="Paste code or an error. Do not include passwords or keys."
             className="mt-2 w-full resize-y rounded-xl border border-border bg-background px-3.5 py-3 font-mono text-[11.5px] leading-5 outline-none transition-colors placeholder:font-sans placeholder:text-muted-foreground/60 focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-border)]"
           />
         </div>
 
         <p className="mt-3 text-[11.5px] leading-5 text-muted-foreground">
-          The prompt is generated locally in your browser. Nothing is sent anywhere by BeyondTS.
+          BeyondTS creates the prompt in your browser. It does not send your code anywhere.
         </p>
       </div>
 
@@ -143,7 +143,7 @@ export function PromptBuilder() {
           <div>
             <p className="text-[12.5px] font-semibold">Your prompt</p>
             <p className="mt-0.5 text-[11.5px] text-muted-foreground">
-              Paste this into your AI assistant
+              Paste this into ChatGPT, Claude, or another AI tool
             </p>
           </div>
           <CopyPromptButton prompt={prompt} variant="outline">

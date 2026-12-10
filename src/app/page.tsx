@@ -28,12 +28,12 @@ const methodSteps = [
   },
   {
     number: "02",
-    title: "Read the real idioms",
-    description: "See how Go and Rust actually write it, not a word-for-word translation.",
+    title: "Read common Go and Rust patterns",
+    description: "See how Go and Rust write it. The code follows each language's style.",
   },
   {
     number: "03",
-    title: "Understand the why",
+    title: "Learn why it works",
     description: "Learn the rule behind the difference, so the compiler errors make sense.",
   },
 ];
@@ -58,7 +58,7 @@ export default function HomePage() {
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--brand)] opacity-30" />
                   <span className="relative inline-flex size-2 rounded-full bg-[var(--brand)]" />
                 </span>
-                A learning path for TypeScript developers
+                A course for TypeScript developers
               </div>
 
               <h1 className="mt-6 text-balance text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[3.5rem] lg:text-[4.15rem]">
@@ -70,8 +70,8 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-6 max-w-xl text-pretty text-[17.5px] leading-7 text-muted-foreground sm:text-[18.5px] sm:leading-8">
-                See the same concept side by side in TypeScript, Go and Rust. Learn the idiom once,
-                then the reason behind it.
+                Compare the same concept in TypeScript, Go and Rust. Learn each language&apos;s style
+                and the reason for it.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -91,7 +91,7 @@ export default function HomePage() {
                   })}
                 >
                   <BookOpen className="size-4" />
-                  See the curriculum
+                  See all lessons
                 </Link>
               </div>
 
@@ -106,7 +106,7 @@ export default function HomePage() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="size-3.5 text-[var(--success)]" />
-                  {courseStats.totalLessons}-lesson path
+                  {courseStats.totalLessons}-lesson course
                 </span>
               </div>
             </div>
@@ -120,13 +120,13 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
-              <Eyebrow>The method</Eyebrow>
+              <Eyebrow>How it works</Eyebrow>
               <h2 className="mt-4 max-w-sm text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.1]">
-                One concept. Three languages. No context switching.
+                One concept. Three languages.
               </h2>
               <p className="mt-4 max-w-md text-[16px] leading-7 text-muted-foreground">
-                Most courses teach one language at a time and hope you connect the dots. BeyondTS
-                puts the three implementations next to each other while the idea is still fresh.
+                Most courses teach one language at a time. BeyondTS shows all three versions
+                together.
               </p>
               <div className="mt-6 inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 font-mono text-[11.5px] text-muted-foreground">
                 <span className="text-[var(--ts)]">TS</span>
@@ -168,18 +168,18 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
           <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-14">
             <div>
-              <Eyebrow>AI-native learning</Eyebrow>
+              <Eyebrow>Learn with AI</Eyebrow>
               <h2 className="mt-4 max-w-md text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.35rem] sm:leading-[1.1]">
-                AI can write the first draft. You learn to review it.
+                Let AI write code. Learn to review it.
               </h2>
               <p className="mt-4 max-w-lg text-[15px] leading-7 text-muted-foreground">
-                You do not need to type every line to learn Go or Rust. Use AI to generate a small
-                variation, read why each unfamiliar line exists, then check it before you run it.
+                You do not need to type every line to learn Go or Rust. Ask AI for a small change,
+                read why it works, and check it before running.
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 <Link href="/prompts" className={buttonVariants({ size: "sm" })}>
                   <Bot className="size-3.5" />
-                  Open AI study prompts
+                  Open AI practice prompts
                 </Link>
                 <Link
                   href="/setup"
@@ -195,17 +195,17 @@ export default function HomePage() {
                 {
                   icon: <Code2 className="size-4" />,
                   title: "Generate",
-                  body: "Ask for a small variation with a prompt that includes your TypeScript background.",
+                  body: "Ask AI for a small code change. Mention your TypeScript experience.",
                 },
                 {
                   icon: <BookOpen className="size-4" />,
                   title: "Understand",
-                  body: "Step through each line and read why it is there, including the TypeScript comparison.",
+                  body: "Read each line and why it is there. Compare it with TypeScript.",
                 },
                 {
                   icon: <ShieldCheck className="size-4" />,
                   title: "Review",
-                  body: "Check types, errors, ownership, security and real output before trusting the code.",
+                  body: "Check types, errors, ownership, security and output before you trust the code.",
                 },
               ].map((item, index) => (
                 <div key={item.title} className="rounded-2xl border border-border bg-card p-4">
@@ -229,8 +229,8 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <SectionHeading
           eyebrow="Live comparison"
-          title="The same user. Three data models."
-          description="A familiar TypeScript shape becomes a Go struct and a Rust enum. Watch the same idea take three different forms."
+          title="One user. Three data models."
+          description="A TypeScript user type becomes a Go struct and a Rust enum. Compare how each language models the same data."
           action={
             <Link
               href="/lessons/objects-structs-enums"
@@ -249,9 +249,9 @@ export default function HomePage() {
         <div className="mt-4 flex items-start gap-3 rounded-xl border border-border bg-card px-4 py-3.5">
           <Info className="mt-0.5 size-4 shrink-0 text-[var(--brand)]" aria-hidden="true" />
           <p className="text-[13.5px] leading-5 text-muted-foreground">
-            <span className="font-medium text-foreground">Not a one-to-one comparison: </span>
-            TypeScript unions and Go constants are not closed at runtime. A Rust enum is. That is why
-            adding a variant can break every match statement in your codebase, in a good way.
+            <span className="font-medium text-foreground">Important: </span>
+            TypeScript unions and Go constants allow new values at runtime. Rust enums do not,
+            so new variants can expose missing matches in your code.
           </p>
         </div>
       </section>
@@ -260,20 +260,20 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <Eyebrow>The curriculum</Eyebrow>
+              <Eyebrow>The lessons</Eyebrow>
               <h2 className="mt-4 max-w-xl text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.1]">
-                A path from hello world to backend services.
+                From first programs to backend services.
               </h2>
               <p className="mt-4 max-w-xl text-[16px] leading-7 text-muted-foreground">
-                {courseStats.availableLessons} complete lessons are ready, ordered from first
-                program to backend services.
+                {courseStats.availableLessons} complete lessons are ready. They move from first
+                programs to backend services.
               </p>
             </div>
             <Link
               href="/course"
               className={buttonVariants({ variant: "outline", size: "sm", className: "w-fit" })}
             >
-              View full curriculum
+              View all lessons
               <ArrowRight className="size-3.5" />
             </Link>
           </div>
@@ -320,20 +320,20 @@ export default function HomePage() {
             <div>
               <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#8f8780]">
                 <ShieldCheck className="size-3.5 text-[#5eead4]" aria-hidden="true" />
-                Accuracy, not vibes
+                Verified code
               </div>
               <h2 className="mt-4 max-w-xl text-balance text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
-                Compiled, not copy-pasted.
+                We check every example.
               </h2>
               <p className="mt-3 max-w-xl text-[15px] leading-6 text-[#b6afa8]">
-                TypeScript is type-checked. Go and Rust are compiled. Every expected output is
-                checked against real stdout.
+                We type-check and run TypeScript code, and compile and run Go and Rust code. Then
+                we compare real output with expected output.
               </p>
               <Link
                 href="/about#accuracy"
                 className="mt-5 inline-flex items-center gap-1 text-[13.5px] font-medium text-[#99f6e4] underline-offset-4 hover:underline"
               >
-                How validation works
+                How we check the code
                 <ArrowUpRight className="size-3.5" />
               </Link>
             </div>
@@ -353,12 +353,12 @@ export default function HomePage() {
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <div className="mx-auto max-w-3xl text-center">
-          <Eyebrow className="justify-center">Ready when you are</Eyebrow>
+          <Eyebrow className="justify-center">Start when you are ready</Eyebrow>
           <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-5xl sm:leading-[1.05]">
             Start with the TypeScript you already know.
           </h2>
           <p className="mx-auto mt-5 max-w-lg text-pretty text-[16.5px] leading-7 text-muted-foreground">
-            Lesson one takes about eight minutes. No account, no setup, no distractions.
+            Lesson one takes about eight minutes. There is no account or setup, and no distractions.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link

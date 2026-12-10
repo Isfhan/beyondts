@@ -5,28 +5,28 @@ export const languageDifferences: Lesson = {
   number: 2,
   title: "How Go and Rust differ from TypeScript",
   description:
-    "Three languages, three ways to treat types, mistakes, and the step before the program runs.",
+    "Compare how these languages handle types, errors, and checks before runtime.",
   difficulty: "Beginner",
   minutes: 7,
   moduleId: "getting-started",
   learn: [
-    "Why Go and Rust catch different mistakes before the program starts",
-    "How mistakes become values you return, instead of thrown errors",
-    "Where TypeScript matches a value by its shape, and where Go and Rust care about the type's name",
+    "Why Go and Rust catch different mistakes before runtime",
+    "How errors become return values instead of thrown errors",
+    "How TypeScript matches by shape, and where Go and Rust use type names",
   ],
   typescript: {
     intro:
-      "Start with a function that turns text into a number. In TypeScript this is a small exercise in checks while the program runs. The type checker cannot know what a person typed into a box.",
+      "Start with a function that turns text into a number. TypeScript can check the code. It cannot know what a user typed.",
     points: [
-      "A value from JSON or a text box is typed as `string`, but you do not know what is inside until you check it.",
-      "`Number(\"21\")` produces 21. `Number(\"nope\")` produces `NaN`, which you have to check yourself.",
-      "Throwing an `Error` is normal in TypeScript, but the function's type does not say that it can fail.",
-      "The checker looks at your code, then strips the types away. Those checks do not exist when the program runs.",
+      "Text from JSON or a text box is typed as `string`. You must check its contents at runtime.",
+      "`Number(\"21\")` returns 21. `Number(\"nope\")` returns `NaN`. You must check for `NaN` yourself.",
+      "Throwing an `Error` is common in TypeScript. The function type does not list this possible failure.",
+      "TypeScript checks types, then removes them. The checks do not run with the JavaScript.",
     ],
   },
   comparison: {
     problem:
-      "Double a number that arrives as text. Valid input prints the result. Invalid input prints a readable error. All three versions handle both cases without crashing.",
+      "Double a number given as text. Valid input prints the result. Invalid input prints a clear error. None of the programs crash.",
     code: {
       typescript: {
         filename: "double.ts",
@@ -57,26 +57,26 @@ try {
           {
             from: 1,
             to: 1,
-            note: "Every Go file starts by naming its package. `main` means this file is a program you can run.",
-            typescript: "A TypeScript file does not need a package line.",
+            note: "Every Go file names its package. `main` marks a runnable program.",
+            typescript: "TypeScript needs no package line.",
           },
           {
             from: 3,
             to: 6,
-            note: "These lines bring in printing, and the tool that turns text into a whole number. If you bring something in and never use it, Go stops you.",
-            typescript: "TypeScript can bring in other files too. Turning text into a number is already built in, so you do not need an extra import.",
+            note: "Import `fmt` for printing and `strconv` for number parsing. Go rejects unused imports.",
+            typescript: "TypeScript can import files too. Number parsing is built in, so this example needs no import.",
           },
           {
             from: 8,
             to: 18,
-            note: "This function gives back two things: a whole number, and an error if the text was not a number. You check the error before you trust the number.",
-            typescript: "A TypeScript function usually gives back one value. If something goes wrong, it throws, and the caller uses try/catch.",
+            note: "`double` returns a whole number and an `error`. Check the error before using the number.",
+            typescript: "A TypeScript function usually returns one value. It can throw an error. The caller uses `try` and `catch`.",
           },
           {
             from: 20,
             to: 30,
-            note: "A slice is a list that can grow. `range` walks through each item. Every time you call the function, you still check the error it gives back.",
-            typescript: "An array and a `for...of` loop do the same walk. The error only shows up if the function throws.",
+            note: "`inputs` is a growable slice. `range` visits each item. Each call to `double` still needs an error check.",
+            typescript: "An array and a `for...of` loop do the same walk. An error appears only if the function throws.",
           },
         ],
         code: `package main
@@ -118,20 +118,20 @@ func main() {
           {
             from: 1,
             to: 3,
-            note: "The function looks at some text without taking it. It gives back a `Result`: either a whole number, or a short error message. The failure is part of the answer, not a surprise.",
-            typescript: "The TypeScript version says it returns a number. It does not say in the type what happens when parsing fails, unless you add that yourself.",
+            note: "`double` reads the text without taking ownership. It returns a `Result`: a whole number or an error message. The error is part of the return value.",
+            typescript: "The TypeScript type says this returns a number. It does not show the parse failure unless you add that information.",
           },
           {
             from: 4,
             to: 11,
-            note: "`parse` turns the text into a whole number. `map_err` turns a messy error into a sentence you can read. `?` stops here and sends the error back if parsing failed. `Ok` means it worked.",
-            typescript: "`Number(...)` gives you a number, or `NaN` if the text was not a number. This example throws an error by hand. Rust hands the error back as a value instead.",
+            note: "`parse` turns text into a number. `map_err` makes a readable error. `?` returns that error early. `Ok` holds the successful value.",
+            typescript: "`Number(...)` returns a number or `NaN`. The TypeScript example throws an error by hand. Rust returns the error as a value.",
           },
           {
             from: 13,
             to: 24,
-            note: "`match` makes you write both the success path and the error path. Rust will not let you forget the error. Each path prints what happened.",
-            typescript: "try/catch can catch a thrown error, but TypeScript does not force you to write it.",
+            note: "`match` requires both success and error cases. Rust will not let you forget the error. Each case prints its result.",
+            typescript: "`try` and `catch` can catch a thrown error. TypeScript does not force you to write them.",
           },
         ],
         code: `fn double(
@@ -163,81 +163,81 @@ fn main() {
       },
     },
     note:
-      "The programs handle the same two inputs, but failure works differently. TypeScript throws, and that throw can leave the function. Go hands back an error value. Rust hands back a `Result`, which is either the number or the error. A later lesson goes further into passing errors along.",
+      "All three handle the same inputs. TypeScript throws. Go returns an `error`. Rust returns a `Result` with the number or error. Later lessons cover errors.",
   },
   differences: {
     go: {
-      summary: "Go will not hide an expected failure inside the call.",
+      summary: "Go returns expected failures as error values.",
       points: [
-        "Functions often return `(value, error)`. The code that called the function must look at the error before using the value.",
-        "There are no thrown errors for normal failures. `panic` exists, but it is for bugs the program cannot recover from.",
-        "Go refuses unused names and unused imports. That stops code that never runs, and forgotten errors, from piling up.",
-        "Errors are ordinary values, so you can wrap them, compare them, and add extra detail.",
+        "Functions often return `(value, error)`. The caller must check the error before using the value.",
+        "Expected failures are not thrown. `panic` is for bugs the program cannot recover from.",
+        "Go rejects unused names and imports. This also catches forgotten errors.",
+        "Errors are normal values. You can wrap them, compare them, and add details.",
       ],
     },
     rust: {
-      summary: "Rust puts failure in the type the function returns, then checks every path.",
+      summary: "Rust puts failure in the return type. Then it checks every path.",
       points: [
-        "`Result<T, E>` is a type with exactly two shapes: `Ok(T)` or `Err(E)`.",
-        "The `?` mark sends the error back early when a `Result` is `Err`. It is written in the code. Nothing is thrown in secret.",
-        "`map_err` turns a `ParseIntError` into a `String` message, because this small program wants one kind of error.",
-        "There is no `null` in Rust. When a value may be missing, the type says so with `Option<T>`.",
+        "`Result<T, E>` has two forms: `Ok(T)` and `Err(E)`.",
+        "`?` returns an `Err` early. The code shows this return. Nothing is thrown.",
+        "`map_err` turns a `ParseIntError` into a `String`. The program needs one error type.",
+        "Rust has no `null`. `Option<T>` marks a value that may be missing.",
       ],
     },
     caveat:
-      "Go and Rust are both turned into a program before it runs. TypeScript is turned into JavaScript, and then a JavaScript engine speeds it up while it runs. That difference matters when you put a service on a server, and for speed, but it is not a ranking of which language is better. TypeScript's way of running gives you a huge set of libraries and a fast loop of try, change, and try again.",
+      "Go and Rust compile before runtime. TypeScript becomes JavaScript and runs in an engine. This difference affects speed and deployment, not language quality.",
   },
   takeaways: [
-    "In Go and Rust, failure shows up in what the function returns. It is not hidden behind a throw.",
-    "TypeScript can check a type you wrote, but data from outside still needs a check when the program runs. The same is true in Go and Rust where data comes in from outside.",
-    "A Go interface, a named list of methods, matches by shape, like a TypeScript type. A Go struct matches by name. A Rust trait, a named set of methods you add to a type, matches by name. Rust types match by name too.",
-    "Go and Rust can refuse unused imports and unused names. Expect the checker to comment on your code more often.",
+    "Go and Rust return expected failures as values. They do not throw these failures.",
+    "TypeScript checks your written types. Data from outside still needs a runtime check. Go and Rust also need checks for external data.",
+    "Go interfaces match by shape, like TypeScript types. Go structs and Rust types match by name. Rust traits define shared behavior.",
+    "Go and Rust can reject unused imports and names. Expect more comments from the checker.",
   ],
   exercise: {
-    task: "Write a function that reads an age from text in all three languages. It should return an error when the value is not a positive whole number.",
+    task: "Write a function that reads an age from text in all three languages. Report an error if it is not a positive whole number.",
     requirements: [
-      "Accept values such as \"34\" and reject values such as \"old\" or \"-2\".",
-      "Print the age when it is valid and a short message when it is not.",
-      "Throw an error in TypeScript, return an error in Go, and use `Result` in Rust.",
-      "Do not use `panic` in Go or `unwrap` in Rust for the bad input.",
+      "Accept \"34\". Reject \"old\" and \"-2\".",
+      "Print the age if valid. Print a short message if not.",
+      "Throw in TypeScript. Return an error in Go. Use `Result` in Rust.",
+      "Do not use `panic` in Go or `unwrap` in Rust for bad input.",
     ],
-    hint: "Turn the text into a number first, then check the range. In Go, a function can return `(int, error)`. In Rust, `?` sends the error back early from `parse`, and a second check can return your own `Err`. In TypeScript, the thrown error needs `try` and `catch` where you call the function.",
+    hint: "Parse first, then check the range. Go can return `(int, error)`. Rust `?` returns errors early; a later check can return `Err`. TypeScript needs `try`/`catch`.",
   },
   quiz: [
     {
-      question: "What does Rust's `parse::<i32>()` give back when the text is not a number?",
+      question: "What does Rust's `parse::<i32>()` return for text that is not a number?",
       options: [
         "`null`",
-        "A `Result` that holds an error",
+        "A `Result` holding an error",
         "It throws an error",
       ],
       correctIndex: 1,
       explanation:
-        "`parse` returns `Result<i32, ParseIntError>`. Nothing is thrown. The code that called it must handle the error case, or call `unwrap` on purpose.",
+        "`parse` returns `Result<i32, ParseIntError>`. It does not throw. The caller must handle the error or choose to call `unwrap`.",
     },
     {
       question:
-        "How does everyday Go report a failure you expect, such as bad input?",
+        "How does Go report an expected failure, such as bad input?",
       options: [
         "By throwing an error",
-        "By returning an error value next to the result",
-        "By writing to the error output and continuing with junk data",
+        "By returning an error value with the result",
+        "By printing an error and continuing with bad data",
       ],
       correctIndex: 1,
       explanation:
-        "Go uses error values for failures you expect. The code that called the function checks the error. `panic` is for programmer mistakes and for states the program cannot recover from. It is the wrong tool for an ordinary check of input.",
+        "Go uses error values for expected failures. The caller checks them. `panic` is for bugs or problems the program cannot recover from.",
     },
     {
       question:
-        "Which statement about TypeScript and checks before the program runs is right?",
+        "Which statement about TypeScript checks before runtime is right?",
       options: [
-        "TypeScript keeps every type check active while the program runs",
-        "TypeScript removes types, so data from outside still needs a check while the program runs",
-        "TypeScript can only check JSON after Go has read it",
+        "TypeScript keeps all type checks active at runtime",
+        "TypeScript removes types. External data still needs a runtime check",
+        "TypeScript can check JSON only after Go reads it",
       ],
       correctIndex: 1,
       explanation:
-        "Type labels disappear after TypeScript is turned into JavaScript. A typed name can still receive bad data when the program runs, so checks where data enters your program are still your job.",
+        "Types disappear when TypeScript becomes JavaScript. A typed name can still hold bad data at runtime. You must check data when it enters the program.",
     },
   ],
 };

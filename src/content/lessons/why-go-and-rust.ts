@@ -5,27 +5,27 @@ export const whyGoAndRust: Lesson = {
   number: 1,
   title: "Why learn Go and Rust?",
   description:
-    "Go and Rust are two languages people use for servers and tools. See what each one offers if you already know TypeScript.",
+    "Go and Rust build servers and tools. See how each one differs from TypeScript.",
   difficulty: "Beginner",
   minutes: 8,
   moduleId: "getting-started",
   learn: [
-    "What Go and Rust are built to do well",
-    "How both differ from TypeScript when the program runs",
-    "Which language is the easier next step, and why",
+    "What Go and Rust do well",
+    "How they run code differently from TypeScript",
+    "Which language is easier to learn next, and why",
   ],
   typescript: {
     intro:
-      "You already know how to describe data, write functions, and handle work that finishes later. Those skills still help. What changes is the set of rules around them.",
+      "You know how to describe data, write functions, and handle work that finishes later. Those skills still help. The rules around them change.",
     points: [
-      "TypeScript checks types while you write, then removes them. When the program runs, JavaScript sees ordinary values.",
-      "JavaScript cleans up unused memory for you, so you rarely think about who keeps a value.",
-      "A Node.js service runs inside a JavaScript program that is already installed. A Go or Rust service is usually its own program file.",
+      "TypeScript checks types as you write. Then it removes them. JavaScript sees normal values.",
+      "JavaScript cleans up unused memory for you. You rarely track which values still use memory.",
+      "A Node.js service runs inside an installed JavaScript program. A Go or Rust service is usually its own program file.",
     ],
   },
   comparison: {
     problem:
-      "Represent a user and generate a profile line. You have written this exact TypeScript a hundred times. The interesting part is what each language asks you to write out.",
+      "Represent a user and print a profile line. You know this TypeScript pattern. Compare what each language makes you write.",
     code: {
       typescript: {
         filename: "profile.ts",
@@ -52,32 +52,32 @@ console.log(describe(user));`,
           {
             from: 1,
             to: 1,
-            note: "This line says the file is a program called `main`. Go wants that at the top, before anything else.",
-            typescript: "TypeScript does not need this line. The file is already something you can run.",
+            note: "`package main` marks this as a runnable program. Go requires it at the top.",
+            typescript: "TypeScript needs no package line. It can run top-level code.",
           },
           {
             from: 3,
             to: 3,
-            note: "This brings in `fmt`, the tool that prints text. If you bring something in and never use it, Go will not run the program.",
-            typescript: "In TypeScript you can print with `console.log` without bringing anything in.",
+            note: "Import `fmt` to print text. Go rejects imports you do not use.",
+            typescript: "TypeScript can print with `console.log`. It needs no import for that.",
           },
           {
             from: 5,
             to: 8,
-            note: "A struct is a group of named fields that describe a user. A name that starts with a capital letter can be used from other files, and each field says what kind of value it holds.",
-            typescript: "`type User = { ... }` describes the same group of fields. TypeScript checks it while you write. When the program runs, it is just a normal object.",
+            note: "`User` is a struct with named fields. Other files can use capitalized names. Each field has a value type.",
+            typescript: "`type User = { ... }` describes the same fields. TypeScript checks them as you write. At runtime, the value is a normal object.",
           },
           {
             from: 10,
             to: 16,
-            note: "This function receives a whole user and gives back a sentence. `fmt.Sprintf` fills the blanks. It does the job of a template string.",
-            typescript: "A TypeScript function can also take a user and return text. A template string usually does what `Sprintf` does here.",
+            note: "`describe` takes a `User` and returns text. `fmt.Sprintf` fills the template.",
+            typescript: "A TypeScript function can also take a user and return text. A template string can do what `fmt.Sprintf` does here.",
           },
           {
             from: 18,
             to: 24,
-            note: "The program starts at `main`. `:=` creates the user and works out the type from the value you wrote. Each field is filled in by name.",
-            typescript: "A TypeScript file can run code at the top. It does not need `main` or `:=`. You write the object directly.",
+            note: "`main` starts the program. `:=` creates `user` and works out its type. The fields are set by name.",
+            typescript: "TypeScript can run code at the top level. It needs no `main` or `:=`. You write the object directly.",
           },
         ],
         code: `package main
@@ -112,20 +112,20 @@ func main() {
           {
             from: 1,
             to: 4,
-            note: "This struct holds the user's data. `name` is text that this value keeps. `years` is a whole number that cannot be negative.",
-            typescript: "`type User` describes the same fields. In TypeScript you do not say who keeps the text. The language cleans up unused memory for you.",
+            note: "The `User` struct holds user data. `name` owns its text. `years` is a whole number that cannot be negative.",
+            typescript: "`type User` describes the same fields. TypeScript does not track text ownership. It cleans up unused memory for you.",
           },
           {
             from: 6,
             to: 12,
-            note: "`&User` lets the function look at the user without taking it away from the caller. `format!` builds a new piece of text and gives that back.",
-            typescript: "In TypeScript a function can read an object without a special mark. A template string builds the sentence.",
+            note: "`&User` lets `describe` read the user without taking ownership. `format!` builds the returned text.",
+            typescript: "TypeScript can read an object without an ownership mark. A template string builds the sentence.",
           },
           {
             from: 14,
             to: 20,
-            note: "The program starts at `main`. `String::from` makes text this value keeps. `describe(&user)` only looks at the user, and `println!` prints the result.",
-            typescript: "TypeScript can run code at the top of the file, with no `main`. Text is a normal value, and `console.log` is a regular function.",
+            note: "`main` starts the program. `String::from` creates text that `user` owns. `describe(&user)` only reads the user. `println!` prints the result.",
+            typescript: "TypeScript can run code at the top level, with no `main`. Text is a normal value. `console.log` is a regular function.",
           },
         ],
         code: `struct User {
@@ -152,77 +152,77 @@ fn main() {
       },
     },
     note:
-      "This small program does not show speed or safety differences. Those show up as programs get bigger. Here, notice the shape of the data, and that every value is written out.",
+      "This small program does not show speed or safety. Those differences appear in larger programs. Notice the data shape and how values are written.",
   },
   differences: {
     go: {
-      summary: "Go keeps a familiar shape, then asks you to write the labels out.",
+      summary: "Go keeps a familiar shape. You write the labels yourself.",
       points: [
-        "A struct is a named group of fields. You do not write a separate object style. You write `User{Name: ...}`.",
-        "Any field you leave out gets a starting value. An `int` becomes 0 and a string becomes an empty string, not `undefined`.",
-        "A name that starts with a capital letter can be used from other files.",
-        "Go refuses unused names and unused imports, so small mistakes are caught before the program runs.",
+        "A struct is a named group of fields. You write `User{Name: ...}`.",
+        "Omitted fields get zero values. An `int` becomes 0. A string becomes empty, not `undefined`.",
+        "Names that start with a capital letter are available to other files.",
+        "Go rejects unused names and imports. This catches some mistakes before the program runs.",
       ],
     },
     rust: {
-      summary: "Rust keeps the same kind of data, then adds strict rules about who keeps it.",
+      summary: "Rust keeps the same data shape. It adds strict ownership rules.",
       points: [
-        "`String` keeps its own text in memory that can grow. In this example the function takes `&User`, so it looks at the user instead of taking it.",
-        "Every field must be filled in. There is no `undefined`, no `null`, and no default filled in for you.",
-        "Fields stay private unless you mark them `pub`. This example is all in one place, so it can read them directly.",
-        "Rust checks, before the program runs, that memory is used safely. That is why the first Rust programs can feel like a back and forth.",
+        "`String` owns text that can grow. Here, `describe` takes `&User`, so it only reads the user.",
+        "Every field must have a value. Rust has no `undefined`, `null`, or automatic default.",
+        "Fields are private unless marked `pub`. This example uses them in one module.",
+        "Rust checks memory safety before the program runs. Your first Rust programs may need several fixes.",
       ],
     },
     caveat:
-      "It is tempting to say Go is simple and Rust is complex. A more useful split is where each language puts the extra work. Go puts it in code you write out and can predict. Rust puts it in checks that happen before the program runs. Both give up some shortcuts you get from TypeScript.",
+      "Go asks you to write more code. Rust adds checks before runtime. Both are less flexible than TypeScript.",
   },
   takeaways: [
-    "Go is built for small programs you write out clearly, fast builds, and tools that come with the language and are easy to read.",
-    "Rust is built to keep memory safe and fast, without a cleaner that throws unused memory away for you.",
-    "TypeScript runs inside a JavaScript program. Go and Rust turn your code into a program file you can run on its own.",
-    "Learn how each language thinks before you memorize the spelling. Most trouble comes from TypeScript habits that no longer fit.",
+    "Go supports small, clear programs, fast builds, and standard tools that are easy to read.",
+    "Rust aims for memory safety and speed without automatic memory cleanup.",
+    "TypeScript runs inside a JavaScript program. Go and Rust usually build one standalone program file.",
+    "Learn the rules before you memorize the syntax. Most trouble comes from TypeScript habits that no longer fit.",
   ],
   exercise: {
-    task: "Create a Project type, or a struct, in all three languages with a name and a star count, then print a one-line summary.",
+    task: "Create a `Project` type or struct in all three languages. Add a name and star count. Print a one-line summary.",
     requirements: [
       "Use a string for the name and a whole number for the star count.",
-      "Create one project called “BeyondTS” with 12 stars.",
+      "Create one project named “BeyondTS” with 12 stars.",
       "Print: BeyondTS has 12 stars.",
-      "In Rust, do not copy the `String` just to print it. Look at it instead.",
+      "In Rust, print the `String` by borrowing it. Do not copy it.",
     ],
-    hint: "Start with the TypeScript version you would write in ten seconds. Then ask which parts are types, which parts are values, and who keeps those values. In Rust, looking at a string costs less than copying it.",
+    hint: "Start with TypeScript. Ask which parts are types, which are values, and who owns them. In Rust, borrowing costs less than copying.",
   },
   quiz: [
     {
-      question: "When a TypeScript program runs, what happens to its types?",
+      question: "What happens to TypeScript types when the program runs?",
       options: [
         "The JavaScript program checks them while it runs",
         "They are removed before the program runs",
-        "They are turned into Go interfaces, named lists of methods",
+        "They turn into Go interfaces, named lists of methods",
       ],
       correctIndex: 1,
       explanation:
-        "TypeScript types help you while you write. The JavaScript that comes out has no type labels, so any check while the program runs needs its own code.",
+        "TypeScript types help as you write. The generated JavaScript has no type labels. Runtime checks need their own code.",
     },
     {
       question:
-        "Which language tracks who keeps a value, and who is only looking at it, in order to manage memory?",
+        "Which language tracks who owns a value and who only reads it?",
       options: ["TypeScript", "Go", "Rust"],
       correctIndex: 2,
       explanation:
-        "Rust checks those rules before the program runs. Go and JavaScript clean up unused memory for you instead.",
+        "Rust checks these rules before runtime. Go and JavaScript clean up unused memory for you.",
     },
     {
       question:
-        "Why can a Go or Rust service be easier to put on a server than a Node.js one?",
+        "Why is a Go or Rust service often easier to put on a server?",
       options: [
-        "They cannot use libraries written by other people",
-        "They usually become a program file that does not need the language installed next to it",
+        "They cannot use other people's libraries",
+        "They usually become one program file, with no language install needed",
         "They do not need an operating system",
       ],
       correctIndex: 1,
       explanation:
-        "A finished Go or Rust service is usually one program file. You do not also have to ship Node.js or the `node_modules` folder.",
+        "A Go or Rust service usually builds one program file. You need not ship Node.js or `node_modules` with it.",
     },
   ],
 };

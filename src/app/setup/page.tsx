@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CheckCircle2, Terminal } from "lucide-react";
 import { CommandBlock } from "@/components/setup/command-block";
-import { InlineCode } from "@/components/inline-code";
 import { buttonVariants } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "Local setup",
   description:
-    "Install Bun, Go and Rust, then compile and run the BeyondTS examples on your own computer.",
+    "Install Bun, Go, and Rust. Then run the BeyondTS examples on your computer.",
 };
 
 const anchors = [
@@ -33,8 +32,8 @@ export default function SetupPage() {
               Run the examples on your own machine.
             </h1>
             <p className="mt-4 max-w-2xl text-pretty text-[16px] leading-7 text-muted-foreground">
-              You can read every lesson without installing anything. When you want to run the
-              examples, this is the short path from a terminal to TypeScript, Go and Rust.
+              You can read every lesson without installing anything.
+              To run the examples, follow these steps for TypeScript, Go, and Rust.
             </p>
           </div>
 
@@ -57,9 +56,9 @@ export default function SetupPage() {
           <div className="flex items-start gap-3">
             <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[var(--brand)]" />
             <p className="text-[12.5px] leading-6 text-muted-foreground">
-              <span className="font-medium text-foreground">First, check what you have.</span> Open a
-              terminal and run the version commands below. If a command is missing, install that
-              tool and open a fresh terminal so your PATH updates.
+              <span className="font-medium text-foreground">Check what you have.</span> Open a terminal
+              and run the version commands. If a command is missing, install the tool.
+              Then open a new terminal.
             </p>
           </div>
         </div>
@@ -69,16 +68,16 @@ export default function SetupPage() {
             id="bun"
             number="01"
             title="Bun and TypeScript"
-            description="Bun is the JavaScript runtime and package manager for BeyondTS. It runs TypeScript files directly. Install it from bun.sh."
+            description="Bun runs TypeScript files and manages the BeyondTS packages. Install it from bun.sh."
             link={{ href: "https://bun.sh/docs/installation", label: "Install Bun" }}
           >
             <CommandBlock command={"bun --version"} label="Verify" />
             <p className="mt-3 text-[12px] leading-6 text-muted-foreground">
-              Bun runs a TypeScript file directly, without a separate compile step:
+              Bun runs a TypeScript file without a separate compile step:
             </p>
             <CommandBlock command={"bun hello.ts"} label="Run TypeScript" />
             <p className="mt-3 text-[12px] leading-6 text-muted-foreground">
-              Or compile it with the TypeScript compiler and run the emitted JavaScript:
+              Or compile TypeScript to JavaScript, then run it:
             </p>
             <CommandBlock command={"bunx tsc hello.ts --outDir dist\nbun dist/hello.js"} label="Compile + run" />
           </SetupSection>
@@ -87,16 +86,16 @@ export default function SetupPage() {
             id="go"
             number="02"
             title="Go"
-            description="Download the official installer for Windows, macOS or Linux, then verify that the go command is available."
+            description="Download the Go installer for Windows, macOS, or Linux. Then check the go command."
             link={{ href: "https://go.dev/dl/", label: "Download Go" }}
           >
             <CommandBlock command={"go version"} label="Verify" />
             <p className="mt-3 text-[12px] leading-6 text-muted-foreground">
-              From a folder containing main.go, create a module once and run the file:
+              In a folder with main.go, create a module once. Then run the file:
             </p>
             <CommandBlock command={"go mod init example\ngo run main.go"} label="Run Go" />
             <p className="mt-3 text-[12px] leading-6 text-muted-foreground">
-              Build a reusable executable. The Windows binary ends in .exe:
+              Build a program you can run again. On Windows, the file ends in .exe:
             </p>
             <CommandBlock command={"go build -o app main.go\n./app"} label="Build + run (macOS/Linux)" />
             <CommandBlock command={"go build -o app.exe main.go\n.\\app.exe"} label="Build + run (Windows)" />
@@ -106,32 +105,31 @@ export default function SetupPage() {
             id="rust"
             number="03"
             title="Rust"
-            description="Install Rust with rustup. On Windows, install the MSVC C++ build tools first, or choose the GNU toolchain during rustup setup."
+            description="Install Rust with rustup. On Windows, install the MSVC C++ build tools first. You can also choose the GNU toolchain during setup."
             link={{ href: "https://rustup.rs/", label: "Install with rustup" }}
           >
             <CommandBlock command={"rustc --version\ncargo --version"} label="Verify" />
             <p className="mt-3 text-[12px] leading-6 text-muted-foreground">
-              macOS and Linux can install rustup from a terminal:
+              On macOS or Linux, install rustup from a terminal:
             </p>
             <CommandBlock
               command={"curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh"}
               label="Install (macOS/Linux)"
             />
             <p className="mt-3 text-[12px] leading-6 text-muted-foreground">
-              Compile a single file with rustc, then run the binary:
+              Compile one file with rustc. Then run the program:
             </p>
             <CommandBlock command={"rustc main.rs\n./main"} label="Compile + run (macOS/Linux)" />
             <CommandBlock command={"rustc main.rs\n.\\main.exe"} label="Compile + run (Windows)" />
             <p className="mt-3 text-[12px] leading-6 text-muted-foreground">
-              For a real project, Cargo manages dependencies, builds and tests:
+              Cargo manages dependencies, builds, and tests for a Rust project:
             </p>
             <CommandBlock command={"cargo new hello\ncd hello\ncargo run"} label="Cargo project" />
             <div className="mt-3 flex items-start gap-2 rounded-lg border border-border bg-card px-3 py-2.5 text-[11px] leading-5 text-muted-foreground">
               <Terminal className="mt-0.5 size-3.5 shrink-0" />
               <span>
-                BeyondTS can validate Rust examples through the official Rust Playground if your
-                machine has no local linker. Installing MSVC Build Tools (or a GNU toolchain) lets
-                you compile and run Rust locally.
+                Without a local linker, BeyondTS can check Rust examples on the official Rust Playground.
+                Install MSVC Build Tools or the GNU toolchain to run Rust on your computer.
               </span>
             </div>
           </SetupSection>
@@ -140,15 +138,14 @@ export default function SetupPage() {
             id="project"
             number="04"
             title="Run BeyondTS"
-            description="The project is a Next.js app. Install its dependencies, start the development server, and open the local URL."
+            description="Install the BeyondTS packages. Start the development server, then open the local URL."
           >
             <CommandBlock command={"bun install\nbun run dev"} label="Start BeyondTS" />
             <p className="mt-3 text-[12px] leading-6 text-muted-foreground">
-              The terminal prints a local address such as http://localhost:3000. Open it in your
-              browser.
+              Open the local address shown in your terminal, such as http://localhost:3000.
             </p>
             <p className="mt-3 text-[12px] leading-6 text-muted-foreground">
-              To type-check, lint, build and compile every lesson example:
+              Check types, code style, the production build, and every lesson example:
             </p>
             <CommandBlock command={"bun run typecheck\nbun run lint\nbun run build\nbun run validate:examples"} label="Verify the project" />
           </SetupSection>
@@ -162,7 +159,7 @@ export default function SetupPage() {
             <OfficialLink href="https://doc.rust-lang.org/book/" label="The Rust Book" />
           </div>
           <p className="mt-4 text-[11px] leading-5 text-muted-foreground">
-            Commands may change as toolchains evolve. These links are the source of truth.
+            Tools can change. Use these official docs for the latest instructions.
           </p>
         </div>
 

@@ -5,28 +5,28 @@ export const memoryManagement: Lesson = {
   number: 20,
   title: "Memory management",
   description:
-    "The garbage collector, which cleans up unused memory for you, who keeps a value, and what each language costs you in practice.",
+    "Compare garbage collection with Rust ownership and `Drop`. See when each language frees memory and what can still leak.",
   difficulty: "Advanced",
   minutes: 12,
   moduleId: "language-differences",
   learn: [
-    "Where TypeScript, Go, and Rust ask for memory",
-    "How a garbage collector differs from ownership, who keeps the value, and `Drop`, the cleanup that runs when the owner is done",
-    "Why a Rust value is freed at a moment you can point to",
+    "Where TypeScript, Go, and Rust store values",
+    "How garbage collection differs from ownership and `Drop`",
+    "Why Rust frees an owned value at a clear point",
   ],
   typescript: {
     intro:
-      "TypeScript runs on JavaScript's garbage collector, which cleans up unused memory for you. You create objects and arrays without tracking how long they live. The runtime frees them when nothing can reach them. That removes a whole class of bugs. It also hides when memory is asked for, and it can keep memory longer than you expect.",
+      "A garbage collector frees data when nothing can reach it. You do not track object lifetimes. This prevents bugs but hides memory requests and cleanup times.",
     points: [
-      "A simple value, such as a number, is cheap. Objects, arrays, and closures ask for heap memory. A closure is a function that remembers values from where it was written. Heap memory can outlive the function.",
-      "A look that something can still reach keeps the whole group of connected objects alive.",
-      "A closure, and a cache that lives a long time, often keep memory by accident.",
-      "`WeakMap` and `WeakRef` can hold a look at a value without stopping the garbage collector from cleaning it up.",
+      "Numbers are cheap. Objects, arrays, and closures use heap memory. A closure is a function that remembers values from where it was written.",
+      "One reachable reference can keep a whole group of connected objects alive.",
+      "Closures and long-lived caches often keep memory alive by accident.",
+      "`WeakMap` and `WeakRef` can refer to a value without preventing its cleanup.",
     ],
   },
   comparison: {
     problem:
-      "Ask for memory for three zeros, return the collection from a helper, and print its length. The printed number is simple. Who keeps the value is the part to notice.",
+      "Create three zeros, return them from a helper, and print the list length. The output is simple. Focus on who owns the data.",
     code: {
       typescript: {
         filename: "data.ts",
@@ -44,26 +44,26 @@ console.log(data.length);`,
           {
             from: 1,
             to: 1,
-            note: "This line says the file is a program you can run.",
-            typescript: "A TypeScript file does not need a package line.",
+            note: "`package main` marks this file as a runnable Go program.",
+            typescript: "TypeScript needs no package line.",
           },
           {
             from: 3,
             to: 3,
-            note: "This brings in the tool that prints the length.",
+            note: "Import `fmt` to print the length.",
             typescript: "`console.log` is already available.",
           },
           {
             from: 5,
             to: 7,
-            note: "`makeData` gives back a list. `make` creates space for three zeros, and the list points at that space.",
-            typescript: "In TypeScript, `new Array(3).fill(0)` creates an array of three zeros in memory that is cleaned up for you.",
+            note: "`makeData` returns a list. `make` creates space for three zeros, and the list refers to that space.",
+            typescript: "`new Array(3).fill(0)` creates three zeros. JavaScript's garbage collector later frees unreachable arrays.",
           },
           {
             from: 9,
             to: 12,
-            note: "`main` receives the list and prints how many items it has. The closing `}` ends `main`. After that, once nothing can reach the list's memory, it is cleaned up for you.",
-            typescript: "In TypeScript, the array is cleaned up when nothing can still reach `data`.",
+            note: "`main` receives the list and prints its length. The last `}` ends `main`. The collector can free the array after nothing can reach it.",
+            typescript: "The array can be freed after nothing can reach `data`.",
           },
         ],
         code: `package main
@@ -86,14 +86,14 @@ func main() {
           {
             from: 1,
             to: 3,
-            note: "`make_data` creates a list of three zeros and gives it back. After the return, the caller is the one who keeps this value.",
-            typescript: "In TypeScript, what comes back is a name pointing at flexible memory. That memory is cleaned up for you later.",
+            note: "`make_data` creates and returns a list of three zeros. Ownership moves to the caller.",
+            typescript: "TypeScript returns a reference to the array. The garbage collector manages its memory.",
           },
           {
             from: 5,
             to: 8,
-            note: "`main` is the one who keeps the list. When `main` ends, that memory is freed right away. The closing `}` ends `main`.",
-            typescript: "In TypeScript, JavaScript decides later, on its own, when to clean up an array that nothing can reach.",
+            note: "`main` owns the list. The last `}` ends `main`, so Rust frees the list's memory there.",
+            typescript: "JavaScript may free the array later, when the collector runs and nothing can reach it.",
           },
         ],
         code: `fn make_data() -> Vec<i32> {
@@ -108,77 +108,77 @@ fn main() {
       },
     },
     note:
-      "All three print 3. Only Rust frees the list at a moment you can point to: the end of `main`. Go and JavaScript clean up unused memory later, when they decide to. Rust gives you a clear moment. The others give you less to think about.",
+      "All print 3. Rust frees the list when `main` ends. Go and JavaScript free it later, when their collectors run. Rust makes the timing clear.",
   },
   differences: {
     go: {
-      summary: "The runtime manages memory with a garbage collector, which cleans up unused memory for you, and it can run alongside your code.",
+      summary: "Go's runtime uses a garbage collector. It can run alongside your code.",
       points: [
-        "A local value may stay on the stack, memory that ends with the function, or move to the heap, memory that can live longer. Escape analysis, a check while the program is built, decides.",
-        "A slice, a view of a list, and a map keep their storage reachable through pointers inside them. A pointer is an address that points at a value.",
-        "You can tune the collector with `GOGC` and related settings. You rarely free memory yourself.",
-        "A finalizer is a function that runs when the collector frees a value. You cannot predict when it runs. Prefer cleanup you call yourself, through a `Close` method.",
+        "A local value may stay on the stack, which ends with the function, or move to the longer-lived heap. Escape analysis decides while the program is built.",
+        "A slice header and a map hold pointers to their storage. A pointer is an address of a value.",
+        "Tune the collector with `GOGC` and related settings. You rarely free memory yourself.",
+        "A finalizer runs when the collector frees a value. Its timing is not predictable. Prefer explicit cleanup with `Close`.",
       ],
     },
     rust: {
-      summary: "Ownership, who keeps the value, and `Drop` decide the exact moment memory is freed.",
+      summary: "Rust uses ownership and `Drop` to free memory at a clear point.",
       points: [
-        "A value on the stack is taken back when the block ends. `Box` and `Vec` keep heap memory, which can outlive the function that asked for it.",
-        "`Drop` runs cleanup at a moment you can point to. That is the basis of RAII: holding a value keeps a resource, and leaving scope releases it.",
-        "`Rc` and `Arc` share ownership, so more than one part of the program keeps the value. A cycle, where values point at each other, can leak unless you break it with `Weak`.",
-        "The borrow checker, the check that stops conflicting looks, prevents use-after-free and most bugs from two names changing the same value. It does that while you write.",
+        "Stack values are freed when their block ends. `Box` and `Vec` store data on the heap, which can outlive the function.",
+        "`Drop` runs cleanup at a clear point. This supports `RAII`: holding a value keeps a resource, and leaving scope releases it.",
+        "`Rc` and `Arc` share ownership. A cycle, where values refer to each other, can leak. Break it with `Weak`.",
+        "The borrow checker prevents `use-after-free` while you write. It also stops most bugs where two names change the same value.",
       ],
     },
     caveat:
-      "A garbage collector does not mean nothing can leak. A JavaScript closure, a function that remembers values from where it was written, or a cache, can keep a group of objects alive forever. A Go map can keep large values alive. Rust has no collector. `mem::forget`, cycles of references, and global state can still leak. Safe memory, no leaks, and cleanup at a moment you can point to are three different promises.",
+      "Collectors can leak when closures, caches, or Go maps stay reachable. Rust can leak with `mem::forget`, cycles, or global state. Safety does not prevent leaks.",
   },
   takeaways: [
-    "TypeScript and Go give up some control and use a garbage collector, which cleans up unused memory for you.",
-    "Rust frees a value it owns at a moment you can point to, through `Drop`.",
-    "Stack memory ends with the function. Heap memory can live longer. That split is hidden in Go and JavaScript. In Rust you write it down.",
-    "A look that something can still reach keeps memory alive in every language.",
-    "Choose who keeps the value, a shared look, or a garbage collector, based on how long the value needs to live.",
+    "TypeScript and Go use garbage collectors. You give up some control over cleanup.",
+    "Rust frees owned values at a clear point through `Drop`.",
+    "Stack memory ends with the function. Heap memory can live longer. Go and JavaScript hide this split. Rust makes it visible.",
+    "A reachable reference keeps memory alive in every language.",
+    "Choose ownership, shared references, or garbage collection based on how long the data must live.",
   ],
   exercise: {
-    task: "Ask for a list of three values, return it from a helper, and print its length in all three languages.",
+    task: "Create a list of three values in each language. Return it from a helper and print its length.",
     requirements: [
-      "TypeScript: return an array from a function and explain when the garbage collector can free it.",
-      "Go: return a slice, a view of a list, from a helper and explain what the slice header points at.",
-      "Rust: return a `Vec` and name the exact moment it is dropped, when its memory is freed.",
+      "TypeScript: return an array and explain when the garbage collector can free it.",
+      "Go: return a slice and explain what its header points to.",
+      "Rust: return a `Vec` and name the exact point where it is dropped.",
       "Print the length.",
-      "Add one sentence about a possible leak, or a way each language can keep memory longer than you expect.",
+      "Add one sentence about a possible leak. Or explain how each language can keep memory longer than expected.",
     ],
-    hint: "In Go, the slice header contains a pointer, an address that points at a value, plus a length and a capacity. In Rust, the `Vec` keeps its heap memory and frees it when the name leaves scope. In TypeScript, the array can be cleaned up when nothing that can still be reached points at it.",
+    hint: "A Go slice header has a pointer, length, and capacity. A Rust `Vec` frees its heap memory when its owner leaves scope. TypeScript can free unreachable arrays.",
   },
   quiz: [
     {
-      question: "Which language frees an owned `Vec`, a list the program keeps, at a moment you can point to?",
+      question: "Which language frees an owned `Vec` at a clear point?",
       options: ["TypeScript", "Go", "Rust"],
       correctIndex: 2,
       explanation:
-        "Rust runs `Drop` when the name that keeps the value leaves scope. Go and JavaScript use a garbage collector, which cleans up unused memory for you. They do not give you one fixed moment when that happens.",
+        "Rust runs `Drop` when the owner leaves scope. Go and JavaScript use garbage collectors, so cleanup does not happen at one fixed time.",
     },
     {
       question: "What does a Go slice header contain? A slice is a view of a list.",
       options: [
         "Only a length",
-        "A pointer, an address that points at a value, a length, and a capacity",
-        "A full copy of the array behind the slice",
+        "A pointer, a length, and a capacity",
+        "A full copy of the array",
       ],
       correctIndex: 1,
       explanation:
-        "A slice is a small record with a pointer to the array behind it, a length, and a capacity, how much room it has. Copying the slice copies that record, not the items.",
+        "A slice header points to the array and stores a length and capacity. Copying the slice copies this header, not the array items.",
     },
     {
-      question: "Which statement about a garbage collector, which cleans up unused memory for you, is accurate?",
+      question: "Which statement about garbage collectors is true?",
       options: [
-        "It stops every kind of memory leak",
-        "It frees objects nothing can reach, but a cache something can still reach can keep memory",
-        "It makes stack memory, which ends with the function, impossible",
+        "They stop every memory leak",
+        "They free unreachable objects, but reachable caches can keep memory",
+        "They make stack memory impossible",
       ],
       correctIndex: 1,
       explanation:
-        "A collector frees memory that nothing can reach. It cannot free an object that a cache, a closure, or a global name can still reach. A closure is a function that remembers values from where it was written.",
+        "A collector cannot free data that a cache, closure, or global name can still reach. A closure is a function that remembers values from where it was written.",
     },
   ],
 };

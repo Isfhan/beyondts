@@ -5,28 +5,28 @@ export const arraysSlicesVectors: Lesson = {
   number: 8,
   title: "Arrays, slices and vectors",
   description:
-    "Lists with a fixed size, lists that can grow, and lists a value keeps for itself.",
+    "Compare fixed arrays, Go slices, and Rust vectors. Learn which lists can grow and how they store items.",
   difficulty: "Beginner",
   minutes: 10,
   moduleId: "core-fundamentals",
   learn: [
-    "Why a Go slice is a different thing from an array",
-    "How Rust splits a fixed array from a `Vec`, a list that can grow",
-    "What `append`, `push`, `len`, and spare room actually change",
+    "Why a Go slice is different from an array",
+    "How Rust separates fixed arrays from `Vec`, a list that can grow",
+    "What `append`, `push`, `len`, and spare capacity change",
   ],
   typescript: {
     intro:
-      "A TypeScript array is one list that can grow. Its length can change at any time, and several names can point at the same list. That is convenient, and it hides the split between the stored items and the name that points at them.",
+      "A TypeScript array can grow. Its length can change, and several names can point to the same list. This hides how the stored items and the names are separate.",
     points: [
       "`number[]` can grow. `push` adds an item, and `length` changes.",
-      "Arrays are shared. Two names can point at the same stored items.",
-      "Reading by index gives you the item's type. An index past the end is `undefined` when the program runs, unless a check stops it.",
-      "A readonly array, or a tuple with a fixed list of types, adds checks while you write. Those checks do not change the JavaScript array underneath.",
+      "Two names can point to the same array and share its stored items.",
+      "An index gives you the item's type. A read past the end gives `undefined` at run time unless you check it.",
+      "A readonly array or a tuple adds type checks. These checks do not change the JavaScript array underneath.",
     ],
   },
   comparison: {
     problem:
-      "Keep a small list of scores, add one score, change the first score, then print the list length and the total. The same steps show the difference between a fixed array, a Go slice, and a Rust `Vec`.",
+      "Keep a small list of scores. Add one and change the first. Print the length and total. Compare the fixed array, Go slice, and Rust `Vec`.",
     code: {
       typescript: {
         filename: "scores.ts",
@@ -50,44 +50,44 @@ console.log(total);`,
           {
             from: 1,
             to: 1,
-            note: "This line says the file is a program you can run.",
-            typescript: "A TypeScript file does not need a package line.",
+            note: "The `package` line marks this file as a runnable program.",
+            typescript: "TypeScript does not need a `package` line.",
           },
           {
             from: 3,
             to: 3,
-            note: "This brings in the printing tool.",
+            note: "The import provides printing through `fmt`.",
             typescript: "`console.log` is already available.",
           },
           {
             from: 5,
             to: 6,
-            note: "The program starts at `main`. This array has exactly three items, and that size is part of its type.",
-            typescript: "A TypeScript array can grow or shrink. There is no fixed-size array when the program runs.",
+            note: "The program starts at `main`. This array has three items, and its size is part of the type.",
+            typescript: "A TypeScript array can grow or shrink. It has no fixed size at run time.",
           },
           {
             from: 7,
             to: 8,
-            note: "A slice is a list that can grow. It starts with two items. `append` gives you back a list that may reuse the old storage or get new storage.",
-            typescript: "`push` changes the same array and gives back the new length.",
+            note: "The slice starts with two items and can grow. `append` returns a slice that may reuse or replace its storage.",
+            typescript: "`push` changes the same array and returns the new length.",
           },
           {
             from: 9,
             to: 9,
-            note: "The first item is at position 0. Changing an item changes the list's stored values.",
-            typescript: "The same assignment changes the array in place. The first item is also at position 0.",
+            note: "Index `0` selects the first item. The assignment changes the value stored in the slice.",
+            typescript: "The assignment also changes the array in place. Its first item is at index `0`.",
           },
           {
             from: 11,
             to: 14,
-            note: "`range` gives the position and a copy of each value. The position is thrown away, and `total` adds the values up.",
+            note: "`range` provides an index and a copy of each value. The code discards the index and adds each value to `total`.",
             typescript: "`for...of` gives you each value directly.",
           },
           {
             from: 16,
             to: 18,
-            note: "`len` tells you how many items are in the list. Both collections have three, and the total is 65. The closing `}` ends `main`.",
-            typescript: "`length` tells you how many items are in the array. The total is printed on its own line.",
+            note: "`len` counts each list's items. Both counts are three, and the total is 65. The final `}` closes `main`.",
+            typescript: "`length` counts the array's items. The total prints on its own line.",
           },
         ],
         code: `package main
@@ -116,32 +116,32 @@ func main() {
           {
             from: 1,
             to: 4,
-            note: "The program starts at `main`. The array stays at three items. The vector lives in flexible memory and can grow.",
-            typescript: "Both of these are ordinary arrays that can grow.",
+            note: "The program starts at `main`. The array stays at three items. The `Vec` uses growable memory.",
+            typescript: "Both values are ordinary arrays that can grow.",
           },
           {
             from: 5,
             to: 6,
-            note: "`push` adds an item, and the next line changes the first item. The name has to be `mut`, or Rust will refuse the change.",
-            typescript: "`push` and changing an item by position work with no extra word.",
+            note: "`push` adds an item, and the next line changes the first item. `scores` needs `mut` to allow both changes.",
+            typescript: "`push` and index assignment need no extra keyword.",
           },
           {
             from: 7,
             to: 7,
-            note: "`total` starts at zero. It is `mut` because the loop will change it.",
-            typescript: "The total uses `let` because the loop will point it at a new number.",
+            note: "`total` starts at zero. It needs `mut` because the loop changes it.",
+            typescript: "The total uses `let` because the loop assigns it a new number.",
           },
           {
             from: 8,
             to: 10,
-            note: "The loop looks at the vector with `&`, so you can still use the vector afterward. `*score` follows that look and reads the number.",
+            note: "The loop borrows the `Vec` with `&`, so the vector remains usable. `*score` reads the number through that borrow.",
             typescript: "The loop reads the same array directly.",
           },
           {
             from: 12,
             to: 16,
-            note: "`len` tells you how many items each collection has. Those counts and the total are printed, then `main` ends.",
-            typescript: "Both lengths and the total are printed with one `console.log`.",
+            note: "`len` counts each collection's items. The code prints both counts and the total, then `main` ends.",
+            typescript: "Both lengths and the total print with one `console.log`.",
           },
         ],
         code: `fn main() {
@@ -164,49 +164,49 @@ func main() {
       },
     },
     note:
-      "The printed values match. The lists do not. TypeScript has one array that can grow. Go has a fixed array, and a slice that points at the stored items and can grow. Rust has a fixed array and a `Vec` that keeps its own growing list. `append` and `push` can both need more room. Go is the one that also shows how much spare room the list has.",
+      "The outputs match. Go and Rust separate fixed arrays from growable lists. Both `append` and `push` may need more space. Go also exposes capacity.",
   },
   differences: {
     go: {
       summary:
-        "An array has a fixed length. A slice is a small record that points at a stored array and can grow.",
+        "An array has a fixed length. A slice points to a stored array and can grow.",
       points: [
-        "The length of `[3]int` is part of the type. `[4]int` is a different type.",
-        "A slice holds a pointer, a length, and a capacity, which is how much room was set aside. `append` may reuse that stored array, or ask for a new one.",
-        "Slices can share one stored array. Changing an item through one slice can show up through another.",
-        "An index past the end panics, which stops the program. Check the length, or use a `range` loop, when you are not sure the index is safe.",
+        "The length of `[3]int` is part of its type. `[4]int` is a different type.",
+        "A slice holds a pointer, a length, and a capacity. Capacity is its reserved space. `append` may reuse the stored array or request a new one.",
+        "Slices can share one stored array. A change through one slice can appear through another.",
+        "An out-of-range index panics and stops the program. Check the length or use `range` if the index may be unsafe.",
       ],
     },
     rust: {
       summary:
-        "An array has a fixed size and sits inside the value. `Vec` is a list the value keeps, stored in memory that can grow.",
+        "An array has a fixed size and sits inside the value. A `Vec` owns a growable list in separate memory.",
       points: [
-        "`[T; N]` has a length that is fixed before the program runs. `Vec<T>` keeps its own block of memory and can grow.",
-        "Reading with brackets panics, and stops the program, when the index is past the end. `get` returns an `Option` instead, so you have to handle the missing case.",
-        "Looking at a `Vec` with `&` lets you read it. The name that keeps the list still keeps it.",
-        "Capacity is spare room that was set aside. `len` is the number of items. Use `with_capacity` when you already know the final size.",
+        "`[T; N]` has a fixed length set before the program runs. `Vec<T>` owns its memory and can grow.",
+        "Bracket reads panic and stop the program if the index is out of range. `get` returns an `Option`, so you must handle a missing item.",
+        "Borrowing a `Vec` with `&` lets you read it. The original owner keeps the list.",
+        "Capacity is reserved spare space. `len` counts items. Use `with_capacity` when you know the final size.",
       ],
     },
     caveat:
-      "A TypeScript array is closer to a Rust `Vec` than to a Go slice. They are alike because both can grow. A JavaScript array can have holes. A Go slice always sits on one stored array with items next to each other. Rust `Vec` items sit next to each other too, and every item is filled in. `length` counts items you can use. Go's `cap` and Rust's `capacity` count extra room that was set aside.",
+      "JavaScript arrays can have holes. Go slices and Rust `Vec` values have no holes. `len` counts items. Go's `cap` and Rust's `capacity` count spare space.",
   },
   takeaways: [
-    "A Go array is a value with a fixed size. A slice is the everyday list that can grow.",
-    "Rust makes the fixed or growable choice clear: an array, or a `Vec`.",
-    "TypeScript has one array type, so it hides whether the stored items are shared or replaced with a bigger block.",
-    "Reading past the end stops a Go or Rust program. Use a checked read when the index might be too big.",
-    "Use `range` or `for...of` when you do not need the position of each item.",
+    "A Go array is a value with a fixed size. A slice is the usual list that can grow.",
+    "Rust makes the choice clear: use an array or a `Vec`.",
+    "TypeScript has one array type. It hides whether storage is shared or replaced with a larger block.",
+    "Out-of-range reads stop Go and Rust programs. Use a checked read if the index may be too large.",
+    "Use `range` or `for...of` when you do not need each item's index.",
   ],
   exercise: {
-    task: "Build a small shopping list in all three languages. Add three items, change the second item, print how many items are in the list, and join the items into one line.",
+    task: "Build a small shopping list in all three languages. Add three items. Change the second item. Print the item count and join the items into one line.",
     requirements: [
       "In TypeScript, start with two items and `push` a third.",
-      "In Go, use a slice and `append`. Also create a fixed array of the same size so you can compare them.",
-      "In Rust, use a `Vec` and look at it with `&` while you loop.",
+      "In Go, use a slice and `append`. Also create a fixed array of the same size for comparison.",
+      "In Rust, use a `Vec`. Borrow it with `&` while you loop.",
       "Print the length and the joined list.",
-      "Say why changing one item in Go can show up in another look at the same stored items.",
+      "Explain why a Go change can appear through another slice that shares the same storage.",
     ],
-    hint: "Go's `strings.Join(items, \", \")` needs the `strings` import. Rust's `items.join(\", \")` works on a slice of strings. In TypeScript, `items.join(\", \")` is already there.",
+    hint: "Go's `strings.Join(items, \", \")` needs the `strings` import. Rust's `items.join(\", \")` works on a string slice. TypeScript already provides `items.join(\", \")`.",
   },
   quiz: [
     {
@@ -214,18 +214,18 @@ func main() {
       options: ["A fixed array", "A slice", "A string"],
       correctIndex: 1,
       explanation:
-        "A slice is a small record with a pointer, a length, and spare room. `append` can grow it. A fixed array's length is part of its type.",
+        "A slice holds a pointer, a length, and spare capacity. `append` can grow it. A fixed array's length is part of its type.",
     },
     {
       question:
-        "Which Rust method returns an `Option` instead of stopping the program on a bad index?",
+        "Which Rust method returns an `Option` instead of panicking on a bad index?",
       options: ["`get`", "`index`", "`at`"],
       correctIndex: 0,
       explanation:
-        "`Vec::get` returns `Option<&T>`, so you must handle the missing case. Reading with brackets panics, and stops the program, when the index is past the end.",
+        "`Vec::get` returns `Option<&T>`, so you must handle a missing item. Bracket reads panic and stop the program when the index is out of range.",
     },
     {
-      question: "What does a TypeScript array hide, compared with Go and Rust?",
+      question: "What does a TypeScript array hide compared with Go and Rust?",
       options: [
         "The type of each item",
         "Whether its stored items are shared, or replaced with a new block",
@@ -233,7 +233,7 @@ func main() {
       ],
       correctIndex: 1,
       explanation:
-        "A TypeScript array is always a list that can grow, and names point at it. A Go slice can share its stored array with another slice. Rust keeps a fixed array separate from a `Vec`, which keeps its own growing list.",
+        "TypeScript names point to one growable array. Go slices can share stored arrays. Rust keeps fixed arrays separate from `Vec` values, which own their storage.",
     },
   ],
 };

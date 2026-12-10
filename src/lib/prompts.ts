@@ -10,9 +10,9 @@ export type PromptGoal =
 
 type CodeSamples = Record<Language, { code: string; output: string }>;
 
-const roleContext = `You are a patient senior Go and Rust engineer teaching a TypeScript developer. I already understand TypeScript types, functions, objects, promises, async/await and basic backend concepts. Do not reteach programming fundamentals.`;
+const roleContext = `Teach a TypeScript developer who already knows types, functions, objects, and async code. Skip basic programming lessons.`;
 
-const guardrails = `Use short paragraphs and plain English. Do not invent language features or APIs. If a claim depends on a library or framework, say so. If something is uncertain, ask for the missing context instead of guessing.`;
+const guardrails = `Use plain English and short paragraphs. Do not invent APIs. Name any library or framework you use. If context is missing, ask before you guess.`;
 
 function codeFence(language: string, code: string) {
   return `\`\`\`${language}\n${code.trim()}\n\`\`\``;
@@ -49,12 +49,12 @@ Expected output:
 ${code.typescript.output.trim()}
 \`\`\`
 
-Teach me this lesson in this order:
-1. Explain the core idea in two sentences, starting from TypeScript.
-2. Walk through the important Go and Rust lines. For each line, say what it does, why it is needed, and what TypeScript does instead or why TypeScript does not need it.
-3. Point out any place where a one-to-one comparison would be misleading.
-4. Give me one tiny modification to try, without giving me the solution yet.
-5. Finish with three short questions and wait for my answers before revealing the explanations.
+Teach me in this order:
+1. Start with TypeScript and explain the idea in two sentences.
+2. Explain the key Go and Rust lines. Say what each line does, why it is there, and what TypeScript does instead.
+3. Note any comparison that does not match exactly.
+4. Give me one small change to try. Do not show the answer yet.
+5. Ask three short questions. Wait for my answers before explaining them.
 
 ${guardrails}`;
 }
@@ -71,13 +71,9 @@ export function buildLessonQuizPrompt({
 Quiz me on this lesson: ${title}
 Concept: ${description}
 
-Ask five questions, one at a time, starting easy and getting harder. Cover:
-- the TypeScript mental model
-- Go syntax and behavior
-- Rust syntax, ownership or types where relevant
-- one misleading comparison or common mistake
+Ask five questions, one at a time. Start easy and get harder. Cover TypeScript, Go, Rust, and one common mistake or misleading comparison.
 
-Wait for my answer before revealing whether it is correct. Then explain briefly and continue. Do not give me all questions at once.
+Wait for my answer before saying if it is correct. Explain briefly, then ask the next question.
 
 ${guardrails}`;
 }
@@ -94,14 +90,14 @@ export function buildLessonGeneratePrompt({
 I am learning this lesson: ${title}
 Concept: ${description}
 
-Act as a senior Go and Rust engineer. Create a new small variation of this lesson that I can use to practice. Show:
-1. A short TypeScript reference version.
-2. A complete, idiomatic Go version.
-3. A complete, idiomatic Rust version.
+Create a small version of this lesson for practice. Show:
+1. A short TypeScript version.
+2. A complete Go version that follows common Go style.
+3. A complete Rust version that follows common Rust style.
 
-Add comments only on lines where a TypeScript developer is likely to ask "why is this here?" or "why is this different?" Then give me three review questions to answer before I run the code.
+Comment only on lines that may look new or strange to a TypeScript developer. Then ask three review questions. Wait for my answers before suggesting fixes.
 
-Do not use unnecessary libraries. Do not invent APIs. Keep the example small enough to read in one sitting. Wait for my review before offering fixes.`;
+Use few libraries. Do not invent APIs. Keep the code short.`;
 }
 
 export function buildLessonReviewPrompt({
@@ -126,7 +122,7 @@ Expected output:
 ${code.typescript.output.trim()}
 \`\`\`
 
-Act as a strict but constructive reviewer. Check:
+Review the code. Check:
 - compile and type correctness
 - Go error handling, goroutine and shared-state safety
 - Rust ownership, borrowing, unnecessary clones and panic paths
@@ -134,7 +130,7 @@ Act as a strict but constructive reviewer. Check:
 - idiomatic style and missing tests
 - any TypeScript assumption that does not transfer
 
-Separate "must fix" from "nice to have". Quote the relevant line, explain why it matters to a TypeScript developer, and show the smallest safe patch. Do not rewrite the whole program unless I ask.
+Split issues into "must fix" and "nice to have". Quote the line, explain the risk, and show the smallest safe fix. Do not rewrite the whole program unless I ask.
 
 ${guardrails}`;
 }
@@ -158,7 +154,7 @@ export function buildGenericPrompt({
 
 Quiz me on: ${subject}${codeContext}
 
-Ask five questions one at a time. Start with the TypeScript mental model, then test Go, then Rust, then one comparison or debugging question. Wait for my answer before explaining. Adapt the difficulty to my answers.
+Ask five questions, one at a time. Cover TypeScript, Go, Rust, and one comparison or debugging question. Wait for each answer before explaining. Adjust the difficulty to my answers.
 
 ${guardrails}`;
   }
@@ -168,7 +164,7 @@ ${guardrails}`;
 
 Help me debug a Go or Rust problem related to: ${subject}${codeContext}
 
-First restate what the code or error is trying to do. Then:
+First say what the code is trying to do. Then:
 1. Explain the error in plain English.
 2. List the most likely causes, in order.
 3. Show the smallest safe fix.
@@ -185,14 +181,14 @@ ${guardrails}`;
 
 I want to practice by reading AI-generated code, not by typing every line: ${subject}${codeContext}
 
-Act as a senior Go and Rust engineer. Generate:
-1. A TypeScript reference version.
-2. An idiomatic Go version.
-3. An idiomatic Rust version.
+Generate:
+1. A TypeScript version.
+2. A complete Go version that follows common Go style.
+3. A complete Rust version that follows common Rust style.
 
-Explain the important Go and Rust lines, especially lines that have no TypeScript equivalent. Point out anything I must review manually before running it. End with three questions that test whether I understand the code.
+Explain the key Go and Rust lines, especially lines with no TypeScript match. Say what I should check. End with three questions about the code.
 
-Do not use unnecessary dependencies. Do not invent APIs. If the task is underspecified, ask one clarifying question first.
+Use few dependencies. Do not invent APIs. Ask one question first if the task is unclear.
 
 ${guardrails}`;
   }
@@ -202,7 +198,7 @@ ${guardrails}`;
 
 Review AI-generated Go or Rust code for this task: ${subject}${codeContext}
 
-Act as a strict but constructive code reviewer. Check:
+Review the code. Check:
 - compile and type correctness
 - idiomatic style
 - error handling
@@ -211,7 +207,7 @@ Act as a strict but constructive code reviewer. Check:
 - input validation and security
 - missing tests
 
-For each issue, explain why it matters to a TypeScript developer. Separate "must fix" from "nice to have". Do not rewrite the whole program unless I ask; show the smallest safe patch.
+For each issue, explain why it matters. Split issues into "must fix" and "nice to have". Show the smallest safe fix. Do not rewrite the whole program unless I ask.
 
 ${guardrails}`;
   }
@@ -221,15 +217,15 @@ ${guardrails}`;
 
 Give me a small practice project about: ${subject}.
 
-Make it achievable in 20–40 minutes. Include:
-- a one-paragraph goal
-- functional requirements
-- acceptance criteria
+Make a project I can finish in 20–40 minutes. Include:
+- a short goal
+- required features
+- a checklist for success
 - three hints
-- one stretch goal
-- a suggested Go implementation shape and a suggested Rust implementation shape
+- one harder extra goal
+- a basic plan for Go and Rust
 
-Do not give me the full solution yet. Wait for me to ask for a review.${codeContext}
+Do not give the full solution yet. Wait until I ask for a review.${codeContext}
 
 ${guardrails}`;
   }
@@ -238,14 +234,14 @@ ${guardrails}`;
 
 Teach me this topic in simple words: ${subject}${codeContext}
 
-Start with the TypeScript idea I already know. Then show the idiomatic Go version and the idiomatic Rust version. Explain:
+Start with the TypeScript idea I know. Then show Go and Rust versions that follow each language&apos;s style. Explain:
 1. What changes in Go.
 2. What changes in Rust.
-3. Why each language works that way.
-4. What a TypeScript developer should remember.
-5. Where the comparison is not one-to-one.
+3. Why each language works this way.
+4. What I should remember.
+5. Where the comparison does not match exactly.
 
-Finish with three quick check-your-understanding questions, but do not reveal the answers yet.
+End with three questions. Do not show the answers yet.
 
 ${guardrails}`;
 }

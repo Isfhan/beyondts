@@ -5,28 +5,28 @@ export const objectsStructsEnums: Lesson = {
   number: 9,
   title: "Objects, structs and enums",
   description:
-    "Describe a user and a status with a TypeScript type that lists allowed strings, a Go struct plus constants, or a Rust enum.",
+    "Describe a user and a status with TypeScript types, a Go struct and constants, or a Rust enum.",
   difficulty: "Beginner",
   minutes: 10,
   moduleId: "core-fundamentals",
   learn: [
-    "How an object type lines up with a Go struct and a Rust struct",
-    "Why a Rust enum is more than a TypeScript list of allowed strings",
-    "How each language pushes you to handle every case",
+    "How a TypeScript object type compares with Go and Rust structs",
+    "Why a Rust enum offers more than a TypeScript list of strings",
+    "How each language helps you handle every case",
   ],
   typescript: {
     intro:
-      "You describe the state of a program with object types, and with types that are one of several choices. A user is an object. Status is a closed list of exact strings. The checker looks at both shapes as long as you keep the types on them.",
+      "Object types describe data such as a user. Union types limit a value to choices, such as exact status strings. TypeScript checks both while you write.",
     points: [
-      "TypeScript matches by shape. Any object with the right fields counts as `User`, even if it was created somewhere else.",
-      "A type that lists allowed strings, such as `\"active\" | \"suspended\" | \"deleted\"`, exists only while you write. It is removed when the program runs.",
-      "Adding a new status adds another allowed string. An old `switch` does not start failing on its own.",
-      "A final `default` branch that uses `never` can turn a forgotten case into an error before the program runs.",
+      "TypeScript matches by shape. Any object with the right fields counts as `User`, wherever it came from.",
+      "A union such as `\"active\" | \"suspended\" | \"deleted\"` exists only while you write. It is removed at run time.",
+      "A new status adds another allowed string. An existing `switch` does not fail on its own.",
+      "A `default` branch that uses `never` can flag a missing case before the program runs.",
     ],
   },
   comparison: {
     problem:
-      "Represent a user with a name and a status, then produce a label a person can read. Each language should use its own way to describe the status.",
+      "Represent a user with a name and status. Then create a clear label. Each language describes the status in its own way.",
     code: {
       typescript: {
         filename: "user.ts",
@@ -68,38 +68,38 @@ console.log(label(user));`,
           {
             from: 1,
             to: 1,
-            note: "This line says the file is a program you can run.",
-            typescript: "A TypeScript file does not need a package line.",
+            note: "The `package` line marks this file as a runnable program.",
+            typescript: "TypeScript does not need a `package` line.",
           },
           {
             from: 3,
             to: 3,
-            note: "This brings in the tool that prints the label.",
+            note: "The import provides printing through `fmt`.",
             typescript: "`console.log` is already available.",
           },
           {
             from: 5,
             to: 11,
-            note: "`Status` is a named text type, and the constants give the known values readable names. Go does not lock the list: `Status(\"archived\")` is still allowed.",
-            typescript: "A union of exact strings is checked while you write, then forgotten when the program runs. Go keeps the named type, but it does not lock the set of values.",
+            note: "`Status` names a string type. The constants name its known values. The list stays open: `Status(\"archived\")` is allowed.",
+            typescript: "TypeScript removes a string union at run time. Go keeps its named type but still allows other strings.",
           },
           {
             from: 13,
             to: 16,
-            note: "The User struct groups the fields together. A field that starts with a capital letter can be used from other files.",
-            typescript: "An object type describes the same group of fields.",
+            note: "`User` groups the fields into a struct. Capitalized fields are available to other packages.",
+            typescript: "An object type describes the same fields.",
           },
           {
             from: 18,
             to: 29,
-            note: "`switch` checks the status and returns a label. The `default` branch is needed because Go cannot prove you covered every possible status.",
-            typescript: "A switch can narrow a union of exact strings. A `never` check can make sure every case was written, because TypeScript knows the list is closed.",
+            note: "`switch` checks the status and returns a label. Go needs `default` because it cannot prove that every status is covered.",
+            typescript: "TypeScript can narrow a string union. A `never` check can prove that every allowed case is covered.",
           },
           {
             from: 31,
             to: 37,
-            note: "`main` builds a user by filling in each field by name, then hands a copy to `label`.",
-            typescript: "An object written in place is enough. TypeScript does not make you name the type here.",
+            note: "`main` sets each field by name. It then passes a copy of the `User` value to `label`.",
+            typescript: "You can write the object directly. TypeScript does not require a type name here.",
           },
         ],
         code: `package main
@@ -147,26 +147,26 @@ func main() {
           {
             from: 1,
             to: 6,
-            note: "An enum is a value that is one of three choices. `Clone` and `Copy` let this small status be copied instead of moved away from the caller.",
-            typescript: "A string union is only a check while you write. It is not a real value when the program runs. A Rust enum is a real value, and it can carry data.",
+            note: "The enum has three choices. `Clone` and `Copy` allow the status to be copied instead of moved.",
+            typescript: "A string union disappears at run time. A Rust enum is a real value and can carry data.",
           },
           {
             from: 8,
             to: 11,
-            note: "The struct keeps the name and stores the status. You have to fill in every field.",
+            note: "The struct stores the name and status. You must set every field.",
             typescript: "An object type with `name` and `status` is the closest match.",
           },
           {
             from: 13,
             to: 21,
-            note: "`match` must handle every status. It gives back a short word, which is then placed next to the user's name.",
-            typescript: "A switch over a union can be made complete with a `never` check. Rust simply refuses to compile if a choice is missing.",
+            note: "`match` must handle every status. It returns a short word that the code joins to the user's name.",
+            typescript: "A `never` check can make a TypeScript `switch` complete. Rust rejects a missing choice at compile time.",
           },
           {
             from: 23,
             to: 29,
-            note: "`main` creates text the user keeps, and a User value. `&user` lets the label function look at it without taking it.",
-            typescript: "A plain object is enough. There is no mark for who keeps it or who is only looking.",
+            note: "`main` creates the owned text and the `User` value. `&user` lets `label` borrow it without taking ownership.",
+            typescript: "A plain object is enough. TypeScript has no marker for ownership or borrowing.",
           },
         ],
         code: `#[derive(Clone, Copy)]
@@ -202,50 +202,50 @@ fn main() {
       },
     },
     note:
-      "These status types are not the same idea. A TypeScript union and Go's named constants can still be surprised by a value that shows up when the program runs. A Rust enum is a real value with a fixed set of choices. Go also needs a `default` branch, because it cannot prove you covered every status.",
+      "TypeScript and Go can meet unknown statuses at run time. A Rust enum has fixed choices. Go needs `default` because it cannot prove every status is covered.",
   },
   differences: {
     go: {
       summary:
-        "Go gives you structs and named constants. It does not give you classes, or an enum whose list of values is locked.",
+        "Go provides structs and named constants. It has no classes or enums with a fixed set of values.",
       points: [
-        "A struct is copied when you assign it. Giving a `User` to another name copies the struct, including its fields.",
-        "`type Status string` gives the status a name. Go can still build `Status(\"archived\")` with a conversion you write. The list of values is not locked.",
-        "Constants make the known values easy to read and easy to reuse. A `switch` still needs a `default` branch for a value you did not name.",
-        "There are no classes, and no building a new type by extending a parent. You add behavior with methods. You build a bigger type by putting a smaller one inside it.",
-        "A field that other files can use starts with a capital letter. A tag on a field can later control how that field is written as JSON.",
+        "Assigning a struct copies it. Giving a `User` to another name also copies its fields.",
+        "`type Status string` names the type. You can still write `Status(\"archived\")`. Go does not limit the allowed strings.",
+        "Constants give known values clear names. A `switch` still needs `default` for unnamed values.",
+        "Go has no classes or parent types to extend. Add behavior with methods. Build larger types by placing smaller types inside them.",
+        "Other packages can use fields that start with a capital letter. A field tag can control how the field appears in JSON.",
       ],
     },
     rust: {
-      summary: "A Rust enum is a real data type, and `match` checks every choice.",
+      summary: "A Rust enum is a real data type. `match` must handle every choice.",
       points: [
-        "`Status` is an enum with three choices. A choice can also carry its own data, so this is a real type with several shapes, not just a new name for a string.",
-        "`match` must handle every choice. If you add `Archived` later, every `match` that skips it becomes an error before the program runs.",
-        "Structs do not extend a parent struct. You build behavior by storing one struct inside another.",
-        "`user.status` is copied because `Status` is marked `Copy`. The `User` itself is only looked at, through `&User`.",
-        "Fields do not get `null` or `undefined` filled in for you. Every field must be set when you create the struct.",
+        "`Status` has three choices. Each choice can carry data, so an enum is more than a new name for a string.",
+        "`match` must handle every choice. Adding `Archived` later makes every incomplete `match` fail at compile time.",
+        "Structs cannot extend a parent struct. Store one struct inside another to build larger types.",
+        "`Status` is `Copy`, so reading `user.status` copies it. The function only borrows the `User` through `&User`.",
+        "Fields do not default to `null` or `undefined`. You must set every field when you create the struct.",
       ],
     },
     caveat:
-      "TypeScript's list of allowed strings is removed before the program runs, so incoming JSON, a text format for data, can still contain `status: \"archived\"` even when the type does not list that string. A Go named string can also hold any string after you convert it. A Rust enum still guarantees, while the program runs, that the value is one of the choices you wrote. Adding a choice forces you to update every `match`.",
+      "TypeScript unions vanish at run time, so JSON can hold unknown statuses. Rust enums only hold declared choices. New choices require updates to every `match`.",
   },
   takeaways: [
-    "Use object types in TypeScript, and types that list the allowed strings. Remember that those checks happen while you write, and they do not check data when the program runs.",
-    "In Go, use a struct for the data and named constants for the known values. Add a `default` branch so an unknown value has a safe path.",
-    "In Rust, use an enum when a value has a fixed set of states. The checker keeps every `match` complete.",
-    "Go and Rust build bigger types by putting smaller parts inside them. Methods are written outside the struct.",
-    "To make TypeScript catch a missing `switch` case before the program runs, assign the leftover value to `never` in the `default` branch.",
+    "Use TypeScript object types and string unions. These checks do not validate data at run time.",
+    "In Go, use a struct and named constants. Add `default` to handle unknown values safely.",
+    "In Rust, use an enum for fixed states. The compiler keeps every `match` complete.",
+    "Go and Rust build larger types from smaller types. Methods sit outside the struct.",
+    "In TypeScript, assign the leftover value to `never` in `default` to catch a missing `switch` case.",
   ],
   exercise: {
-    task: "Describe an order with an id, a total, and a status of pending, paid, or shipped. Print a sentence for each status.",
+    task: "Describe an order with an id, a total, and a status: pending, paid, or shipped. Print a sentence for each status.",
     requirements: [
-      "In TypeScript, use a type that is one of the strings pending, paid, or shipped. In Go, use constants. In Rust, use an enum.",
-      "In Go, include a `default` branch for a status you do not know.",
-      "Make the TypeScript `switch` cover every case with a `never` check.",
+      "In TypeScript, use a union of pending, paid, and shipped. In Go, use constants. In Rust, use an enum.",
+      "In Go, add a `default` branch for an unknown status.",
+      "Use a `never` check to make the TypeScript `switch` cover every case.",
       "Add a shipped order and print: Order 42 is shipped.",
       "In Rust, decide whether the status needs `Copy`. Explain your choice in a comment.",
     ],
-    hint: "If your Rust label function takes `&Order` and matches `order.status`, `Status` must be `Copy`, or you must match a look at the value instead of the value itself. Adding `Copy` is fine for an enum with no fields of its own. In Go, `type OrderStatus string` still allows `OrderStatus(\"refunded\")`.",
+    hint: "In Rust, matching `order.status` from `&Order` needs `Copy`, or match `&order.status`. Fieldless enums can use `Copy`. Go allows `OrderStatus(\"refunded\")`.",
   },
   quiz: [
     {
@@ -257,30 +257,30 @@ fn main() {
       ],
       correctIndex: 2,
       explanation:
-        "A Rust enum choice can hold data, such as `Active { since: String }`. A type that is one of several strings is only those strings. Go constants are only values.",
+        "A Rust enum choice can hold data, such as `Active { since: String }`. A string union only allows its listed strings. Go constants are single values.",
     },
     {
       question:
-        "Can Go stop someone from turning any string into a named status type?",
+        "Can Go stop a conversion from any string to a named status type?",
       options: [
-        "Yes, a named string type is a locked list",
-        "No, a conversion such as `Status(\"archived\")` is allowed",
+        "Yes, a named string type is a fixed list",
+        "No, `Status(\"archived\")` is allowed",
         "Only if the status is lowercase",
       ],
       correctIndex: 1,
       explanation:
-        "A named type makes the intent clearer, but Go does not lock the set of values. You still need a `default` branch, or your own check.",
+        "A named type shows your intent, but Go does not limit its values. You still need `default` or your own check.",
     },
     {
       question: "How do you make a TypeScript `switch` cover every case?",
       options: [
-        "Mark the function with a keyword that means every case is covered",
-        "Use a `default` branch that assigns the leftover value to `never`",
-        "Turn on `strictNullChecks`",
+        "Add a keyword that means every case is covered",
+        "Use `default` to assign the leftover value to `never`",
+        "Enable `strictNullChecks`",
       ],
       correctIndex: 1,
       explanation:
-        "When every allowed string is handled, the leftover value has type `never`, a type with no possible value. If you later add a case and forget to handle it, assigning that leftover to a `never` name is an error before the program runs.",
+        "Once every allowed string is handled, the leftover type is `never`. If you add a status but forget its case, that assignment to `never` causes a compile error.",
     },
   ],
 };

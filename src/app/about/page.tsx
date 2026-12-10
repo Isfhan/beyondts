@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Why TypeScript developers should learn Go and Rust, and how BeyondTS teaches the differences with verified examples.",
+    "See why TypeScript developers should learn Go and Rust. Learn how BeyondTS teaches the differences with verified examples.",
 };
 
 const method = [
@@ -28,34 +28,34 @@ const method = [
     number: "01",
     title: "Name the concept in TypeScript",
     description:
-      "Every lesson opens with the idea in familiar terms: a union type, a lookup, an error path. You are never asked to pretend you are new to programming.",
+      "Each lesson starts with a familiar idea: a union type, a lookup or an error path. It assumes you already know how to program.",
   },
   {
     number: "02",
-    title: "Show the idiomatic code",
+    title: "Show common Go and Rust code",
     description:
-      "The Go and Rust versions are not word-for-word translations. They use the patterns each community would actually write, with complete programs and real output.",
+      "The Go and Rust versions use each language's common patterns, not direct translations. Each includes a complete program and its real output.",
   },
   {
     number: "03",
     title: "Explain the rule behind it",
     description:
-      "Differences are framed as design decisions, not trivia. When a comparison breaks down, the lesson says so instead of forcing a false equivalence.",
+      "The lessons explain design choices, not trivia. If a comparison does not fit, the lesson says so.",
   },
   {
     number: "04",
-    title: "Test understanding quickly",
+    title: "Check your understanding",
     description:
-      "Short exercises and three-question quizzes check the mental model. Explanations appear immediately, and progress stays on your device.",
+      "Short exercises and three-question quizzes check your understanding. You see explanations right away, and progress stays on your device.",
   },
 ];
 
 const accuracyChecks = [
-  "TypeScript snippets are type-checked with strict settings, then executed.",
-  "Go snippets are compiled with the Go toolchain and executed.",
-  "Rust snippets are compiled with rustc and executed.",
-  "The validator compares actual stdout with the output shown in the lesson.",
-  "Curriculum metadata is checked against every lesson file.",
+  "We type-check TypeScript examples with strict settings, then run them.",
+  "We compile and run Go examples with the Go toolchain.",
+  "We compile and run Rust examples with rustc.",
+  "We compare actual stdout with the output shown in the lesson.",
+  "We check curriculum details against every lesson file.",
 ];
 
 export default function AboutPage() {
@@ -71,12 +71,11 @@ export default function AboutPage() {
             <div className="reveal">
               <Eyebrow>About BeyondTS</Eyebrow>
               <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.04] tracking-[-0.045em] sm:text-5xl lg:text-[3.6rem]">
-                BeyondTS, not a three-course buffet.
+                BeyondTS: one course, three languages.
               </h1>
               <p className="mt-5 max-w-xl text-pretty text-[17px] leading-7 text-muted-foreground">
-                BeyondTS is for developers who already understand types, functions and async
-                work. It does not reteach programming. It shows how the same idea changes shape when
-                it crosses from TypeScript into Go and Rust.
+                BeyondTS is for developers who know types, functions and async work. It does not
+                reteach programming, but shows how ideas differ in TypeScript, Go and Rust.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <Link
@@ -94,7 +93,7 @@ export default function AboutPage() {
                     className: "w-full sm:w-auto",
                   })}
                 >
-                  See the curriculum
+                  See all lessons
                 </Link>
               </div>
             </div>
@@ -111,26 +110,25 @@ export default function AboutPage() {
           <div>
             <Eyebrow>Why these two?</Eyebrow>
             <h2 className="mt-4 max-w-sm text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.08]">
-              Two languages. Two different kinds of leverage.
+              Two languages. Two different strengths.
             </h2>
             <p className="mt-4 max-w-md text-[16px] leading-7 text-muted-foreground">
-              They are not interchangeable, and they are not “TypeScript with extra steps.” Go and
-              Rust solve different problems, with different defaults. Learning both makes the
-              trade-offs visible.
+              Go and Rust are not TypeScript with extra features, and they solve different
+              problems with different defaults. Learning both helps you compare trade-offs.
             </p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <LanguageReason
               language="go"
-              title="Go: the shortest path to a service"
-              body="A deliberately small language with a strong standard library, fast builds and first-class concurrency. If you want to move from TypeScript into backend work without a long detour, Go is the gentler entry point."
-              points={["Fast compile-run loop", "Clear error returns", "Simple deployment"]}
+              title="Go: build backend services"
+              body="Go is deliberately small, with a strong standard library, fast builds and built-in concurrency. It can be an easier move from TypeScript into backend work."
+              points={["Fast compile and run cycles", "Clear error returns", "Simple deployment"]}
             />
             <LanguageReason
               language="rust"
-              title="Rust: control without a collector"
-              body="Rust gives you performance and memory safety without a garbage collector, but it asks you to make ownership explicit. It rewards patience with APIs that stay safe as systems grow."
+              title="Rust: control without garbage collection"
+              body="Rust offers performance and memory safety without a garbage collector. You must define ownership, which helps keep APIs safe as systems grow."
               points={["Ownership and borrowing", "Enums that model state", "Traits over inheritance"]}
             />
           </div>
@@ -140,10 +138,9 @@ export default function AboutPage() {
           <div className="flex items-start gap-3">
             <GitBranch className="mt-0.5 size-4 shrink-0 text-[var(--brand)]" />
             <p className="max-w-4xl text-[14px] leading-6 text-muted-foreground">
-              <span className="font-medium text-foreground">A TypeScript advantage: </span>
-              You already know structural typing, discriminated unions, promises and value-vs-reference
-              behavior. Those concepts transfer. What does not transfer is TypeScript&apos;s execution
-              model, and that is where BeyondTS spends most of its time.
+              <span className="font-medium text-foreground">TypeScript: </span>
+              You know structural typing, discriminated unions, promises and value/reference behavior.
+              These transfer. Its runtime does not. We focus there.
             </p>
           </div>
         </div>
@@ -153,17 +150,17 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
             <div>
-              <Eyebrow>Teaching method</Eyebrow>
+              <Eyebrow>How we teach</Eyebrow>
               <h2 className="mt-4 max-w-sm text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.08]">
-                Learn the difference, not just the syntax.
+                Learn the reasons, not just the syntax.
               </h2>
               <p className="mt-4 max-w-md text-[16px] leading-7 text-muted-foreground">
-                A comparison is only useful if it is honest. Every lesson ends with the practical
-                rule, the trade-off, and the place where a direct comparison would mislead you.
+                A useful comparison must be honest. Each lesson gives the practical rule, the
+                trade-off and where a direct comparison would mislead you.
               </p>
               <div className="mt-6 flex items-center gap-2 text-[12.5px] text-muted-foreground">
                 <Compass className="size-3.5 text-[var(--brand)]" />
-                Designed for working developers
+                Made for working developers
               </div>
             </div>
 
@@ -195,14 +192,13 @@ export default function AboutPage() {
       <section id="accuracy" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-16">
           <div>
-            <Eyebrow>Code accuracy</Eyebrow>
+            <Eyebrow>Code checks</Eyebrow>
             <h2 className="mt-4 max-w-xl text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.08]">
-              Examples that are verified, not trusted.
+              We verify every example.
             </h2>
             <p className="mt-4 max-w-xl text-[16px] leading-7 text-muted-foreground">
-              Programming content gets stale and copy-paste code can hide small errors. BeyondTS
-              keeps every example in typed content files and validates them with the actual
-              toolchains.
+              Code examples can become outdated, and copied code can hide errors. BeyondTS stores
+              each example in typed content files and checks it with the real tools.
             </p>
 
             <ul className="mt-7 space-y-3">
@@ -218,7 +214,7 @@ export default function AboutPage() {
 
             <div className="mt-7 flex flex-wrap items-center gap-2">
               <Badge variant="available">
-                {courseStats.availableLessons * 3} examples validated
+                {courseStats.availableLessons * 3} examples checked
               </Badge>
               <Badge variant="outline">Strict TypeScript</Badge>
               <Badge variant="outline">Go toolchain</Badge>
@@ -226,9 +222,8 @@ export default function AboutPage() {
             </div>
 
             <p className="mt-6 max-w-xl text-[13px] leading-5 text-muted-foreground">
-              Validation proves that a program compiles and produces the documented output. It does
-              not prove that one implementation is the only idiomatic choice. The lesson commentary
-              explains the trade-offs, and the validator lives in the repository so it can be rerun.
+              Validation checks compilation and output, not that one solution is the only common
+              choice. Lessons cover trade-offs, and the repo&apos;s validator can be rerun.
             </p>
           </div>
 
@@ -270,8 +265,8 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="border-t border-border px-4 py-3 text-[12px] leading-5 text-muted-foreground">
-              The TypeScript examples are also parsed and type-checked with strict compiler settings
-              before they run.
+              We also parse TypeScript examples and type-check them with strict settings before
+              running them.
             </div>
           </div>
         </div>
@@ -281,13 +276,13 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
             <div>
-              <Eyebrow>Scope</Eyebrow>
+              <Eyebrow>Course limits</Eyebrow>
               <h2 className="mt-4 max-w-sm text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.08]">
-                Opinionated about learning, honest about limits.
+                A clear focus and clear limits.
               </h2>
               <p className="mt-4 max-w-md text-[16px] leading-7 text-muted-foreground">
-                BeyondTS is a comparison-first course. It is not trying to replace the official
-                references or teach every framework.
+                BeyondTS focuses on comparing languages. It does not replace official references or
+                teach every framework.
               </p>
             </div>
 
@@ -296,9 +291,9 @@ export default function AboutPage() {
                 icon={<Layers className="size-4" />}
                 title="What it is"
                 items={[
-                  "A concept-first path through Go and Rust for TypeScript developers.",
-                  "Complete, runnable examples with the reasoning behind each idiom.",
-                  "A lightweight progress tracker that stays in your browser.",
+                  "Lessons that teach Go and Rust concepts to TypeScript developers.",
+                  "Complete, runnable examples with the reasons behind each common pattern.",
+                  "A simple progress tracker that stays in your browser.",
                 ]}
                 positive
               />
@@ -307,8 +302,8 @@ export default function AboutPage() {
                 title="What it is not"
                 items={[
                   "A replacement for the Rust Book, Go docs or TypeScript handbook.",
-                  "A framework tutorial, benchmark or “which language wins” argument.",
-                  "A promise that every comparison maps one-to-one. Some do not.",
+                  "A framework tutorial, benchmark or debate about which language is best.",
+                  "A promise that every comparison matches exactly. Some do not.",
                 ]}
               />
             </div>
@@ -318,13 +313,13 @@ export default function AboutPage() {
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <Eyebrow className="justify-center">Start beyond TypeScript</Eyebrow>
+          <Eyebrow className="justify-center">Start learning</Eyebrow>
           <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
             The first lesson is about eight minutes.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-[16px] leading-7 text-muted-foreground">
-            See a familiar TypeScript shape in Go and Rust, then understand the rules that make each
-            version different. That is the whole method.
+            See a familiar TypeScript type in Go and Rust, then learn why each version is
+            different. That is the whole method.
           </p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
@@ -371,7 +366,7 @@ function BridgeDiagram() {
     <div className="overflow-hidden rounded-2xl border border-border bg-card card-shadow">
       <div className="flex items-center justify-between border-b border-border bg-[var(--code-header)] px-4 py-3">
         <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted-foreground">
-          The comparison model
+          How the comparisons work
         </span>
         <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground">
           <span className="size-1 rounded-full bg-[var(--brand)]" />
@@ -385,7 +380,7 @@ function BridgeDiagram() {
             <LanguageMark language="typescript" />
             <div>
               <p className="text-[14px] font-semibold">TypeScript</p>
-              <p className="text-[11.5px] text-muted-foreground">Your reference language</p>
+              <p className="text-[11.5px] text-muted-foreground">The language you know</p>
             </div>
             <span className="ml-auto font-mono text-[10px] text-[var(--ts)]">familiar</span>
           </div>
@@ -427,7 +422,7 @@ function BridgeDiagram() {
           <ArrowRight className="size-3 text-muted-foreground" />
           <LanguageMark language="go" size="sm"  />
           <LanguageMark language="rust" size="sm"  />
-          <span className="ml-1">Same idea. Deliberately different implementations.</span>
+          <span className="ml-1">Same idea. Different code in each language.</span>
         </div>
       </div>
     </div>
@@ -450,7 +445,7 @@ function LanguageReason({
       <div className="flex items-center gap-2.5">
         <LanguageMark language={language} />
         <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground">
-          {language === "go" ? "The pragmatic route" : "The precision route"}
+          {language === "go" ? "The practical choice" : "For precise control"}
         </span>
       </div>
       <h3 className="mt-4 text-[17px] font-semibold tracking-[-0.02em]">{title}</h3>

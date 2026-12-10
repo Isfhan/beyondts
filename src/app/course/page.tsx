@@ -6,7 +6,7 @@ import { availableLessons, courseStats } from "@/content/catalog";
 export const metadata: Metadata = {
   title: "Course",
   description:
-    "The complete BeyondTS curriculum: six modules from first programs to practical Go and Rust backend development.",
+    "Learn Go and Rust in six modules, from your first program to backend projects.",
 };
 
 export default function CoursePage() {
@@ -25,12 +25,12 @@ export default function CoursePage() {
                 Curriculum
               </div>
               <h1 className="mt-4 max-w-2xl text-balance text-4xl font-semibold tracking-[-0.045em] sm:text-5xl sm:leading-[1.03]">
-                The path, module by module.
+                Learn one module at a time.
               </h1>
               <p className="mt-4 max-w-2xl text-pretty text-[16.5px] leading-7 text-muted-foreground">
                 {availableLessons.length === courseStats.totalLessons
-                  ? "All 34 lessons are ready. Start with lesson 01, or jump to the topic you need. Progress is saved in this browser."
-                  : "Start with the ready lessons, or open the full path. Completed lessons are saved in this browser."}
+                  ? "All 34 lessons are ready. Start at lesson 01 or choose a topic. Your progress is saved in this browser."
+                  : "Start with the ready lessons or view the full path. Your progress is saved in this browser."}
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] text-muted-foreground">

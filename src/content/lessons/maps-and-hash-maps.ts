@@ -5,28 +5,28 @@ export const mapsAndHashMaps: Lesson = {
   number: 10,
   title: "Maps and hash maps",
   description:
-    "Looking up keys, Go's two-result check, keys a map keeps, and the tools each language gives you.",
+    "Learn how each language handles missing keys. Compare TypeScript `Map`, Go maps, and Rust `HashMap`.",
   difficulty: "Intermediate",
   minutes: 9,
   moduleId: "intermediate-concepts",
   learn: [
     "What a missing key does in TypeScript, Go, and Rust",
-    "When to use Go's two-result form, the value and `ok`",
-    "Why a Rust lookup returns `Option`, and when to use `entry`",
+    "When to use Go's two-result form: the value and `ok`",
+    "Why Rust lookups return `Option`, and when to use `entry`",
   ],
   typescript: {
     intro:
-      "TypeScript gives you two common ways to look things up. An object, or a `Record`, is handy for string keys. A `Map` can use any kind of key, keeps the order you inserted, and returns `undefined` when a key is missing. Neither one gives you Go's two-result check, or Rust's `Option`.",
+      "TypeScript has objects, `Record`, and `Map`. `Map` accepts any key and keeps insertion order. Missing keys give `undefined`. Go uses `ok`; Rust uses `Option`.",
     points: [
-      "`Map.get` returns `V | undefined`, so a missing key is part of the type.",
+      "`Map.get` returns `V | undefined`. The type shows that a key may be missing.",
       "`Map.has` checks for a key without reading its value.",
-      "Object keys are strings or symbols. A `Map` key can be any value. Keys are compared by whether they are the same object, or by the value itself, depending on the kind of key.",
-      "A `Map` keeps the order you inserted. A Go map and a Rust `HashMap` do not promise an order when you loop.",
+      "Object keys are strings or symbols. A `Map` accepts any key. `Map` uses identity or value comparison, depending on the key type.",
+      "A `Map` keeps insertion order. Go maps and Rust `HashMap` loops do not promise an order.",
     ],
   },
   comparison: {
     problem:
-      "Count votes for three short keys, update one count, then check an existing key and a missing key. Look at what each language returns for the missing lookup.",
+      "Count votes for three keys. Update one count. Then look up an existing key and a missing key. Compare what each language returns for the missing key.",
     code: {
       typescript: {
         filename: "votes.ts",
@@ -48,38 +48,38 @@ console.log(votes.size);`,
           {
             from: 1,
             to: 1,
-            note: "This line says the file is a program you can run.",
-            typescript: "A TypeScript file does not need a package line.",
+            note: "The `package` line marks this file as a runnable program.",
+            typescript: "TypeScript does not need a `package` line.",
           },
           {
             from: 3,
             to: 3,
-            note: "This brings in the printing tool.",
+            note: "The import provides printing through `fmt`.",
             typescript: "`console.log` is already available.",
           },
           {
             from: 5,
             to: 9,
-            note: "The program starts at `main`. This map uses text as the key and stores whole numbers. Each line needs a comma at the end.",
+            note: "The program starts at `main`. The map has string keys and integer values. Each entry ends with a comma.",
             typescript: "A `Map` starts empty. You add items with `set`.",
           },
           {
             from: 11,
             to: 11,
-            note: "Looking up a missing key gives the empty default, which is 0 for a number. This key exists, so adding 1 updates the stored number.",
+            note: "The `go` key exists, so the lookup returns `2`. Adding `1` updates the stored count.",
             typescript: "`get` can return `undefined`, so the code uses `?? 0` before adding.",
           },
           {
             from: 13,
             to: 14,
-            note: "A plain lookup returns 3. The second form also says whether the key exists. `ok` is false because `ts` is not in the map.",
-            typescript: "`has` returns false, and `get` would return `undefined`.",
+            note: "The first lookup returns `3`. The second also returns `ok`, which is `false` because `ts` is missing.",
+            typescript: "`has` returns `false`, and `get` would return `undefined`.",
           },
           {
             from: 16,
             to: 19,
-            note: "The value, the yes-or-no flag, and the map size are printed. The last `}` ends `main`.",
-            typescript: "The same three facts are printed from the Map.",
+            note: "The code prints the value, the flag, and the map size. The final `}` closes `main`.",
+            typescript: "The `Map` provides the same three facts.",
           },
         ],
         code: `package main
@@ -109,32 +109,32 @@ func main() {
           {
             from: 1,
             to: 1,
-            note: "This brings `HashMap` into the file. It comes with Rust, but it is not available until you ask for it.",
+            note: "The import makes `HashMap` available. It is part of Rust's standard library.",
             typescript: "`Map` is already available. You do not import it.",
           },
           {
             from: 3,
             to: 6,
-            note: "The program starts at `main`. The map can change. Rust works out the key and value types from the items you insert.",
-            typescript: "The Map is created with its types written out, then filled with `set`.",
+            note: "The program starts at `main`. The map needs `mut` for changes. Rust infers its key and value types from the inserts.",
+            typescript: "The code writes the `Map` types explicitly, then adds items with `set`.",
           },
           {
             from: 8,
             to: 11,
-            note: "`entry` finds the key or creates it. `or_insert(0)` puts 0 there if it was missing. The `*` follows that spot so you can add 1.",
-            typescript: "`get` may return `undefined`. A Map has no built-in \"insert 0 if missing, then add\" step.",
+            note: "`entry` finds or creates the key. `or_insert(0)` supplies `0` if needed. The `*` allows the code to change that value.",
+            typescript: "`get` may return `undefined`. A `Map` has no built-in step that inserts `0` and then adds to it.",
           },
           {
             from: 13,
             to: 15,
-            note: "`get` gives back either the value or nothing. The key that exists prints `Some(3)`. The missing key prints `None`. `len` says how many items are stored.",
-            typescript: "`get` returns the value or `undefined`, and `has` checks whether the key exists.",
+            note: "`get` returns a value or `None`. The existing key prints `Some(3)`, and the missing key prints `None`. `len` counts the items.",
+            typescript: "`get` returns the value or `undefined`. `has` checks whether the key exists.",
           },
           {
             from: 16,
             to: 16,
-            note: "The closing `}` ends `main`.",
-            typescript: "TypeScript code at the top of the file does not need a closing `main` brace.",
+            note: "The `}` closes `main`.",
+            typescript: "Top-level TypeScript code needs no closing `main` brace.",
           },
         ],
         code: `use std::collections::HashMap;
@@ -157,74 +157,74 @@ fn main() {
       },
     },
     note:
-      "A missing key looks different in each language. TypeScript gives you `undefined`, and you check it. Go gives you the empty default for that type, so a second true-or-false value tells you whether the key was really there. Rust gives you `Option`, and you have to handle the missing case before you use the value.",
+      "For missing keys, TypeScript gives `undefined`. Go gives the type's zero value and can also return `ok`. Rust gives `Option`, which you must handle before use.",
   },
   differences: {
     go: {
       summary:
-        "Reading a map gives the starting value for that type. The two-result form, the value and `ok`, tells you if the key was there.",
+        "A map read returns the value type's zero value. The two-result form adds `ok` to show whether the key exists.",
       points: [
-        "Reading a missing key does not stop the program. It returns the starting value for the value's type. For a number, that starting value is 0.",
-        "`value, ok := m[key]` also says whether the key is there. Use the one-value form only when that starting value is a real answer.",
-        "Writing to a `nil` map panics and stops the program. Reading from a `nil` map returns starting values. Create the map with `make`, or write the map out, before you store anything in it.",
-        "A loop over a map does not promise an order. Sort the keys when the printed output must stay the same.",
+        "A missing key does not stop the program. Go returns the zero value for that type, such as `0` for numbers.",
+        "`value, ok := m[key]` also reports whether the key exists. Use one result only when the zero value is a valid answer.",
+        "Writing to a `nil` map panics and stops the program. Reading it returns zero values. Create the map with `make` or a literal before writing.",
+        "Map loops have no promised order. Sort the keys when the printed output must stay the same.",
       ],
     },
     rust: {
-      summary: "A lookup returns `Option`. `entry` looks up a key and can insert one in the same step.",
+      summary: "A lookup returns `Option`. `entry` can find or insert a key in one step.",
       points: [
-        "`get` returns `Option<&V>`, a look at the value or nothing. `get_mut` returns `Option<&mut V>`, a look you can change. Reading with brackets panics, and stops the program, when the key is missing.",
-        "`entry(key).or_insert(value)` gives you a changeable look at the value that was already there, or at the one just inserted.",
-        "A key must support `Eq`, so two keys can be compared, and `Hash`, so the map can turn a key into a lookup number. A key the map keeps, such as `String`, avoids trouble about how long the original text lives when the map outlasts that text.",
-        "A loop over a `HashMap` does not promise an order. Collect the keys and sort them when order matters.",
+        "`get` returns `Option<&V>`. `get_mut` returns `Option<&mut V>` for changes. Bracket reads panic if the key is missing.",
+        "`entry(key).or_insert(value)` returns a mutable reference to the existing value or the new value.",
+        "Keys need `Eq` for comparison and `Hash` for lookup. Owned keys such as `String` avoid lifetime issues.",
+        "`HashMap` loops have no promised order. Collect and sort the keys when order matters.",
       ],
     },
     caveat:
-      "A TypeScript `Map` and a plain object are different tools. Object keys are always strings or symbols, and a field inherited from a parent object can confuse a lookup. `Object.hasOwn` checks only the object's own fields. `Map` keys keep their original type, and the map keeps insertion order. Go and Rust find keys with a hash, a number made from the key, and they do not promise loop order. Do not trust the order they print.",
+      "Inherited fields can affect object lookups. Use `Object.hasOwn` for own fields. `Map` keeps key types and insertion order. Go and Rust promise no loop order.",
   },
   takeaways: [
-    "In Go, a missing key gives you the starting value for that type. If you also ask with `ok`, a missing key gives you `false`.",
-    "Rust makes the missing case visible with `Option`.",
-    "`Map.get` in TypeScript returns `undefined`. Check that before you do math.",
-    "Go's two-result form and Rust's `entry` let you handle a key without looking it up twice.",
-    "Sort the keys before you print. Go and Rust leave map order unset on purpose.",
+    "A missing Go key returns its type's zero value. The two-result form also returns `ok`, which is `false`.",
+    "Rust uses `Option` to show a missing value.",
+    "TypeScript `Map.get` returns `undefined`. Check it before doing math.",
+    "Go's two-result form and Rust's `entry` avoid a second lookup.",
+    "Sort keys before printing. Go and Rust map order is not guaranteed.",
   ],
   exercise: {
-    task: "Count the words in the sentence \"go rust go ts go\" and print the count for each word, plus a word that is missing.",
+    task: "Count the words in \"go rust go ts go\". Print each word's count. Also print the count for a missing word.",
     requirements: [
-      "In TypeScript, use a `Map`. Handle a missing key without `!`, the mark that claims a value is there.",
-      "In Go, use a map. For the missing lookup, use the two-result form, the value and `ok`.",
-      "In Rust, use a `HashMap` and `entry` to add 1 to each count.",
-      "Print the keys in sorted order so the output is the same every time.",
-      "Print the size of the map.",
+      "In TypeScript, use a `Map`. Handle a missing key without `!`, which claims a value exists.",
+      "In Go, use a map. Use the two-result form, the value and `ok`, for the missing lookup.",
+      "In Rust, use a `HashMap`. Use `entry` to add `1` to each count.",
+      "Print keys in sorted order so the output stays the same.",
+      "Print the map's size.",
     ],
-    hint: "Split on spaces. In Go, collect the keys and use `sort.Strings`. In Rust, collect the keys into a `Vec` and call `sort`. In TypeScript, `[...counts.keys()].sort()` gives you the keys in sorted order.",
+    hint: "Split on spaces. Go: collect keys and use `sort.Strings`. Rust: collect keys into a `Vec` and call `sort`. TypeScript: use `[...counts.keys()].sort()`.",
   },
   quiz: [
     {
       question: "What does a Go map give back when you read a missing key?",
       options: [
         "An error value",
-        "The starting value for the map's value type",
+        "The zero value for the map's value type",
         "It always panics and stops the program",
       ],
       correctIndex: 1,
       explanation:
-        "A missing key returns the starting value for that type. Use the two-result form, the value and `ok`, to tell a stored 0 apart from a key that was never there.",
+        "A missing key returns the type's zero value. Use `value, ok := m[key]` to tell a stored `0` from a key that was never there.",
     },
     {
       question: "What does Rust's `HashMap::get` return?",
       options: [
-        "A look at the value, or a panic that stops the program",
+        "A reference to the value or a panic",
         "`Option<&V>`",
-        "The starting value for `V`",
+        "The zero value for `V`",
       ],
       correctIndex: 1,
       explanation:
-        "`get` returns `Option<&V>`. You must handle `None` before you use the value. Reading with brackets panics, which stops the program.",
+        "`get` returns `Option<&V>`. Handle `None` before using the value. Bracket reads panic and stop the program if the key is missing.",
     },
     {
-      question: "Which statement about the order of a map loop is right?",
+      question: "Which statement about map loop order is correct?",
       options: [
         "Go, Rust, and a TypeScript `Map` all keep insertion order",
         "Go and Rust promise sorted order",
@@ -232,7 +232,7 @@ fn main() {
       ],
       correctIndex: 2,
       explanation:
-        "Go mixes map order on purpose, and Rust does not promise an order. A TypeScript `Map` keeps the order you inserted, so it is a poor picture of the other two.",
+        "Go randomizes map order, and Rust promises no order. A TypeScript `Map` keeps insertion order, so it does not show how the other two behave.",
     },
   ],
 };

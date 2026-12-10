@@ -45,8 +45,8 @@ export function CourseProgressSummary() {
           </p>
           <p className="mt-1 text-[13px] leading-5 text-muted-foreground">
             {hydrated && completedAvailable.length > 0
-              ? "Keep the momentum going."
-              : "Start with the first ready lesson."}
+              ? "Keep going."
+              : "Start with lesson 01."}
           </p>
         </div>
       </div>
@@ -276,13 +276,13 @@ export function CourseCurriculum() {
           <div>
             <p className="text-[14.5px] font-medium">
               {courseStats.availableLessons === courseStats.totalLessons
-                ? "The full path is ready."
-                : "The path grows module by module."}
+                ? "All lessons are ready."
+                : "More lessons are on the way."}
             </p>
             <p className="mt-1 text-[13.5px] leading-5 text-muted-foreground">
               {courseStats.availableLessons === courseStats.totalLessons
-                ? `All ${courseStats.totalLessons} lessons are available. Start anywhere, or follow the path from lesson 01.`
-                : `${courseStats.totalLessons - courseStats.availableLessons} lessons are being written. Progress on ready lessons is saved in this browser now.`}
+                ? `All ${courseStats.totalLessons} lessons are ready. Start at lesson 01 or choose any topic.`
+                : `${courseStats.totalLessons - courseStats.availableLessons} lessons are being written. Your progress is saved in this browser.`}
             </p>
           </div>
         </div>
