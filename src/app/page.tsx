@@ -200,7 +200,7 @@ export default function HomePage() {
                 {
                   icon: <BookOpen className="size-4" />,
                   title: "Understand",
-                  body: "Read the inline Why comments and the TypeScript comparison for every unfamiliar line.",
+                  body: "Step through each line and read why it is there, including the TypeScript comparison.",
                 },
                 {
                   icon: <ShieldCheck className="size-4" />,

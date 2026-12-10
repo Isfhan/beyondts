@@ -30,7 +30,7 @@ Every lesson teaches one concept through three complete, verified programs: **Ty
   <tr>
     <td width="50%" valign="top">
       <strong>Side-by-Side Lesson View</strong><br />
-      <sub>Compare TypeScript, Go, and Rust with inline line comments, verified stdout, and full-screen mode.</sub><br /><br />
+      <sub>Compare TypeScript, Go, and Rust with line numbers, a stepped explanation, verified stdout, and full-screen mode.</sub><br /><br />
       <img src="docs/screenshots/lesson.png" alt="BeyondTS Lesson View" width="100%" />
     </td>
     <td width="50%" valign="top">
@@ -61,7 +61,7 @@ BeyondTS pairs every concept with three runnable, output-verified programs side 
 ## Features
 
 - **Side-by-side 3-language code panels**: Compare idiomatic TypeScript, Go, and Rust with server-rendered Shiki syntax highlighting, aligned verified stdout blocks, copy buttons, and a **Go + Rust only** toggle.
-- **Inline line comments**: Toggleable plain-English explanations inside Go and Rust panels with direct TypeScript comparisons attached.
+- **Stepped explanations**: Line numbers on every panel. Step through a Go or Rust sample, or choose a line, to read why it is there and how TypeScript compares.
 - **Full-screen & responsive code viewer**: Expand any single language or open all three side by side in a full-screen modal. Desktop shows three columns; tablet and mobile switch cleanly to accessible language tabs.
 - **Interactive lessons**: Every lesson includes a TypeScript-first explanation, Go & Rust difference cards, a *"where the comparison stops"* caveat, practical takeaways, an exercise with a revealable hint, and a 3-question quiz with explanations.
 - **AI prompt builder**: Copy-ready prompts for explaining, generating, reviewing, and debugging code using your own AI tool. No API keys are stored, and no code is sent to any server.

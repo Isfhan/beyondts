@@ -1,5 +1,5 @@
 import type { Comparison } from "@/content/lessons/types";
-import { highlightCode, highlightLines } from "@/lib/highlight";
+import { highlightLines } from "@/lib/highlight";
 import { languageOrder } from "@/lib/languages";
 import { CodeComparison, type CodePanelData } from "@/components/code-comparison";
 
@@ -17,13 +17,9 @@ export async function CodeCompare({
   const highlighted = await Promise.all(
     languageOrder.map(async (language) => {
       const sample = comparison.code[language];
-      const [html, tokens] = await Promise.all([
-        highlightCode(sample.code, language),
-        highlightLines(sample.code, language),
-      ]);
+      const tokens = await highlightLines(sample.code, language);
       return {
         language,
-        html,
         tokens,
         source: sample.code,
         output: sample.output,

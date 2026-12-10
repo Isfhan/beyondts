@@ -69,7 +69,7 @@ export default function PromptsPage() {
               },
               {
                 title: "Read the line comments",
-                body: "Open the matching lesson and use the inline Why notes to understand unfamiliar lines.",
+                body: "Open the matching lesson and step through each line to understand unfamiliar code.",
               },
               {
                 title: "Make the AI justify itself",

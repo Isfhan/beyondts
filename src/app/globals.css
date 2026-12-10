@@ -227,6 +227,45 @@
   }
 }
 
+@keyframes line-story-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.line-story-in {
+  animation: line-story-in 220ms ease-out;
+}
+
+@keyframes line-story-scan {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+
+.line-story-scan {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklab, var(--brand) 32%, transparent) 50%,
+    transparent 100%
+  );
+  transform: translateX(-120%);
+  animation: line-story-scan 520ms ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

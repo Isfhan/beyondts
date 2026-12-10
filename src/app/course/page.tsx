@@ -40,11 +40,13 @@ export default function CoursePage() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <ListChecks className="size-3.5 text-[var(--brand)]" />
-                  {courseStats.totalLessons} planned lessons
+                  {courseStats.totalLessons} lessons
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Clock3 className="size-3.5 text-[var(--brand)]" />
-                  {availableLessons.length} ready now
+                  {availableLessons.length === courseStats.totalLessons
+                    ? "All ready"
+                    : `${availableLessons.length} ready now`}
                 </span>
               </div>
             </div>

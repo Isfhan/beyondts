@@ -1,14 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import {
-  Columns2,
-  Columns3,
-  Maximize2,
-  MessageSquareText,
-  Terminal,
-  X,
-} from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { ChevronLeft, ChevronRight, Columns2, Columns3, Maximize2, Terminal, X } from "lucide-react";
 import { CopyButton } from "@/components/copy-button";
 import { InlineCode } from "@/components/inline-code";
 import { LanguageMark } from "@/components/language-mark";
@@ -20,7 +13,6 @@ import { cn } from "@/lib/utils";
 
 export type CodePanelData = {
   language: LanguageKey;
-  html: string;
   tokens: HighlightedLine[];
   source: string;
   output: string;
@@ -40,7 +32,6 @@ export function CodeComparison({
   const [active, setActive] = useState<LanguageKey>("typescript");
   const [expanded, setExpanded] = useState<LanguageKey | null>(null);
   const [fullScreenAll, setFullScreenAll] = useState(false);
-  const [commentsOn, setCommentsOn] = useState(true);
   const [hideTs, setHideTs] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const visiblePanels = hideTs
@@ -50,7 +41,6 @@ export function CodeComparison({
     hideTs && active === "typescript" ? (visiblePanels[0]?.language ?? "go") : active;
   const expandedPanel = expanded ? panels.find((panel) => panel.language === expanded) : undefined;
   const dialogOpen = Boolean(expanded || fullScreenAll);
-  const commentsVisible = showComments && commentsOn;
   const tabsBreakpoint = hideTs
     ? "min-[1024px]:hidden"
     : fullWidth
@@ -103,9 +93,7 @@ export function CodeComparison({
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted-foreground">
           Side by side
-          {showComments ? (
-            <span className="hidden sm:inline"> · line comments with TypeScript comparisons</span>
-          ) : null}
+          {showComments ? <span> · step through the explanation</span> : null}
         </p>
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <button
@@ -122,23 +110,6 @@ export function CodeComparison({
             {hideTs ? <Columns3 className="size-3.5" /> : <Columns2 className="size-3.5" />}
             {hideTs ? "Show TypeScript" : "Go + Rust only"}
           </button>
-          {showComments ? (
-            <button
-              type="button"
-              onClick={() => setCommentsOn((value) => !value)}
-              aria-pressed={commentsOn}
-              className={cn(
-                "inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-[12px] font-medium transition-colors sm:h-9 sm:gap-2 sm:px-3.5 sm:text-[12.5px]",
-                commentsOn
-                  ? "border-[var(--brand-border)] bg-[var(--brand-soft)] text-[var(--brand-strong)]"
-                  : "border-border bg-card text-muted-foreground hover:border-border-strong hover:text-foreground",
-              )}
-            >
-              <MessageSquareText className="size-3.5" />
-              <span className="sm:hidden">Comments {commentsOn ? "on" : "off"}</span>
-              <span className="hidden sm:inline">Line comments {commentsOn ? "on" : "off"}</span>
-            </button>
-          ) : null}
           <button
             type="button"
             onClick={() => {
@@ -194,9 +165,6 @@ export function CodeComparison({
         {visiblePanels.map((panel) => {
           const meta = languageMeta[panel.language];
           const selected = activeLanguage === panel.language;
-          const notesByEnd = new Map<number, LineNote>();
-          for (const note of panel.lineNotes) notesByEnd.set(note.to, note);
-          const lines = panel.source.split("\n");
 
           return (
             <section
@@ -241,73 +209,16 @@ export function CodeComparison({
                 <CopyButton code={panel.source} label={`${meta.label} code`} />
               </header>
 
-              <div
-                className="code-scroll min-w-0 flex-1 max-h-[460px] overflow-y-auto bg-[var(--code-bg)]"
-                tabIndex={0}
-                aria-label={`${meta.label} code, scrollable`}
-              >
-                <div className="py-3">
-                  {lines.map((_, index) => {
-                    const note = notesByEnd.get(index + 1);
-                    const tokens = panel.tokens[index] ?? [];
-
-                    return (
-                      <div key={`${panel.language}-${index}`}>
-                        <div className="whitespace-pre-wrap break-words px-2.5 font-mono text-[12px] leading-[1.7] sm:px-3 sm:text-[13px] sm:leading-[1.8]">
-                          {tokens.length > 0
-                            ? tokens.map((token, tokenIndex) => (
-                                <span
-                                  key={tokenIndex}
-                                  className="code-token"
-                                  style={
-                                    {
-                                      color: token.light,
-                                      "--token-dark": token.dark,
-                                    } as CSSProperties
-                                  }
-                                >
-                                  {token.content}
-                                </span>
-                              ))
-                            : "\u00A0"}
-                        </div>
-
-                        {commentsVisible && note ? (
-                          <div className="mx-3 mb-2.5 mt-1.5 rounded-lg border border-[var(--brand-border)] bg-[var(--brand-soft)]/45 px-3 py-2.5">
-                            <div className="flex items-start gap-2">
-                              <span className="mt-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--brand)]">
-                                Why
-                              </span>
-                              <div className="min-w-0">
-                                <p className="text-[12.5px] leading-5 text-muted-foreground">
-                                  <InlineCode text={note.note} />
-                                </p>
-                                {note.typescript ? (
-                                  <p className="mt-1 flex items-start gap-1.5 text-[11.5px] leading-5">
-                                    <span className="mt-0.5 rounded border border-[var(--ts-border)] bg-[var(--ts-soft)] px-1 py-px font-mono text-[9.5px] font-semibold uppercase tracking-wide text-[var(--ts)]">
-                                      TS
-                                    </span>
-                                    <span className="text-muted-foreground">
-                                      <InlineCode text={note.typescript} />
-                                    </span>
-                                  </p>
-                                ) : null}
-                              </div>
-                            </div>
-                          </div>
-                        ) : null}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {commentsVisible && panel.lineNotes.length === 0 ? (
-                <div className="border-t border-border bg-card px-4 py-2.5 text-[11.5px] leading-5 text-muted-foreground">
-                  TypeScript is the reference language. Line comments are shown in the Go and
-                  Rust panels.
-                </div>
-              ) : null}
+              <CodeLines
+                className="min-h-0 min-w-0 flex-1"
+                scrollClassName="max-h-[460px]"
+                scrollLabel={`${meta.label} code, scrollable`}
+                tokens={panel.tokens}
+                source={panel.source}
+                lineNotes={showComments ? panel.lineNotes : []}
+                label={panel.language}
+                language={panel.language}
+              />
 
               <div className="mt-auto border-t border-border bg-card px-4 py-3">
                 <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
@@ -366,22 +277,6 @@ export function CodeComparison({
                   {hideTs ? <Columns3 className="size-3.5" /> : <Columns2 className="size-3.5" />}
                   {hideTs ? "Show TypeScript" : "Go + Rust only"}
                 </button>
-                {showComments ? (
-                  <button
-                    type="button"
-                    onClick={() => setCommentsOn((value) => !value)}
-                    aria-pressed={commentsOn}
-                    className={cn(
-                      "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium transition-colors",
-                      commentsOn
-                        ? "border-[var(--brand-border)] bg-[var(--brand-soft)] text-[var(--brand-strong)]"
-                        : "border-border bg-card text-muted-foreground hover:border-border-strong hover:text-foreground",
-                    )}
-                  >
-                    <MessageSquareText className="size-3.5" />
-                    Comments {commentsOn ? "on" : "off"}
-                  </button>
-                ) : null}
                 <Button
                   type="button"
                   variant="ghost"
@@ -427,9 +322,6 @@ export function CodeComparison({
               {visiblePanels.map((panel) => {
                 const meta = languageMeta[panel.language];
                 const selected = activeLanguage === panel.language;
-                const notesByEnd = new Map<number, LineNote>();
-                for (const note of panel.lineNotes) notesByEnd.set(note.to, note);
-                const lines = panel.source.split("\n");
 
                 return (
                   <section
@@ -457,60 +349,15 @@ export function CodeComparison({
                       <CopyButton code={panel.source} label={`${meta.label} code`} />
                     </header>
 
-                    <div className="code-scroll min-h-0 min-w-0 flex-1 overflow-y-auto bg-[var(--code-bg)] py-3">
-                      {lines.map((_, index) => {
-                        const note = notesByEnd.get(index + 1);
-                        const tokens = panel.tokens[index] ?? [];
-
-                        return (
-                          <div key={`fs-${panel.language}-${index}`}>
-                            <div className="whitespace-pre-wrap break-words px-2.5 font-mono text-[12px] leading-[1.7] sm:px-3 sm:text-[13px] sm:leading-[1.8]">
-                              {tokens.length > 0
-                                ? tokens.map((token, tokenIndex) => (
-                                    <span
-                                      key={tokenIndex}
-                                      className="code-token"
-                                      style={
-                                        {
-                                          color: token.light,
-                                          "--token-dark": token.dark,
-                                        } as CSSProperties
-                                      }
-                                    >
-                                      {token.content}
-                                    </span>
-                                  ))
-                                : "\u00A0"}
-                            </div>
-
-                            {commentsVisible && note ? (
-                              <div className="mx-3 mb-2.5 mt-1.5 rounded-lg border border-[var(--brand-border)] bg-[var(--brand-soft)]/45 px-3 py-2.5">
-                                <div className="flex items-start gap-2">
-                                  <span className="mt-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--brand)]">
-                                    Why
-                                  </span>
-                                  <div className="min-w-0">
-                                    <p className="text-[12.5px] leading-5 text-muted-foreground">
-                                      <InlineCode text={note.note} />
-                                    </p>
-                                    {note.typescript ? (
-                                      <p className="mt-1 flex items-start gap-1.5 text-[11.5px] leading-5">
-                                        <span className="mt-0.5 rounded border border-[var(--ts-border)] bg-[var(--ts-soft)] px-1 py-px font-mono text-[9.5px] font-semibold uppercase tracking-wide text-[var(--ts)]">
-                                          TS
-                                        </span>
-                                        <span className="text-muted-foreground">
-                                          <InlineCode text={note.typescript} />
-                                        </span>
-                                      </p>
-                                    ) : null}
-                                  </div>
-                                </div>
-                              </div>
-                            ) : null}
-                          </div>
-                        );
-                      })}
-                    </div>
+                    <CodeLines
+                      className="min-h-0 min-w-0 flex-1"
+                      scrollLabel={`${meta.label} code, scrollable`}
+                      tokens={panel.tokens}
+                      source={panel.source}
+                      lineNotes={showComments ? panel.lineNotes : []}
+                      label={`fs-${panel.language}`}
+                      language={panel.language}
+                    />
 
                     <div className="mt-auto shrink-0 border-t border-border bg-card px-4 py-2.5">
                       <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
@@ -554,11 +401,14 @@ export function CodeComparison({
               </Button>
             </div>
 
-            <div
-              className="code-block code-scroll min-w-0 flex-1 overflow-auto bg-[var(--code-bg)]"
-              tabIndex={0}
-              aria-label={`${languageMeta[expandedPanel.language].label} full code, scrollable`}
-              dangerouslySetInnerHTML={{ __html: expandedPanel.html }}
+            <CodeLines
+              className="min-h-0 min-w-0 flex-1"
+              scrollLabel={`${languageMeta[expandedPanel.language].label} full code, scrollable`}
+              tokens={expandedPanel.tokens}
+              source={expandedPanel.source}
+              lineNotes={showComments ? expandedPanel.lineNotes : []}
+              label={`expand-${expandedPanel.language}`}
+              language={expandedPanel.language}
             />
 
             <div className="border-t border-border bg-card px-4 py-3">
@@ -573,6 +423,276 @@ export function CodeComparison({
           </div>
         ) : null}
       </dialog>
+    </div>
+  );
+}
+
+function notesCoveringLines(notes: LineNote[], lineCount: number) {
+  const byLine: Array<LineNote | undefined> = new Array(lineCount);
+  for (const note of notes) {
+    for (let line = note.from; line <= note.to && line <= lineCount; line += 1) {
+      byLine[line - 1] = note;
+    }
+  }
+  return byLine;
+}
+
+function explanationBeats(byLine: Array<LineNote | undefined>) {
+  const beats: LineNote[] = [];
+  for (const note of byLine) {
+    if (note && beats[beats.length - 1] !== note) beats.push(note);
+  }
+  return beats;
+}
+
+function CodeLines({
+  tokens,
+  source,
+  lineNotes,
+  label,
+  language,
+  className,
+  scrollClassName,
+  scrollLabel,
+}: {
+  tokens: HighlightedLine[];
+  source: string;
+  lineNotes: LineNote[];
+  label: string;
+  language: LanguageKey;
+  className?: string;
+  scrollClassName?: string;
+  scrollLabel: string;
+}) {
+  const lines = source.split("\n");
+  const byLine = useMemo(
+    () => notesCoveringLines(lineNotes, lines.length),
+    [lineNotes, lines.length],
+  );
+  const beats = useMemo(() => explanationBeats(byLine), [byLine]);
+  const gutterChars = Math.max(2, String(lines.length).length);
+  const [index, setIndex] = useState(0);
+  const rowRefs = useRef<Array<HTMLElement | null>>([]);
+  const activeNote = beats[index];
+
+  useEffect(() => {
+    if (!activeNote) return;
+    const row = rowRefs.current[activeNote.from - 1];
+    const scroller = row?.closest(".code-scroll");
+    if (!row || !(scroller instanceof HTMLElement)) return;
+    const rowRect = row.getBoundingClientRect();
+    const box = scroller.getBoundingClientRect();
+    if (rowRect.top >= box.top && rowRect.bottom <= box.bottom) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scroller.scrollTo({
+      top: Math.max(0, scroller.scrollTop + (rowRect.top - box.top) - 12),
+      behavior: reduce ? "auto" : "smooth",
+    });
+  }, [activeNote]);
+
+  function choose(note: LineNote) {
+    const next = beats.indexOf(note);
+    if (next >= 0) setIndex(next);
+  }
+
+  return (
+    <div className={cn("flex min-h-0 min-w-0 flex-1 flex-col", className)}>
+      <div
+        className={cn(
+          "code-scroll min-h-0 flex-1 overflow-y-auto bg-[var(--code-bg)]",
+          scrollClassName,
+        )}
+        tabIndex={0}
+        aria-label={scrollLabel}
+      >
+        <div className="py-3">
+          {lines.map((_, lineIndex) => {
+            const lineNumber = lineIndex + 1;
+            const note = byLine[lineIndex];
+            const lineTokens = tokens[lineIndex] ?? [];
+            const highlighted = Boolean(activeNote && note === activeNote);
+            const sharedClass = cn(
+              "relative grid w-full grid-cols-[auto_minmax(0,1fr)] items-start overflow-hidden text-left",
+              highlighted && "bg-[var(--brand-soft)]/80 shadow-[inset_2px_0_0_var(--brand)]",
+            );
+            const scan = highlighted ? (
+              <span key={`${label}-scan-${index}`} aria-hidden="true" className="line-story-scan" />
+            ) : null;
+            const gutter = (
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "relative z-[1] select-none pr-3 text-right font-mono text-[11px] leading-[1.7] tabular-nums sm:text-[12px] sm:leading-[1.8]",
+                  highlighted
+                    ? "font-medium text-[var(--brand)]"
+                    : note
+                      ? "text-muted-foreground/75"
+                      : "text-muted-foreground/45",
+                )}
+                style={{ width: `calc(${gutterChars}ch + 0.75rem)` }}
+              >
+                {lineNumber}
+              </span>
+            );
+            const code = (
+              <div className="relative z-[1] whitespace-pre-wrap break-words pr-2.5 font-mono text-[12px] leading-[1.7] sm:pr-3 sm:text-[13px] sm:leading-[1.8]">
+                {lineTokens.length > 0
+                  ? lineTokens.map((token, tokenIndex) => (
+                      <span
+                        key={tokenIndex}
+                        className="code-token"
+                        style={
+                          {
+                            color: token.light,
+                            "--token-dark": token.dark,
+                          } as CSSProperties
+                        }
+                      >
+                        {token.content}
+                      </span>
+                    ))
+                  : "\u00A0"}
+              </div>
+            );
+
+            if (!note) {
+              return (
+                <div
+                  key={`${label}-${lineNumber}`}
+                  ref={(node) => {
+                    rowRefs.current[lineIndex] = node;
+                  }}
+                  className={sharedClass}
+                >
+                  {scan}
+                  {gutter}
+                  {code}
+                </div>
+              );
+            }
+
+            return (
+              <button
+                key={`${label}-${lineNumber}`}
+                ref={(node) => {
+                  rowRefs.current[lineIndex] = node;
+                }}
+                type="button"
+                className={cn(
+                  sharedClass,
+                  "cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--brand)]",
+                )}
+                aria-pressed={highlighted}
+                onClick={() => choose(note)}
+              >
+                {scan}
+                {gutter}
+                {code}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      {beats.length > 0 ? (
+        <LineStory
+          beats={beats}
+          index={Math.min(index, beats.length - 1)}
+          language={language}
+          onChange={setIndex}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function LineStory({
+  beats,
+  index,
+  language,
+  onChange,
+}: {
+  beats: LineNote[];
+  index: number;
+  language: LanguageKey;
+  onChange: (index: number) => void;
+}) {
+  const note = beats[index];
+  if (!note) return null;
+  const range = note.from === note.to ? `Line ${note.from}` : `Lines ${note.from}-${note.to}`;
+
+  return (
+    <div className="shrink-0 border-t border-border bg-card">
+      <div className="flex items-end gap-1 px-3 pt-1.5" role="group" aria-label="Explanation steps">
+        {beats.map((beat, beatIndex) => {
+          const current = beatIndex === index;
+          const seen = beatIndex < index;
+          const beatRange =
+            beat.from === beat.to ? `line ${beat.from}` : `lines ${beat.from} to ${beat.to}`;
+          return (
+            <button
+              key={`${beat.from}-${beat.to}-${beatIndex}`}
+              type="button"
+              aria-current={current ? "step" : undefined}
+              aria-label={`Explanation ${beatIndex + 1} of ${beats.length}, ${beatRange}`}
+              onClick={() => onChange(beatIndex)}
+              className="group flex h-4 min-w-1 flex-1 items-end focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)]"
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "h-1 w-full rounded-full transition-[height,background-color] duration-300 ease-out",
+                  current && "h-1.5 bg-[var(--brand)]",
+                  seen && "bg-[var(--brand)]/50",
+                  !current && !seen && "bg-border group-hover:bg-muted-foreground/45",
+                )}
+              />
+            </button>
+          );
+        })}
+      </div>
+      <div className="flex items-center gap-2 px-3 pt-2">
+        <p className="min-w-0 flex-1 font-mono text-[10.5px] text-muted-foreground">
+          <span className="text-foreground">
+            {index + 1}
+            <span className="text-muted-foreground">{` of ${beats.length}`}</span>
+          </span>
+          <span className="ml-2 text-foreground/80">{range}</span>
+        </p>
+        <button
+          type="button"
+          onClick={() => onChange(index - 1)}
+          disabled={index === 0}
+          aria-label="Previous explanation"
+          className="inline-flex size-7 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)] disabled:pointer-events-none disabled:opacity-35"
+        >
+          <ChevronLeft className="size-3.5" />
+        </button>
+        <button
+          type="button"
+          onClick={() => onChange(index + 1)}
+          disabled={index === beats.length - 1}
+          aria-label="Next explanation"
+          className="inline-flex size-7 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)] disabled:pointer-events-none disabled:opacity-35"
+        >
+          <ChevronRight className="size-3.5" />
+        </button>
+      </div>
+      <div key={`${note.from}-${note.to}-${note.note}`} className="line-story-in px-3 pt-1.5 pb-3">
+        <p className="flex items-start gap-1.5 text-[13px] leading-5 text-foreground">
+          <LanguageMark language={language} size="xs" className="mt-0.5" />
+          <span>
+            <InlineCode text={note.note} />
+          </span>
+        </p>
+        {note.typescript ? (
+          <p className="mt-1.5 flex items-start gap-1.5 text-[12px] leading-5 text-muted-foreground">
+            <LanguageMark language="typescript" size="xs" className="mt-0.5" />
+            <span>
+              <InlineCode text={note.typescript} />
+            </span>
+          </p>
+        ) : null}
+      </div>
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { languageMeta, type LanguageKey } from "@/lib/languages";
 import { cn } from "@/lib/utils";
 
 const sizes = {
+  xs: "h-4 min-w-4 rounded px-0.5 text-[9px]",
   sm: "size-6 rounded-[5px] text-[10px]",
   md: "size-7 rounded-md text-[11px]",
   lg: "size-9 rounded-lg text-[13px]",

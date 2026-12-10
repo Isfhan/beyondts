@@ -6,7 +6,6 @@ import {
   ChevronRight,
   Clock,
   Info,
-  Languages,
   TriangleAlert,
 } from "lucide-react";
 import { CodeCompare } from "@/components/code-compare";
@@ -135,19 +134,12 @@ export default async function LessonPage({
                   <Clock className="size-3.5" />
                   {lesson.minutes} min
                 </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Languages className="size-3.5" />
-                  One concept · three languages
-                </span>
               </div>
 
               <div className="mt-8 rounded-2xl border border-border bg-card p-5">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                    What you&apos;ll leave with
-                  </p>
-                  <span className="font-mono text-[10px] text-muted-foreground">Objectives</span>
-                </div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                  What you&apos;ll leave with
+                </p>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-3 sm:gap-5">
                   {lesson.learn.map((item) => (
                     <li key={item} className="flex min-w-0 items-start gap-2.5 text-[13.5px] leading-5 text-muted-foreground">
@@ -286,10 +278,6 @@ export default async function LessonPage({
                 kicker="Practice"
                 title="Build the same thing yourself."
               />
-              <p className="mt-4 max-w-3xl text-[15px] leading-7 text-muted-foreground">
-                Reading a comparison builds recognition. Writing the code builds the mental model.
-                This exercise is small on purpose.
-              </p>
               <div className="mt-6">
                 <ExerciseCard exercise={lesson.exercise} lessonSlug={lesson.slug} />
               </div>
@@ -301,10 +289,6 @@ export default async function LessonPage({
                 kicker="Check yourself"
                 title="Three questions, no pressure."
               />
-              <p className="mt-4 max-w-3xl text-[15px] leading-7 text-muted-foreground">
-                Answer first, then read the explanation. The goal is to catch a wrong assumption
-                before it becomes a compiler error.
-              </p>
               <div className="mt-6">
                 <Quiz questions={lesson.quiz} lessonSlug={lesson.slug} />
               </div>
