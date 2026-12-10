@@ -47,4 +47,5 @@ next-env.d.ts
 
 # local visual test artifacts
 /screenshots
+/.audit
 quiz-spacing-check.mjs

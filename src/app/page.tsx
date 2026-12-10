@@ -121,7 +121,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-b border-border bg-card/35">
+      <section className="border-b border-border bg-[var(--band)]">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <Reveal>
@@ -277,7 +277,7 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      <section className="border-y border-border bg-card/35">
+      <section className="border-y border-border bg-[var(--band)]">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>

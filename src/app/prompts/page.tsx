@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function PromptsPage() {
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-border bg-card/30">
+      <section className="relative overflow-hidden border-b border-border bg-[var(--band)]">
         <div className="dot-grid pointer-events-none absolute inset-x-0 top-0 h-[300px] opacity-40" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <div className="max-w-3xl">

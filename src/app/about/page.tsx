@@ -147,7 +147,7 @@ export default function AboutPage() {
         </div>
       </Reveal>
 
-      <Reveal as="section" id="method" className="scroll-mt-24 border-y border-border bg-card/35">
+      <Reveal as="section" id="method" className="scroll-mt-24 border-y border-border bg-[var(--band)]">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
             <div>
@@ -273,7 +273,7 @@ export default function AboutPage() {
         </div>
       </Reveal>
 
-      <Reveal as="section" className="border-y border-border bg-card/35">
+      <Reveal as="section" className="border-y border-border bg-[var(--band)]">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
             <div>

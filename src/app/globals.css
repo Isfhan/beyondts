@@ -27,49 +27,50 @@
 }
 
 :root {
-  /* Base: white and black. Colour only ever means a language. */
-  --background: #fafafa;
-  --foreground: #0a0a0a;
+  /* Light: a cool paper, deep navy ink, and the three language colours. */
+  --background: #f3f6fb;
+  --foreground: #0b1220;
   --card: #ffffff;
-  --card-foreground: #0a0a0a;
-  --muted: #f1f1f3;
-  --muted-strong: #e4e4e8;
-  --muted-foreground: #5c5c66;
-  --border: #e4e4e8;
-  --border-strong: #cfcfd6;
-  --primary: #0a0a0a;
+  --card-foreground: #0b1220;
+  --muted: #e8eef7;
+  --muted-strong: #d9e2ef;
+  --muted-foreground: #55627a;
+  --border: #dde5f0;
+  --border-strong: #c6d2e3;
+  --band: #e9f0fa;
+  --primary: #2d70ba;
   --primary-foreground: #ffffff;
   --brand: #2d70ba;
-  --brand-strong: #235a99;
-  --brand-soft: #eaf3fc;
-  --brand-border: #c3dcf6;
+  --brand-strong: #1f5a99;
+  --brand-soft: #e3eefb;
+  --brand-border: #b9d5f5;
   --success: #166534;
-  --success-soft: #eaf7ee;
-  --success-border: #c3e6cd;
+  --success-soft: #e6f5ea;
+  --success-border: #bfe3cb;
   --warn: #b45309;
   --ring: #2d70ba;
   --ts: #2d70ba;
-  --ts-soft: #eaf3fc;
-  --ts-border: #c3dcf6;
+  --ts-soft: #e3eefb;
+  --ts-border: #b9d5f5;
   --go: #007a99;
-  --go-soft: #e4f6fb;
-  --go-border: #b0e4f1;
-  --rust: #ce422b;
-  --rust-soft: #fdeee9;
-  --rust-border: #f5cbbd;
+  --go-soft: #dff3fa;
+  --go-border: #a9dff0;
+  --rust: #c8402a;
+  --rust-soft: #fde9e2;
+  --rust-border: #f5c3b4;
   /* The official logo colours. For marks and bars, never for body text. */
   --logo-ts: #3178c6;
   --logo-go: #00add8;
   --logo-rust: #ce422b;
-  --code-bg: #f6f6f8;
+  --code-bg: #f5f8fc;
   --code-header: #ffffff;
-  --line-number: #b4b4bd;
-  --dot: #dcdce2;
-  --inverse: #0a0a0a;
-  --inverse-foreground: #fafafa;
-  --inverse-muted: #a1a1aa;
-  --inverse-border: #2a2a30;
-  --shadow-color: 12 12 20;
+  --line-number: #a9b4c6;
+  --dot: #d3dcea;
+  --inverse: #0b1220;
+  --inverse-foreground: #f8fafd;
+  --inverse-muted: #a7b3c8;
+  --inverse-border: #24304a;
+  --shadow-color: 18 40 90;
 
   /* Shape: a panel, a card and a chip are deliberately different. */
   --radius-panel: 1.25rem;
@@ -103,6 +104,7 @@
   --muted-foreground: #a1a1aa;
   --border: #27272c;
   --border-strong: #3b3b43;
+  --band: #0f1013;
   --primary: #fafafa;
   --primary-foreground: #0a0a0a;
   --brand: #5b9ef0;
