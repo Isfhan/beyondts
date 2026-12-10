@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ChevronLeft, ChevronRight, Columns2, Columns3, Maximize2, Terminal, X } from "lucide-react";
 import { CopyButton } from "@/components/copy-button";
 import { InlineCode } from "@/components/inline-code";
@@ -34,9 +34,12 @@ export function CodeComparison({
   const [fullScreenAll, setFullScreenAll] = useState(false);
   const [hideTs, setHideTs] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const inlineRef = useRef<HTMLDivElement>(null);
+  const [frameHeights, setFrameHeights] = useState<Record<string, number>>({});
   const visiblePanels = hideTs
     ? panels.filter((panel) => panel.language !== "typescript")
     : panels;
+  const frameKey = visiblePanels.map((panel) => panel.language).join(",");
   const activeLanguage =
     hideTs && active === "typescript" ? (visiblePanels[0]?.language ?? "go") : active;
   const expandedPanel = expanded ? panels.find((panel) => panel.language === expanded) : undefined;
@@ -56,6 +59,54 @@ export function CodeComparison({
     : fullWidth
       ? "min-[1280px]:flex"
       : "min-[1440px]:flex";
+
+  useLayoutEffect(() => {
+    const root = inlineRef.current;
+    if (!root) return;
+
+    const measure = () => {
+      const sections = [...root.querySelectorAll<HTMLElement>("[data-language-panel]")].filter(
+        (section) => section.getClientRects().length > 0,
+      );
+      const measured = sections.flatMap((section) => {
+        const body = section.querySelector<HTMLElement>("[data-code-body]");
+        const output = section.querySelector<HTMLElement>("[data-code-output]");
+        const language = section.dataset.languagePanel;
+        if (!body || !output || !language || body.offsetHeight === 0) return [];
+        const story = section.querySelector<HTMLElement>("[data-line-story]");
+        return [
+          {
+            language,
+            content: body.offsetHeight,
+            story: story?.offsetHeight ?? 0,
+            output: output.offsetHeight,
+          },
+        ];
+      });
+      if (measured.length === 0) return;
+      const codeTarget = Math.min(460, Math.max(...measured.map((panel) => panel.content)));
+      const storyMax = Math.max(...measured.map((panel) => panel.story));
+      const outputMax = Math.max(...measured.map((panel) => panel.output));
+      const next: Record<string, number> = {};
+      for (const panel of measured) {
+        next[panel.language] = codeTarget + storyMax + outputMax - panel.story - panel.output;
+      }
+      setFrameHeights((current) => {
+        const languages = Object.keys(next);
+        const same =
+          languages.length === Object.keys(current).length &&
+          languages.every((language) => current[language] === next[language]);
+        return same ? current : next;
+      });
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    for (const node of root.querySelectorAll("[data-code-body], [data-line-story], [data-code-output]")) {
+      observer.observe(node);
+    }
+    return () => observer.disconnect();
+  }, [frameKey, activeLanguage]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -161,7 +212,7 @@ export function CodeComparison({
         })}
       </div>
 
-      <div className={cn("grid items-stretch gap-3", gridBreakpoint)}>
+      <div ref={inlineRef} className={cn("grid items-start gap-3", gridBreakpoint)}>
         {visiblePanels.map((panel) => {
           const meta = languageMeta[panel.language];
           const selected = activeLanguage === panel.language;
@@ -170,6 +221,7 @@ export function CodeComparison({
             <section
               key={panel.language}
               id={`language-panel-${panel.language}`}
+              data-language-panel={panel.language}
               role="tabpanel"
               aria-labelledby={`language-tab-${panel.language}`}
               aria-label={`${meta.label} example`}
@@ -210,7 +262,7 @@ export function CodeComparison({
               </header>
 
               <CodeLines
-                className="min-h-0 min-w-0 flex-1"
+                className="min-h-0 min-w-0"
                 scrollClassName="max-h-[460px]"
                 scrollLabel={`${meta.label} code, scrollable`}
                 tokens={panel.tokens}
@@ -218,9 +270,10 @@ export function CodeComparison({
                 lineNotes={showComments ? panel.lineNotes : []}
                 label={panel.language}
                 language={panel.language}
+                frameHeights={frameHeights}
               />
 
-              <div className="mt-auto border-t border-border bg-card px-4 py-3">
+              <div data-code-output className="border-t border-border bg-card px-4 py-3">
                 <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
                   <Terminal className="size-3" aria-hidden="true" />
                   Output
@@ -359,7 +412,7 @@ export function CodeComparison({
                       language={panel.language}
                     />
 
-                    <div className="mt-auto shrink-0 border-t border-border bg-card px-4 py-2.5">
+                    <div className="shrink-0 border-t border-border bg-card px-4 py-2.5">
                       <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
                         <Terminal className="size-3" aria-hidden="true" />
                         Output
@@ -454,6 +507,7 @@ function CodeLines({
   className,
   scrollClassName,
   scrollLabel,
+  frameHeights,
 }: {
   tokens: HighlightedLine[];
   source: string;
@@ -463,6 +517,7 @@ function CodeLines({
   className?: string;
   scrollClassName?: string;
   scrollLabel: string;
+  frameHeights?: Record<string, number>;
 }) {
   const lines = source.split("\n");
   const byLine = useMemo(
@@ -495,17 +550,29 @@ function CodeLines({
     if (next >= 0) setIndex(next);
   }
 
+  const frameHeight = frameHeights?.[language];
+
   return (
-    <div className={cn("flex min-h-0 min-w-0 flex-1 flex-col", className)}>
+    <div
+      className={cn(
+        "flex min-h-0 min-w-0 flex-col",
+        className,
+        frameHeight != null ? "flex-none" : "flex-1",
+      )}
+    >
       <div
+        data-code-frame
+        data-language={language}
         className={cn(
-          "code-scroll min-h-0 flex-1 overflow-y-auto bg-[var(--code-bg)]",
-          scrollClassName,
+          "code-scroll overflow-y-auto bg-[var(--code-bg)]",
+          frameHeight == null && "min-h-0 flex-1",
+          frameHeight == null && scrollClassName,
         )}
+        style={frameHeight != null ? { height: frameHeight } : undefined}
         tabIndex={0}
         aria-label={scrollLabel}
       >
-        <div className="py-3">
+        <div data-code-body className="py-3">
           {lines.map((_, lineIndex) => {
             const lineNumber = lineIndex + 1;
             const note = byLine[lineIndex];
@@ -621,7 +688,7 @@ function LineStory({
   const range = note.from === note.to ? `Line ${note.from}` : `Lines ${note.from}-${note.to}`;
 
   return (
-    <div className="shrink-0 border-t border-border bg-card">
+    <div data-line-story className="shrink-0 border-t border-border bg-card">
       <div className="flex items-end gap-1 px-3 pt-1.5" role="group" aria-label="Explanation steps">
         {beats.map((beat, beatIndex) => {
           const current = beatIndex === index;
