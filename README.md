@@ -17,7 +17,7 @@ One concept. Three working programs. A reason for every line.
 
 <br />
 
-<img src="docs/screenshots/home.png" alt="BeyondTS home page. You know TypeScript. Now learn Go and Rust." width="100%" />
+<img src="docs/screenshots/home.png" alt="BeyondTS home page on a cool paper background. You know TypeScript. Now learn Go and Rust." width="100%" />
 
 </div>
 
@@ -133,6 +133,8 @@ bun run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+The setup page in the app walks through Bun, Go, and Rust. A step list stays beside the commands as you scroll.
+
 This repo uses Bun only (`bun.lock`). Skip `npm install`, or you will grow a second lockfile.
 
 | Command | What it does |
@@ -152,7 +154,7 @@ This repo uses Bun only (`bun.lock`). Skip `npm install`, or you will grow a sec
 | :--- | :--- |
 | **App** | Next.js 16 (App Router) and React 19. Lesson pages are static. |
 | **Language** | TypeScript, strict |
-| **Look** | Tailwind CSS 4, Plus Jakarta Sans, JetBrains Mono, light and dark |
+| **Look** | Tailwind CSS 4. Cool paper in the light theme, black in the dark theme. Color is reserved for TypeScript, Go, and Rust. Plus Jakarta Sans and JetBrains Mono. |
 | **Code color** | Shiki, rendered on the server for both themes |
 | **Pieces** | Lucide, `class-variance-authority`, `clsx`, `tailwind-merge` |
 | **Tools** | Bun 1.4, ESLint, `tsx` |
