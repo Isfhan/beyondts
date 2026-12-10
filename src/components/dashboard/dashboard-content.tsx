@@ -26,6 +26,7 @@ import {
 } from "@/lib/profile-storage";
 import { useLocalStorageValue, writeLocalStorage } from "@/lib/use-local-storage";
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/motion";
 
 export function DashboardContent() {
   const { completed, hydrated, isComplete, resetProgress } = useProgress();
@@ -56,11 +57,8 @@ export function DashboardContent() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <div className="reveal">
-        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-          <span className="size-1 rounded-full bg-[var(--brand)]" aria-hidden="true" />
-          Learning dashboard
-        </div>
-        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <p className="kicker">Learning dashboard</p>
+        <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
               {completedAvailable.length > 0 ? "Welcome back." : "Your path starts here."}
@@ -82,9 +80,9 @@ export function DashboardContent() {
       </div>
 
       <div className="mt-10 grid gap-4 lg:grid-cols-[1.12fr_0.88fr]">
-        <section className="rounded-3xl border border-border bg-card p-6 card-shadow sm:p-7">
+        <section className="panel p-6 sm:p-7">
           <div className="flex items-center justify-between gap-3">
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted-foreground">
+            <p className="text-[12.5px] font-medium text-muted-foreground">
               Overall progress
             </p>
             <span className="inline-flex items-center gap-1.5 text-[11.5px] text-muted-foreground">
@@ -100,7 +98,7 @@ export function DashboardContent() {
                   <span>{hydrated ? Math.round(percent) : "–"}</span>
                   <span className="text-[13px] font-medium text-muted-foreground">%</span>
                 </span>
-                <span className="mt-2 block font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted-foreground">
+                <span className="mt-2 block text-[11px] text-muted-foreground">
                   complete
                 </span>
               </div>
@@ -137,7 +135,7 @@ export function DashboardContent() {
           </div>
         </section>
 
-        <section className="relative overflow-hidden rounded-3xl bg-[#181512] p-6 text-[#f6f2ec] sm:p-7">
+        <section className="relative overflow-hidden rounded-[var(--radius-panel)] border border-[var(--inverse-border)] bg-[var(--inverse)] p-6 text-[var(--inverse-foreground)] sm:p-7">
           <div
             className="pointer-events-none absolute -right-14 -top-16 size-48 rounded-full border border-white/[0.06]"
             aria-hidden="true"
@@ -148,37 +146,37 @@ export function DashboardContent() {
           />
 
           <div className="relative flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#8f8780]">
-              <Sparkles className="size-3 text-[#5eead4]" />
+            <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--inverse-muted)]">
+              <Sparkles className="size-3 text-[var(--logo-go)]" />
               {allComplete ? "Review" : completedAvailable.length > 0 ? "Up next" : "Start here"}
             </span>
             <div className="flex -space-x-1.5 opacity-90" aria-hidden="true">
-              <LanguageMark language="typescript" size="sm" className="ring-2 ring-[#181512]" />
-              <LanguageMark language="go" size="sm" className="ring-2 ring-[#181512]" />
-              <LanguageMark language="rust" size="sm" className="ring-2 ring-[#181512]" />
+              <LanguageMark language="typescript" size="sm" className="ring-2 ring-[var(--inverse)]" />
+              <LanguageMark language="go" size="sm" className="ring-2 ring-[var(--inverse)]" />
+              <LanguageMark language="rust" size="sm" className="ring-2 ring-[var(--inverse)]" />
             </div>
           </div>
 
           {nextLesson ? (
             <div className="relative mt-7">
-              <div className="flex items-center gap-2 font-mono text-[11px] text-[#8f8780]">
+              <div className="flex items-center gap-2 font-mono text-[11px] text-[var(--inverse-muted)]">
                 <span>Lesson {String(nextLesson.number).padStart(2, "0")}</span>
-                <span className="size-1 rounded-full bg-[#5eead4]" aria-hidden="true" />
+                <span className="size-1 rounded-full bg-[var(--logo-go)]" aria-hidden="true" />
                 <span>{nextModule?.title}</span>
               </div>
               <h2 className="mt-3 text-balance text-[27px] font-semibold leading-[1.12] tracking-[-0.035em]">
                 {nextLesson.title}
               </h2>
-              <p className="mt-3 text-[14px] leading-6 text-[#b6afa8]">{nextLesson.description}</p>
+              <p className="mt-3 text-[14px] leading-6 text-[var(--inverse-muted)]">{nextLesson.description}</p>
 
-              <div className="mt-5 flex items-center gap-4 text-[11.5px] text-[#8f8780]">
+              <div className="mt-5 flex items-center gap-4 text-[11.5px] text-[var(--inverse-muted)]">
                 <span className="inline-flex items-center gap-1.5">
                   <span
                     className={cn(
                       "size-1.5 rounded-full",
-                      nextLesson.difficulty === "Beginner" && "bg-emerald-400",
-                      nextLesson.difficulty === "Intermediate" && "bg-amber-400",
-                      nextLesson.difficulty === "Advanced" && "bg-rose-400",
+                      nextLesson.difficulty === "Beginner" && "bg-[var(--success)]",
+                      nextLesson.difficulty === "Intermediate" && "bg-[var(--warn)]",
+                      nextLesson.difficulty === "Advanced" && "bg-[var(--rust)]",
                     )}
                   />
                   {nextLesson.difficulty}
@@ -191,7 +189,7 @@ export function DashboardContent() {
 
               <Link
                 href={`/lessons/${nextLesson.slug}`}
-                className="mt-6 inline-flex h-10 items-center gap-2 rounded-full bg-[#f6f2ec] px-5 text-[14px] font-medium text-[#181512] transition-colors hover:bg-white"
+                className="press mt-6 inline-flex h-10 items-center gap-2 rounded-full bg-[var(--inverse-foreground)] px-5 text-[14px] font-medium text-[var(--inverse)] hover:bg-white"
               >
                 {allComplete ? "Review lesson" : "Open lesson"}
                 <ArrowRight className="size-3.5" />
@@ -202,19 +200,19 @@ export function DashboardContent() {
       </div>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_300px]">
-        <section>
+        <Reveal as="section">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted-foreground">
+              <p className="text-[12.5px] font-medium text-muted-foreground">
                 Module progress
               </p>
               <h2 className="mt-2 text-[23px] font-semibold tracking-[-0.03em]">Where you are</h2>
             </div>
             <Link
               href="/course"
-              className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--brand)] underline-offset-4 hover:underline"
+              className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--brand)]"
             >
-              Curriculum
+              <span className="underline-slide">Curriculum</span>
               <ArrowUpRight className="size-3.5" />
             </Link>
           </div>
@@ -231,12 +229,12 @@ export function DashboardContent() {
                   key={module.id}
                   href={`/course#${module.id}`}
                   className={cn(
-                    "group rounded-2xl border bg-card p-4 transition-[border-color,box-shadow] duration-200 hover:border-border-strong hover:shadow-sm",
+                    "panel panel-lift group rounded-[var(--radius-card)] p-4",
                     containsNext && "border-[var(--brand-border)]",
                   )}
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                    <span className="text-[12px] font-medium text-muted-foreground">
                       Module {String(module.number).padStart(2, "0")}
                     </span>
                     {ready.length > 0 ? (
@@ -265,10 +263,10 @@ export function DashboardContent() {
               );
             })}
           </div>
-        </section>
+        </Reveal>
 
-        <aside>
-          <div className="rounded-2xl border border-border bg-card">
+        <Reveal as="aside">
+          <div className="panel">
             <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3.5">
               <h2 className="text-[14.5px] font-semibold">Completed lessons</h2>
               <span className="grid size-5 place-items-center rounded-full bg-muted font-mono text-[10px] text-muted-foreground">
@@ -313,7 +311,7 @@ export function DashboardContent() {
             )}
           </div>
 
-          <div className="mt-3 rounded-2xl border border-border bg-card p-4">
+          <div className="mt-3 panel rounded-[var(--radius-card)] p-4">
             <div className="flex items-center justify-between gap-2">
               <p className="inline-flex items-center gap-1.5 text-[13px] font-semibold">
                 <Target className="size-3.5 text-[var(--brand)]" />
@@ -321,7 +319,7 @@ export function DashboardContent() {
               </p>
               <span className="font-mono text-[10px] text-muted-foreground">Saved</span>
             </div>
-            <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-xl border border-border bg-muted/40 p-1">
+            <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-[var(--radius-row)] border border-border bg-muted/40 p-1">
               {(
                 [
                   { id: "both", label: "Go + Rust" },
@@ -349,7 +347,7 @@ export function DashboardContent() {
           <ProfileBackup />
 
           {completedAvailable.length > 0 ? (
-            <div className="mt-3 rounded-2xl border border-dashed border-border-strong bg-card/40 p-4">
+            <div className="mt-3 rounded-[var(--radius-card)] border border-dashed border-border-strong bg-card/40 p-4">
               <button
                 type="button"
                 onClick={handleReset}
@@ -360,7 +358,7 @@ export function DashboardContent() {
               </button>
             </div>
           ) : null}
-        </aside>
+        </Reveal>
       </div>
     </main>
   );
@@ -377,7 +375,7 @@ function MiniStat({
 }) {
   return (
     <div className="px-3 first:pl-0 last:pr-0">
-      <p className="font-mono text-[9.5px] uppercase tracking-[0.13em] text-muted-foreground">
+      <p className="text-[11.5px] font-medium text-muted-foreground">
         {label}
       </p>
       <p className="mt-1.5 flex items-baseline gap-1">

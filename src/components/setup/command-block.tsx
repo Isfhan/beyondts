@@ -8,7 +8,7 @@ export function CommandBlock({
   label?: string;
 }) {
   return (
-    <div className="mt-3 overflow-hidden rounded-xl border border-border bg-[var(--code-bg)]">
+    <div className="mt-3 overflow-hidden rounded-[var(--radius-row)] border border-border bg-[var(--code-bg)]">
       <div className="flex items-center justify-between gap-3 border-b border-border bg-[var(--code-header)] px-3 py-1.5">
         <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
           {label ?? "Terminal"}

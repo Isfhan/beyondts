@@ -20,10 +20,7 @@ export default function CoursePage() {
         <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="grid gap-10 lg:grid-cols-[1fr_360px] lg:items-start lg:gap-16">
             <div className="reveal">
-              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-                <span className="size-1 rounded-full bg-[var(--brand)]" aria-hidden="true" />
-                Curriculum
-              </div>
+              <p className="kicker">Curriculum</p>
               <h1 className="mt-4 max-w-2xl text-balance text-4xl font-semibold tracking-[-0.045em] sm:text-5xl sm:leading-[1.03]">
                 Learn one module at a time.
               </h1>

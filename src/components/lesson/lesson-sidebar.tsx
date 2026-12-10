@@ -16,7 +16,7 @@ export function LessonMobileContents({ currentSlug }: { currentSlug: string }) {
   const completedCount = availableLessons.filter((lesson) => completed.includes(lesson.slug)).length;
 
   return (
-    <details className="group overflow-hidden rounded-xl border border-border bg-card lg:hidden">
+    <details className="group overflow-hidden rounded-[var(--radius-card)] border border-border bg-card lg:hidden">
       <summary className="flex cursor-pointer list-none items-center gap-2.5 px-4 py-3.5 text-[14px] font-medium [&::-webkit-details-marker]:hidden">
         <ListTree className="size-4 text-muted-foreground" />
         Course contents
@@ -48,7 +48,7 @@ function LessonNavContent({
       {!compact ? (
         <>
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+            <span className="text-[12.5px] font-medium text-muted-foreground">
               Course contents
             </span>
             <span className="font-mono text-[11px] text-muted-foreground">
@@ -60,9 +60,9 @@ function LessonNavContent({
           </div>
           <Link
             href="/course"
-            className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-muted-foreground hover:text-foreground"
           >
-            Curriculum overview
+            <span className="underline-slide">Curriculum overview</span>
             <ArrowUpRight className="size-3" />
           </Link>
         </>
@@ -79,7 +79,7 @@ function LessonNavContent({
                   <span className="font-mono text-[11px] text-muted-foreground">
                     {String(module.number).padStart(2, "0")}
                   </span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.13em] text-muted-foreground">
+                  <span className="text-[11.5px] font-medium text-muted-foreground">
                     {module.title}
                   </span>
                 </div>

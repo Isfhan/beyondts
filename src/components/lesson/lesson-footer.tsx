@@ -29,10 +29,10 @@ export function LessonFooter({
   const percent = (completedAvailable / availableLessons.length) * 100;
 
   return (
-    <div className="mt-14 rounded-2xl border border-border bg-card p-5 sm:p-6">
+    <div className="panel mt-14 rounded-[var(--radius-panel)] p-5 sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+          <p className="text-[12.5px] font-medium text-muted-foreground">
             Course progress
           </p>
           <p className="mt-1.5 text-[14.5px] font-medium">
@@ -69,20 +69,20 @@ export function LessonFooter({
         {prev ? (
           <Link
             href={`/lessons/${prev.slug}`}
-            className="group flex min-w-0 items-center gap-3 rounded-xl border border-border bg-background/40 px-4 py-3.5 transition-colors hover:border-border-strong hover:bg-muted/40"
+            className="group press flex min-w-0 items-center gap-3 rounded-[var(--radius-row)] border border-border bg-background/40 px-4 py-3.5 hover:border-border-strong hover:bg-muted/40"
           >
             <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border text-muted-foreground transition-colors group-hover:text-foreground">
               <ArrowLeft className="size-3.5" />
             </span>
             <span className="min-w-0">
-              <span className="block font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted-foreground">
+              <span className="block text-[11.5px] font-medium text-muted-foreground">
                 Previous · {String(prev.number).padStart(2, "0")}
               </span>
               <span className="mt-0.5 block truncate text-[13px] font-medium">{prev.title}</span>
             </span>
           </Link>
         ) : (
-          <div className="flex items-center gap-3 rounded-xl border border-dashed border-border px-4 py-3.5">
+          <div className="flex items-center gap-3 rounded-[var(--radius-row)] border border-dashed border-border px-4 py-3.5">
             <span className="grid size-8 shrink-0 place-items-center rounded-full border border-dashed border-border text-muted-foreground">
               <ArrowLeft className="size-3.5" />
             </span>
@@ -93,10 +93,10 @@ export function LessonFooter({
         {next ? (
           <Link
             href={`/lessons/${next.slug}`}
-            className="group flex min-w-0 items-center gap-3 rounded-xl border border-border bg-background/40 px-4 py-3.5 transition-colors hover:border-border-strong hover:bg-muted/40 sm:text-right"
+            className="group press flex min-w-0 items-center gap-3 rounded-[var(--radius-row)] border border-border bg-background/40 px-4 py-3.5 hover:border-border-strong hover:bg-muted/40 sm:text-right"
           >
             <span className="min-w-0 flex-1">
-              <span className="block font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted-foreground">
+              <span className="block text-[11.5px] font-medium text-muted-foreground">
                 Next · {String(next.number).padStart(2, "0")}
               </span>
               <span className="mt-0.5 block truncate text-[13px] font-medium">{next.title}</span>
@@ -108,10 +108,10 @@ export function LessonFooter({
         ) : (
           <Link
             href="/course"
-            className="group flex min-w-0 items-center justify-between gap-3 rounded-xl border border-border bg-background/40 px-4 py-3.5 transition-colors hover:border-border-strong hover:bg-muted/40"
+            className="group press flex min-w-0 items-center justify-between gap-3 rounded-[var(--radius-row)] border border-border bg-background/40 px-4 py-3.5 hover:border-border-strong hover:bg-muted/40"
           >
             <span>
-              <span className="block font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted-foreground">
+              <span className="block text-[11.5px] font-medium text-muted-foreground">
                 End of the ready path
               </span>
               <span className="mt-0.5 block text-[13px] font-medium">View the full curriculum</span>

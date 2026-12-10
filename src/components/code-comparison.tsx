@@ -142,9 +142,9 @@ export function CodeComparison({
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted-foreground">
+        <p className="kicker">
           Side by side
-          {showComments ? <span> · step through the explanation</span> : null}
+          {showComments ? <span className="text-muted-foreground"> · step through the explanation</span> : null}
         </p>
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <button
@@ -152,7 +152,7 @@ export function CodeComparison({
             onClick={() => setHideTs((value) => !value)}
             aria-pressed={hideTs}
             className={cn(
-              "inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-[12px] font-medium transition-colors sm:h-9 sm:gap-2 sm:px-3.5 sm:text-[12.5px]",
+              "press inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-[12px] font-medium sm:h-9 sm:gap-2 sm:px-3.5 sm:text-[12.5px]",
               hideTs
                 ? "border-[var(--brand-border)] bg-[var(--brand-soft)] text-[var(--brand-strong)]"
                 : "border-border bg-card text-muted-foreground hover:border-border-strong hover:text-foreground",
@@ -168,7 +168,7 @@ export function CodeComparison({
               setFullScreenAll(true);
             }}
             aria-haspopup="dialog"
-            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 text-[12px] font-medium text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground sm:h-9 sm:gap-2 sm:px-3.5 sm:text-[12.5px]"
+            className="press inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 text-[12px] font-medium text-muted-foreground hover:border-border-strong hover:text-foreground sm:h-9 sm:gap-2 sm:px-3.5 sm:text-[12.5px]"
           >
             <Maximize2 className="size-3.5" />
             Full screen
@@ -180,10 +180,24 @@ export function CodeComparison({
         role="tablist"
         aria-label="Choose a language"
         className={cn(
-          "mb-3 flex gap-1 rounded-xl border border-border bg-[var(--code-header)] p-1.5",
+          "relative mb-3 grid gap-1 rounded-[var(--radius-card)] border border-border bg-[var(--code-header)] p-1.5",
           tabsBreakpoint,
         )}
+        style={{
+          gridTemplateColumns: `repeat(${visiblePanels.length}, minmax(0, 1fr))`,
+        }}
       >
+        <span aria-hidden="true" className="pointer-events-none absolute inset-1 block">
+          <span
+            className="block h-full rounded-[var(--radius-row)] bg-card shadow-sm transition-transform duration-300 ease-out"
+            style={{
+              width: `${100 / visiblePanels.length}%`,
+              transform: `translateX(${
+                visiblePanels.findIndex((panel) => panel.language === activeLanguage) * 100
+              }%)`,
+            }}
+          />
+        </span>
         {visiblePanels.map((panel, index) => {
           const meta = languageMeta[panel.language];
           const selected = activeLanguage === panel.language;
@@ -199,10 +213,10 @@ export function CodeComparison({
               onClick={() => setActive(panel.language)}
               onKeyDown={(event) => handleTabKeyDown(event, index)}
               className={cn(
-                "flex h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-transparent text-[13.5px] font-medium transition-all duration-200",
+                "relative z-10 flex h-11 items-center justify-center gap-2 rounded-[var(--radius-row)] border border-transparent text-[13.5px] font-medium transition-colors duration-200",
                 selected
-                  ? "border-border bg-card text-foreground shadow-sm"
-                  : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+                  ? "text-foreground"
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
               <LanguageMark language={panel.language} size="sm" />
@@ -226,21 +240,21 @@ export function CodeComparison({
               aria-labelledby={`language-tab-${panel.language}`}
               aria-label={`${meta.label} example`}
               className={cn(
-                "min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card",
+                "panel group min-w-0 flex-col overflow-hidden rounded-[var(--radius-panel)]",
                 selected ? "flex" : "hidden",
                 panelBreakpoint,
               )}
             >
               <div
-                className="h-[2px] w-full opacity-80"
+                className="h-[2px] w-full opacity-80 transition-opacity duration-200 group-hover:opacity-100"
                 style={{ backgroundColor: `var(${meta.cssVar})` }}
                 aria-hidden="true"
               />
-              <header className="flex min-h-[58px] items-center gap-2 border-b border-border bg-[var(--code-header)] px-3 py-2.5">
+              <header className="flex min-h-[58px] items-center gap-2.5 border-b border-border bg-[var(--code-header)] px-3.5 py-2.5 transition-colors duration-200 group-hover:bg-muted/40">
                 <LanguageMark language={panel.language} />
                 <div className="min-w-0 flex-1">
                   <div className="text-[13.5px] font-semibold leading-tight">{meta.label}</div>
-                  <div className="mt-0.5 truncate font-mono text-[11px] text-muted-foreground">
+                  <div className="mt-0.5 truncate font-mono text-[11px] text-muted-foreground/80">
                     {panel.filename}
                   </div>
                 </div>
@@ -290,7 +304,7 @@ export function CodeComparison({
       <dialog
         ref={dialogRef}
         className={cn(
-          "code-dialog m-auto overflow-hidden rounded-2xl border border-border bg-card p-0 text-foreground shadow-2xl",
+          "code-dialog panel m-auto overflow-hidden rounded-[var(--radius-panel)] p-0 text-foreground shadow-2xl",
           fullScreenAll
             ? "h-[94dvh] w-[calc(100vw-1rem)] sm:h-[92vh] sm:w-[min(1680px,calc(100vw-2rem))]"
             : "max-h-[92dvh] w-[calc(100vw-1rem)] sm:max-h-[90vh] sm:w-[min(1080px,calc(100vw-2rem))]",
@@ -321,7 +335,7 @@ export function CodeComparison({
                   onClick={() => setHideTs((value) => !value)}
                   aria-pressed={hideTs}
                   className={cn(
-                    "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium transition-colors",
+                    "press inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium",
                     hideTs
                       ? "border-[var(--brand-border)] bg-[var(--brand-soft)] text-[var(--brand-strong)]"
                       : "border-border bg-card text-muted-foreground hover:border-border-strong hover:text-foreground",
@@ -380,7 +394,7 @@ export function CodeComparison({
                   <section
                     key={`fs-${panel.language}`}
                     className={cn(
-                      "min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card",
+                      "panel min-h-0 min-w-0 flex-col overflow-hidden rounded-[var(--radius-panel)]",
                       selected ? "flex" : "hidden md:flex",
                     )}
                   >

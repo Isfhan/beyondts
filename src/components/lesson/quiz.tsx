@@ -102,12 +102,12 @@ export function Quiz({
   return (
     <div
       ref={quizRef}
-      className="max-w-3xl scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-card"
+      className="panel max-w-3xl scroll-mt-24 overflow-hidden rounded-[var(--radius-panel)]"
     >
       <div className="border-b border-border bg-muted/25">
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.15em] text-muted-foreground">
+            <span className="text-[12.5px] font-medium text-muted-foreground">
               Quick quiz
             </span>
             <span className="text-[12.5px] text-muted-foreground">
@@ -179,10 +179,10 @@ export function Quiz({
                     <label
                       key={option}
                       className={cn(
-                        "group flex cursor-pointer select-none items-center gap-3 rounded-xl border px-3.5 py-3 text-[14px] leading-5 transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--ring)] has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-card",
+                        "group press flex cursor-pointer select-none items-center gap-3 rounded-[var(--radius-card)] border px-3.5 py-3 text-[14px] leading-5 transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--ring)] has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-card",
                         !answered &&
                           (selected
-                            ? "border-foreground/25 bg-muted/70"
+                            ? "border-[var(--brand-border)] bg-[var(--brand-soft)]"
                             : "border-border bg-background/50 hover:border-border-strong hover:bg-muted/50"),
                         showCorrect && "border-[var(--success-border)] bg-[var(--success-soft)]",
                         showWrong && "border-[var(--rust-border)] bg-[var(--rust-soft)]",

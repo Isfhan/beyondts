@@ -28,7 +28,7 @@ export function LessonAiHelp({
   const reviewPrompt = buildLessonReviewPrompt({ title, description, code });
 
   return (
-    <div className="mt-4 rounded-2xl border border-[var(--brand-border)] bg-[var(--brand-soft)]/35 p-4 sm:p-5">
+    <div className="mt-4 rounded-[var(--radius-card)] border border-[var(--brand-border)] bg-[var(--brand-soft)]/35 p-4 sm:p-5">
       <div className="flex items-start gap-3">
         <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-[var(--brand-border)] bg-card text-[var(--brand)]">
           <Bot className="size-4" aria-hidden="true" />
@@ -36,7 +36,7 @@ export function LessonAiHelp({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-[14px] font-semibold">Still confused? Ask an AI.</p>
-            <span className="rounded-full border border-[var(--brand-border)] bg-card px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--brand)]">
+            <span className="rounded-full border border-[var(--brand-border)] bg-card px-2.5 py-1 text-[11.5px] font-medium text-[var(--brand)]">
               Copy prompt
             </span>
           </div>
@@ -61,9 +61,9 @@ export function LessonAiHelp({
             </CopyPromptButton>
             <Link
               href="/prompts"
-              className="inline-flex h-10 items-center gap-1 rounded-full px-2 text-[11.5px] font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+              className="inline-flex h-10 items-center gap-1 rounded-full px-2 text-[11.5px] font-medium text-muted-foreground hover:text-foreground"
             >
-              More prompts
+              <span className="underline-slide">More prompts</span>
               <ArrowUpRight className="size-3" />
             </Link>
           </div>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CheckCircle2, Terminal } from "lucide-react";
 import { CommandBlock } from "@/components/setup/command-block";
 import { buttonVariants } from "@/components/ui/button";
+import { Reveal } from "@/components/motion";
 
 export const metadata: Metadata = {
   title: "Local setup",
@@ -24,11 +25,8 @@ export default function SetupPage() {
         <div className="dot-grid pointer-events-none absolute inset-x-0 top-0 h-[300px] opacity-40" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <div className="max-w-3xl">
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-              <span className="size-1 rounded-full bg-[var(--brand)]" aria-hidden="true" />
-              Local setup
-            </div>
-            <h1 className="mt-4 text-balance text-4xl font-semibold tracking-[-0.045em] sm:text-5xl lg:text-[3.6rem] lg:leading-[1.02]">
+            <p className="kicker">Local setup</p>
+            <h1 className="mt-3 text-balance text-4xl font-semibold tracking-[-0.045em] sm:text-5xl lg:text-[3.6rem] lg:leading-[1.02]">
               Run the examples on your own machine.
             </h1>
             <p className="mt-4 max-w-2xl text-pretty text-[16px] leading-7 text-muted-foreground">
@@ -42,7 +40,7 @@ export default function SetupPage() {
               <a
                 key={anchor.href}
                 href={anchor.href}
-                className="rounded-full border border-border bg-card px-3.5 py-2 text-[11.5px] font-medium text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
+                className="press rounded-full border border-border bg-card px-3.5 py-2 text-[11.5px] font-medium text-muted-foreground hover:border-border-strong hover:text-foreground"
               >
                 {anchor.label}
               </a>
@@ -52,7 +50,7 @@ export default function SetupPage() {
       </section>
 
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="rounded-2xl border border-[var(--brand-border)] bg-[var(--brand-soft)]/35 p-4 sm:p-5">
+        <Reveal className="rounded-[var(--radius-card)] border border-[var(--brand-border)] bg-[var(--brand-soft)]/35 p-4 sm:p-5">
           <div className="flex items-start gap-3">
             <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[var(--brand)]" />
             <p className="text-[12.5px] leading-6 text-muted-foreground">
@@ -61,7 +59,7 @@ export default function SetupPage() {
               Then open a new terminal.
             </p>
           </div>
-        </div>
+        </Reveal>
 
         <div className="mt-10 space-y-10">
           <SetupSection
@@ -151,7 +149,7 @@ export default function SetupPage() {
           </SetupSection>
         </div>
 
-        <div className="mt-12 rounded-2xl border border-border bg-card p-5">
+        <Reveal className="mt-12 panel rounded-[var(--radius-card)] p-5">
           <p className="text-[13.5px] font-semibold">Official references</p>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[12px]">
             <OfficialLink href="https://www.typescriptlang.org/docs/" label="TypeScript handbook" />
@@ -161,9 +159,9 @@ export default function SetupPage() {
           <p className="mt-4 text-[11px] leading-5 text-muted-foreground">
             Tools can change. Use these official docs for the latest instructions.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-border-strong bg-card/50 px-5 py-5 sm:flex-row sm:items-center">
+        <Reveal className="mt-8 flex flex-col items-start justify-between gap-4 rounded-[var(--radius-card)] border border-dashed border-border-strong bg-card/50 px-5 py-5 sm:flex-row sm:items-center">
           <div>
             <p className="text-[13.5px] font-semibold">Want to ask an AI for help?</p>
             <p className="mt-1 text-[12px] text-muted-foreground">
@@ -174,7 +172,7 @@ export default function SetupPage() {
             Open AI study prompts
             <ArrowRight className="size-3.5" />
           </Link>
-        </div>
+        </Reveal>
       </div>
     </main>
   );
@@ -196,7 +194,7 @@ function SetupSection({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-24">
+    <Reveal as="section" id={id} className="scroll-mt-24">
       <div className="grid gap-5 sm:grid-cols-[64px_1fr] sm:gap-6">
         <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-[var(--brand)]">
           {number}
@@ -212,7 +210,7 @@ function SetupSection({
           <div className="mt-4">{children}</div>
         </div>
       </div>
-    </section>
+    </Reveal>
   );
 }
 
@@ -222,9 +220,9 @@ function OfficialLink({ href, label }: { href: string; label: string }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[var(--brand)] underline-offset-4 hover:underline"
+      className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[var(--brand)]"
     >
-      {label}
+      <span className="underline-slide">{label}</span>
       <ArrowUpRight className="size-3" />
     </a>
   );

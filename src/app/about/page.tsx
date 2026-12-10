@@ -16,6 +16,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { courseStats } from "@/content/catalog";
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/motion";
 
 export const metadata: Metadata = {
   title: "About",
@@ -70,7 +71,7 @@ export default function AboutPage() {
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
             <div className="reveal">
               <Eyebrow>About BeyondTS</Eyebrow>
-              <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.04] tracking-[-0.045em] sm:text-5xl lg:text-[3.6rem]">
+              <h1 className="mt-3 text-balance text-4xl font-semibold leading-[1.04] tracking-[-0.045em] sm:text-5xl lg:text-[3.6rem]">
                 BeyondTS: one course, three languages.
               </h1>
               <p className="mt-5 max-w-xl text-pretty text-[17px] leading-7 text-muted-foreground">
@@ -105,11 +106,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <Reveal as="section" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
           <div>
             <Eyebrow>Why these two?</Eyebrow>
-            <h2 className="mt-4 max-w-sm text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.08]">
+            <h2 className="mt-3 max-w-sm text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.08]">
               Two languages. Two different strengths.
             </h2>
             <p className="mt-4 max-w-md text-[16px] leading-7 text-muted-foreground">
@@ -134,7 +135,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="mt-10 rounded-2xl border border-border bg-card px-5 py-5 sm:px-6">
+        <div className="mt-10 panel rounded-[var(--radius-card)] px-5 py-5 sm:px-6">
           <div className="flex items-start gap-3">
             <GitBranch className="mt-0.5 size-4 shrink-0 text-[var(--brand)]" />
             <p className="max-w-4xl text-[14px] leading-6 text-muted-foreground">
@@ -144,14 +145,14 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-      </section>
+      </Reveal>
 
-      <section id="method" className="scroll-mt-24 border-y border-border bg-card/35">
+      <Reveal as="section" id="method" className="scroll-mt-24 border-y border-border bg-card/35">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
             <div>
               <Eyebrow>How we teach</Eyebrow>
-              <h2 className="mt-4 max-w-sm text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.08]">
+              <h2 className="mt-3 max-w-sm text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.08]">
                 Learn the reasons, not just the syntax.
               </h2>
               <p className="mt-4 max-w-md text-[16px] leading-7 text-muted-foreground">
@@ -168,7 +169,7 @@ export default function AboutPage() {
               {method.map((item) => (
                 <div
                   key={item.number}
-                  className="rounded-2xl border border-border bg-card p-5 transition-colors hover:border-border-strong"
+                  className="panel rounded-[var(--radius-card)] p-5"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-[var(--brand)]">
@@ -187,13 +188,13 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
-      <section id="accuracy" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <Reveal as="section" id="accuracy" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-16">
           <div>
             <Eyebrow>Code checks</Eyebrow>
-            <h2 className="mt-4 max-w-xl text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.08]">
+            <h2 className="mt-3 max-w-xl text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.08]">
               We verify every example.
             </h2>
             <p className="mt-4 max-w-xl text-[16px] leading-7 text-muted-foreground">
@@ -227,39 +228,39 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+          <div className="panel overflow-hidden">
             <div className="flex items-center justify-between border-b border-border bg-muted/40 px-4 py-3">
               <div className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
                 <Terminal className="size-3.5" />
                 validation
               </div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+              <span className="font-mono text-[11px] text-muted-foreground">
                 scripts/validate-examples.ts
               </span>
             </div>
-            <div className="bg-[#151310] p-5 font-mono text-[12.5px] leading-6 text-[#cfc8c1]">
-              <p className="text-[#8f8780]">$ bun run validate:examples</p>
+            <div className="bg-[var(--inverse)] p-5 font-mono text-[12.5px] leading-6 text-[var(--inverse-foreground)]/85">
+              <p className="text-[var(--inverse-muted)]">$ bun run validate:examples</p>
               <p className="mt-3">
-                <span className="text-[#7dd3c7]">✓</span> Curriculum and lesson files consistent
+                <span className="text-[var(--logo-go)]">✓</span> Curriculum and lesson files consistent
               </p>
               <p>
-                <span className="text-[#7dd3c7]">✓</span> TypeScript: type-checked + executed
+                <span className="text-[var(--logo-go)]">✓</span> TypeScript: type-checked + executed
               </p>
               <p>
-                <span className="text-[#7dd3c7]">✓</span> Go: compiled + executed
+                <span className="text-[var(--logo-go)]">✓</span> Go: compiled + executed
               </p>
               <p>
-                <span className="text-[#7dd3c7]">✓</span> Rust: compiled + executed
+                <span className="text-[var(--logo-go)]">✓</span> Rust: compiled + executed
               </p>
               <p>
-                <span className="text-[#7dd3c7]">✓</span> Outputs match expected stdout
+                <span className="text-[var(--logo-go)]">✓</span> Outputs match expected stdout
               </p>
-              <div className="mt-4 border-t border-white/10 pt-3 text-[#8f8780]">
+              <div className="mt-4 border-t border-[var(--inverse-border)] pt-3 text-[var(--inverse-muted)]">
                 <p>
                   {courseStats.availableLessons} lessons · {courseStats.availableLessons * 3}{" "}
                   examples · 3 languages
                 </p>
-                <p className="mt-1 text-[#7dd3c7]">
+                <p className="mt-1 text-[var(--logo-go)]">
                   ✓ all examples passed
                 </p>
               </div>
@@ -270,14 +271,14 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
-      <section className="border-y border-border bg-card/35">
+      <Reveal as="section" className="border-y border-border bg-card/35">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
             <div>
               <Eyebrow>Course limits</Eyebrow>
-              <h2 className="mt-4 max-w-sm text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.08]">
+              <h2 className="mt-3 max-w-sm text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.08]">
                 A clear focus and clear limits.
               </h2>
               <p className="mt-4 max-w-md text-[16px] leading-7 text-muted-foreground">
@@ -309,12 +310,12 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+      <Reveal as="section" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <Eyebrow className="justify-center">Start learning</Eyebrow>
-          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
+          <Eyebrow className="text-center">Start learning</Eyebrow>
+          <h2 className="mt-3 text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
             The first lesson is about eight minutes.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-[16px] leading-7 text-muted-foreground">
@@ -342,30 +343,20 @@ export default function AboutPage() {
             </Link>
           </div>
         </div>
-      </section>
+      </Reveal>
     </main>
   );
 }
 
 function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <p
-      className={cn(
-        "flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground",
-        className,
-      )}
-    >
-      <span className="size-1 rounded-full bg-[var(--brand)]" aria-hidden="true" />
-      {children}
-    </p>
-  );
+  return <p className={cn("kicker", className)}>{children}</p>;
 }
 
 function BridgeDiagram() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-card card-shadow">
+    <div className="panel overflow-hidden">
       <div className="flex items-center justify-between border-b border-border bg-[var(--code-header)] px-4 py-3">
-        <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted-foreground">
+        <span className="text-[12.5px] font-medium text-muted-foreground">
           How the comparisons work
         </span>
         <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground">
@@ -375,7 +366,7 @@ function BridgeDiagram() {
       </div>
 
       <div className="p-5 sm:p-6">
-        <div className="rounded-xl border border-[var(--ts-border)] bg-[var(--ts-soft)]/55 p-4">
+        <div className="rounded-[var(--radius-row)] border border-[var(--ts-border)] bg-[var(--ts-soft)]/55 p-4">
           <div className="flex items-center gap-2.5">
             <LanguageMark language="typescript" />
             <div>
@@ -395,7 +386,7 @@ function BridgeDiagram() {
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl border border-[var(--go-border)] bg-[var(--go-soft)]/45 p-4">
+          <div className="rounded-[var(--radius-row)] border border-[var(--go-border)] bg-[var(--go-soft)]/45 p-4">
             <div className="flex items-center gap-2">
               <LanguageMark language="go" size="sm" />
               <p className="text-[13px] font-semibold">Go</p>
@@ -405,7 +396,7 @@ function BridgeDiagram() {
               <span className="text-[var(--go)]">struct</span> User
             </p>
           </div>
-          <div className="rounded-xl border border-[var(--rust-border)] bg-[var(--rust-soft)]/45 p-4">
+          <div className="rounded-[var(--radius-row)] border border-[var(--rust-border)] bg-[var(--rust-soft)]/45 p-4">
             <div className="flex items-center gap-2">
               <LanguageMark language="rust" size="sm" />
               <p className="text-[13px] font-semibold">Rust</p>
@@ -441,10 +432,10 @@ function LanguageReason({
   points: string[];
 }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
+    <div className="panel rounded-[var(--radius-card)] p-5">
       <div className="flex items-center gap-2.5">
         <LanguageMark language={language} />
-        <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground">
+        <span className="text-[12px] text-muted-foreground">
           {language === "go" ? "The practical choice" : "For precise control"}
         </span>
       </div>
@@ -480,7 +471,7 @@ function ScopeCard({
   return (
     <div
       className={cn(
-        "rounded-2xl border p-5",
+        "panel rounded-[var(--radius-card)] p-5",
         positive ? "border-[var(--brand-border)] bg-[var(--brand-soft)]/30" : "border-border bg-card",
       )}
     >

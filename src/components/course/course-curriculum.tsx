@@ -15,6 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { ProgressBar, ProgressRing } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/motion";
 
 export function CourseProgressSummary() {
   const { completed, hydrated } = useProgress();
@@ -26,7 +27,7 @@ export function CourseProgressSummary() {
     availableLessons.find((lesson) => !completed.includes(lesson.slug)) ?? availableLessons[0];
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+    <div className="panel rounded-[var(--radius-panel)] p-5 sm:p-6">
       <div className="flex items-center gap-5">
         <ProgressRing value={hydrated ? percent : 0} size={90} strokeWidth={6}>
           <div className="text-center">
@@ -128,17 +129,25 @@ export function CourseCurriculum() {
           const modulePercent = ready.length ? (completedReady / ready.length) * 100 : 0;
 
           return (
-            <section key={module.id} id={module.id} className="scroll-mt-24">
+            <Reveal as="section" key={module.id} id={module.id} className="scroll-mt-24">
               <div className="grid gap-5 sm:grid-cols-[1fr_auto] sm:items-end">
                 <div className="flex gap-4">
-                  <span className="mt-1 font-mono text-[11px] font-medium tracking-[0.14em] text-[var(--brand)]">
-                    M{String(module.number).padStart(2, "0")}
+                  <span className="mt-1 grid size-7 shrink-0 place-items-center rounded-full bg-[var(--brand-soft)] font-mono text-[11px] font-medium text-[var(--brand)]">
+                    {String(module.number).padStart(2, "0")}
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="text-[23px] font-semibold tracking-[-0.03em]">{module.title}</h3>
                     <p className="mt-1.5 max-w-2xl text-[14.5px] leading-6 text-muted-foreground">
                       {module.description}
                     </p>
+                    {ready.length > 0 ? (
+                      <div className="mt-4 flex max-w-sm items-center gap-3 sm:hidden">
+                        <ProgressBar value={modulePercent} className="h-1" label={`${module.title} progress`} />
+                        <span className="whitespace-nowrap font-mono text-[10.5px] text-muted-foreground">
+                          {hydrated ? completedReady : "–"}/{ready.length}
+                        </span>
+                      </div>
+                    ) : null}
                   </div>
                 </div>
 
@@ -159,7 +168,7 @@ export function CourseCurriculum() {
                 </div>
               </div>
 
-              <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-card">
+              <div className="panel mt-5 overflow-hidden rounded-[var(--radius-panel)]">
                 {module.visibleLessons.map((lesson, index) => {
                   const complete = hydrated && isComplete(lesson.slug);
                   const isLast = index === module.visibleLessons.length - 1;
@@ -170,7 +179,7 @@ export function CourseCurriculum() {
                         "group grid gap-3 px-4 py-4 sm:grid-cols-[38px_1fr_auto] sm:items-center sm:gap-4 sm:px-5",
                         !isLast && "border-b border-border",
                         lesson.available
-                          ? "transition-colors hover:bg-muted/45"
+                          ? "transition-colors hover:bg-[var(--brand-soft)]/45"
                           : "bg-muted/15",
                       )}
                     >
@@ -191,7 +200,7 @@ export function CourseCurriculum() {
                             {String(lesson.number).padStart(2, "0")}
                           </span>
                         )}
-                        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground sm:hidden">
+                        <span className="text-[11.5px] text-muted-foreground sm:hidden">
                           {lesson.available
                             ? complete
                               ? "Completed"
@@ -211,7 +220,8 @@ export function CourseCurriculum() {
                             {lesson.title}
                           </h4>
                           {complete ? (
-                            <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--success)]">
+                            <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--success)]">
+                              <span className="size-1.5 rounded-full bg-[var(--success)]" aria-hidden="true" />
                               Complete
                             </span>
                           ) : null}
@@ -226,9 +236,9 @@ export function CourseCurriculum() {
                           <span
                             className={cn(
                               "size-1.5 rounded-full",
-                              lesson.difficulty === "Beginner" && "bg-emerald-500",
-                              lesson.difficulty === "Intermediate" && "bg-amber-500",
-                              lesson.difficulty === "Advanced" && "bg-rose-500",
+                              lesson.difficulty === "Beginner" && "bg-[var(--success)]",
+                              lesson.difficulty === "Intermediate" && "bg-[var(--warn)]",
+                              lesson.difficulty === "Advanced" && "bg-[var(--rust)]",
                             )}
                           />
                           {lesson.difficulty}
@@ -265,12 +275,12 @@ export function CourseCurriculum() {
                   );
                 })}
               </div>
-            </section>
+            </Reveal>
           );
         })}
       </div>
 
-      <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-border-strong bg-card/50 px-5 py-5 sm:flex-row sm:items-center">
+      <Reveal className="mt-12 flex flex-col items-start justify-between gap-4 rounded-[var(--radius-card)] border border-dashed border-border-strong bg-card/50 px-5 py-5 sm:flex-row sm:items-center">
         <div className="flex items-start gap-3">
           <Compass className="mt-0.5 size-4 shrink-0 text-[var(--brand)]" />
           <div>
@@ -293,7 +303,7 @@ export function CourseCurriculum() {
           Start lesson 01
           <ArrowRight className="size-3.5" />
         </Link>
-      </div>
+      </Reveal>
     </div>
   );
 }

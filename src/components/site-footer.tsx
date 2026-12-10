@@ -26,15 +26,15 @@ export function SiteFooter() {
   return (
     <footer className="mt-24 border-t border-border bg-card/40">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr] md:gap-8">
           <div>
             <Logo />
-            <p className="mt-4 max-w-xs text-sm leading-6 text-muted-foreground">
+            <p className="mt-4 max-w-xs text-[15px] leading-7 text-muted-foreground">
               You know TypeScript. Now learn Go and Rust by seeing the same idea through three
               languages, not three separate courses.
             </p>
-            <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-              Built for developers, not classrooms
+            <p className="mt-5 text-[12.5px] text-muted-foreground/80">
+              Built for developers, not classrooms.
             </p>
           </div>
 
@@ -43,8 +43,9 @@ export function SiteFooter() {
           <FooterColumn title="Reference" links={referenceLinks} external />
         </div>
 
-        <div className="mt-12 border-t border-border pt-6 text-[13px] text-muted-foreground">
+        <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} BeyondTS. Learn by comparison.</p>
+          <p>Progress is stored in this browser only.</p>
         </div>
       </div>
     </footer>
@@ -62,10 +63,10 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+      <h2 className="text-[12.5px] font-semibold tracking-[-0.01em] text-foreground">
         {title}
       </h2>
-      <ul className="mt-4 space-y-3">
+      <ul className="mt-4 space-y-2.5">
         {links.map((link) =>
           external ? (
             <li key={link.href}>
@@ -73,9 +74,9 @@ function FooterColumn({
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-1 text-[14.5px] text-muted-foreground transition-colors hover:text-foreground"
+                className="group inline-flex items-center gap-1 text-[14.5px] text-muted-foreground hover:text-foreground"
               >
-                {link.label}
+                <span className="underline-slide">{link.label}</span>
                 <ArrowUpRight className="size-3 opacity-50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
             </li>
@@ -83,7 +84,7 @@ function FooterColumn({
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="text-[14.5px] text-muted-foreground transition-colors hover:text-foreground"
+                className="underline-slide text-[14.5px] text-muted-foreground hover:text-foreground"
               >
                 {link.label}
               </Link>

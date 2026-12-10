@@ -69,7 +69,7 @@ export function PromptBuilder() {
 
   return (
     <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
-      <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <div className="panel p-5 sm:p-6">
         <div>
           <label htmlFor="prompt-topic" className="text-[12.5px] font-semibold">
             What do you want to understand?
@@ -79,7 +79,7 @@ export function PromptBuilder() {
             value={topic}
             onChange={(event) => setTopic(event.target.value)}
             placeholder="e.g. Rust ownership, Go interfaces, HTTP"
-            className="mt-2 h-11 w-full rounded-xl border border-border bg-background px-3.5 text-[13.5px] outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-border)]"
+            className="mt-2 h-11 w-full rounded-[var(--radius-row)] border border-border bg-background px-3.5 text-[13.5px] outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-border)]"
           />
         </div>
 
@@ -95,7 +95,7 @@ export function PromptBuilder() {
                   onClick={() => setGoal(item.id)}
                   aria-pressed={selected}
                   className={cn(
-                    "rounded-xl border p-3 text-left transition-colors",
+                    "press rounded-[var(--radius-row)] border p-3 text-left",
                     selected
                       ? "border-[var(--brand-border)] bg-[var(--brand-soft)]"
                       : "border-border bg-background/40 hover:border-border-strong hover:bg-muted/40",
@@ -129,7 +129,7 @@ export function PromptBuilder() {
             onChange={(event) => setCode(event.target.value)}
             rows={5}
             placeholder="Paste code or an error. Do not include passwords or keys."
-            className="mt-2 w-full resize-y rounded-xl border border-border bg-background px-3.5 py-3 font-mono text-[11.5px] leading-5 outline-none transition-colors placeholder:font-sans placeholder:text-muted-foreground/60 focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-border)]"
+            className="mt-2 w-full resize-y rounded-[var(--radius-row)] border border-border bg-background px-3.5 py-3 font-mono text-[11.5px] leading-5 outline-none transition-colors placeholder:font-sans placeholder:text-muted-foreground/60 focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-border)]"
           />
         </div>
 
@@ -138,7 +138,7 @@ export function PromptBuilder() {
         </p>
       </div>
 
-      <div className="flex min-h-[420px] flex-col overflow-hidden rounded-2xl border border-border bg-card">
+      <div className="panel flex min-h-[420px] flex-col overflow-hidden">
         <div className="flex items-center justify-between gap-3 border-b border-border bg-[var(--code-header)] px-4 py-3">
           <div>
             <p className="text-[12.5px] font-semibold">Your prompt</p>

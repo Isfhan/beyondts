@@ -51,7 +51,7 @@ export function ProfileBackup() {
   }
 
   return (
-    <div className="mt-3 rounded-2xl border border-border bg-card p-4">
+    <div className="mt-3 panel rounded-[var(--radius-card)] p-4">
       <div className="flex items-center gap-2">
         <ShieldCheck className="size-3.5 text-[var(--brand)]" />
         <p className="text-[13px] font-semibold">Your profile</p>
