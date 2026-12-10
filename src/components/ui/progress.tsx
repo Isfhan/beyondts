@@ -22,7 +22,7 @@ export function ProgressBar({
       aria-valuenow={Math.round(clamped)}
     >
       <div
-        className={cn("h-full rounded-full bg-[var(--brand)] transition-[width] duration-500", barClassName)}
+        className={cn("h-full rounded-full bg-[linear-gradient(90deg,var(--brand),var(--brand-strong))] transition-[width] duration-500 ease-out", barClassName)}
         style={{ width: `${clamped}%` }}
       />
     </div>

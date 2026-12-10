@@ -27,74 +27,113 @@
 }
 
 :root {
-  --background: #f7f5f2;
-  --foreground: #1c1917;
-  --card: #fffefc;
-  --card-foreground: #1c1917;
-  --muted: #f0ede8;
-  --muted-strong: #e4dfd8;
-  --muted-foreground: #6b6560;
-  --border: #e7e2db;
-  --border-strong: #d8d1c8;
-  --primary: #211e1a;
-  --primary-foreground: #fbfaf8;
-  --brand: #0f766e;
-  --brand-strong: #115e59;
-  --brand-soft: #e8f5f1;
-  --brand-border: #c4e6de;
+  /* Base: white and black. Colour only ever means a language. */
+  --background: #fafafa;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --muted: #f1f1f3;
+  --muted-strong: #e4e4e8;
+  --muted-foreground: #5c5c66;
+  --border: #e4e4e8;
+  --border-strong: #cfcfd6;
+  --primary: #0a0a0a;
+  --primary-foreground: #ffffff;
+  --brand: #2d70ba;
+  --brand-strong: #235a99;
+  --brand-soft: #eaf3fc;
+  --brand-border: #c3dcf6;
   --success: #166534;
-  --success-soft: #eef7ef;
-  --success-border: #cde7d2;
-  --ring: #0f766e;
-  --ts: #28639f;
-  --ts-soft: #edf4fb;
-  --ts-border: #cfe1f4;
-  --go: #076f88;
-  --go-soft: #e9f6f9;
-  --go-border: #c6e9f0;
-  --rust: #a33e27;
-  --rust-soft: #fbefea;
-  --rust-border: #f1d6cd;
-  --code-bg: #fbfaf8;
-  --code-header: #fffefc;
-  --line-number: #b8b0a7;
-  --dot: #d9d3ca;
-  --shadow-color: 30 25 20;
+  --success-soft: #eaf7ee;
+  --success-border: #c3e6cd;
+  --warn: #b45309;
+  --ring: #2d70ba;
+  --ts: #2d70ba;
+  --ts-soft: #eaf3fc;
+  --ts-border: #c3dcf6;
+  --go: #007a99;
+  --go-soft: #e4f6fb;
+  --go-border: #b0e4f1;
+  --rust: #ce422b;
+  --rust-soft: #fdeee9;
+  --rust-border: #f5cbbd;
+  /* The official logo colours. For marks and bars, never for body text. */
+  --logo-ts: #3178c6;
+  --logo-go: #00add8;
+  --logo-rust: #ce422b;
+  --code-bg: #f6f6f8;
+  --code-header: #ffffff;
+  --line-number: #b4b4bd;
+  --dot: #dcdce2;
+  --inverse: #0a0a0a;
+  --inverse-foreground: #fafafa;
+  --inverse-muted: #a1a1aa;
+  --inverse-border: #2a2a30;
+  --shadow-color: 12 12 20;
+
+  /* Shape: a panel, a card and a chip are deliberately different. */
+  --radius-panel: 1.25rem;
+  --radius-card: 0.875rem;
+  --radius-row: 0.625rem;
+  --radius-chip: 999px;
+
+  /* Depth: two levels, so raised things read as raised. */
+  --shadow-soft:
+    0 1px 2px rgb(var(--shadow-color) / 0.05),
+    0 10px 24px -16px rgb(var(--shadow-color) / 0.16);
+  --shadow-lift:
+    0 2px 6px rgb(var(--shadow-color) / 0.07),
+    0 24px 48px -24px rgb(var(--shadow-color) / 0.26);
+
+  /* Motion: one easing family, three speeds. */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.26, 0.64, 1);
+  --dur-fast: 140ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
 }
 
 .dark {
-  --background: #0e0d0c;
-  --foreground: #f4f1ec;
-  --card: #161412;
-  --card-foreground: #f4f1ec;
-  --muted: #1e1b18;
-  --muted-strong: #2a2521;
-  --muted-foreground: #a7a099;
-  --border: #2a2521;
-  --border-strong: #3b342d;
-  --primary: #f4f1ec;
-  --primary-foreground: #171412;
-  --brand: #5eead4;
-  --brand-strong: #99f6e4;
-  --brand-soft: #122a27;
-  --brand-border: #1f4a44;
-  --success: #86efac;
-  --success-soft: #12251a;
-  --success-border: #234b31;
-  --ring: #5eead4;
-  --ts: #7db6ee;
-  --ts-soft: #132131;
-  --ts-border: #243b53;
-  --go: #5cd0e8;
-  --go-soft: #10262b;
-  --go-border: #1d424a;
-  --rust: #ef967d;
-  --rust-soft: #2a1915;
-  --rust-border: #4a2c24;
-  --code-bg: #13110f;
-  --code-header: #191613;
-  --line-number: #615a52;
-  --dot: #2a2621;
+  --background: #0a0a0b;
+  --foreground: #fafafa;
+  --card: #131316;
+  --card-foreground: #fafafa;
+  --muted: #1b1b1f;
+  --muted-strong: #27272c;
+  --muted-foreground: #a1a1aa;
+  --border: #27272c;
+  --border-strong: #3b3b43;
+  --primary: #fafafa;
+  --primary-foreground: #0a0a0a;
+  --brand: #5b9ef0;
+  --brand-strong: #8dbcff;
+  --brand-soft: #10233a;
+  --brand-border: #1d3f66;
+  --success: #4ade80;
+  --success-soft: #0f2a1a;
+  --success-border: #1f5135;
+  --warn: #fbbf24;
+  --ring: #5b9ef0;
+  --ts: #5b9ef0;
+  --ts-soft: #10233a;
+  --ts-border: #1d3f66;
+  --go: #2cc9ee;
+  --go-soft: #0b2530;
+  --go-border: #16495b;
+  --rust: #f07c5f;
+  --rust-soft: #2c1712;
+  --rust-border: #5a2a1f;
+  --logo-ts: #3178c6;
+  --logo-go: #00add8;
+  --logo-rust: #ce422b;
+  --code-bg: #0d0d0f;
+  --code-header: #17171a;
+  --line-number: #55555f;
+  --dot: #232327;
+  --inverse: #17171a;
+  --inverse-foreground: #fafafa;
+  --inverse-muted: #a1a1aa;
+  --inverse-border: #2c2c33;
   --shadow-color: 0 0 0;
 }
 
@@ -133,6 +172,11 @@
   h3,
   h4 {
     letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 }
 
@@ -147,6 +191,127 @@
 
   .text-pretty {
     text-wrap: pretty;
+  }
+
+  /* A raised surface. Panels hold a section, cards hold one idea.
+     Wrapped in :where() so a Tailwind utility on the same element wins,
+     for example `panel rounded-[var(--radius-card)]`. */
+  :where(.panel) {
+    border-radius: var(--radius-panel);
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .panel-lift {
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out);
+  }
+
+  .panel-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+    border-color: var(--border-strong);
+  }
+
+  /* A section label in plain sentence case, led by the three language colours. */
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    color: var(--brand);
+  }
+
+  .kicker:first-child::before {
+    content: "";
+    flex: none;
+    width: 1.125rem;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      var(--logo-ts) 0 33.4%,
+      var(--logo-go) 33.4% 66.7%,
+      var(--logo-rust) 66.7% 100%
+    );
+  }
+
+  .rule {
+    height: 1px;
+    background: linear-gradient(90deg, var(--border-strong), transparent);
+  }
+
+  .press {
+    transition:
+      transform var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  .press:active {
+    transform: translateY(1px) scale(0.995);
+  }
+
+  .underline-slide {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition:
+      background-size var(--dur-base) var(--ease-out),
+      color var(--dur-base) var(--ease-out);
+  }
+
+  .underline-slide:hover {
+    background-size: 100% 1px;
+  }
+
+  /* Navigation links grow a short underline when hovered or active. */
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: 0.2rem;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--brand);
+    opacity: 0;
+    transform: scaleX(0.4);
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+
+  .nav-link:hover::after {
+    opacity: 0.45;
+    transform: scaleX(1);
+  }
+
+  .nav-link[data-active="true"]::after {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  /* A lane swaps in when the reader picks a language. */
+  .lane-swap {
+    animation: lane-swap 320ms var(--ease-out) both;
+  }
+
+  /* A slow drift for the hero backdrop. */
+  .glow-drift {
+    animation: glow-drift 18s ease-in-out infinite alternate;
   }
 
   .dot-grid {
@@ -189,6 +354,23 @@
     animation: reveal-up 0.7s cubic-bezier(0.2, 0.65, 0.3, 1) both;
   }
 
+  /* One reveal per section. Content stays visible until the observer hides it. */
+  .scroll-reveal {
+    transition:
+      opacity 600ms var(--ease-out),
+      transform 600ms var(--ease-out);
+  }
+
+  .scroll-reveal.is-hidden {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  /* The three lanes arrive in the order a lesson teaches them. */
+  .lane-in {
+    animation: lane-in 520ms var(--ease-out) both;
+  }
+
   .reveal-delay-1 {
     animation-delay: 90ms;
   }
@@ -217,6 +399,17 @@
   }
 }
 
+@keyframes lane-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes pulse-soft {
   0%,
   100% {
@@ -224,6 +417,28 @@
   }
   50% {
     opacity: 1;
+  }
+}
+
+@keyframes lane-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes glow-drift {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, 2%, 0) scale(1.08);
   }
 }
 

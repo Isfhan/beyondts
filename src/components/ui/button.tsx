@@ -3,19 +3,19 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 const buttonStyles = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-[background-color,color,border-color,box-shadow,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 active:translate-y-px [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "press inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         primary:
-          "bg-primary text-primary-foreground shadow-sm hover:bg-primary/88 hover:shadow-md",
+          "bg-primary text-primary-foreground shadow-[0_1px_2px_rgb(0_0_0/0.14)] hover:bg-primary/88 hover:shadow-[0_6px_18px_-8px_rgb(0_0_0/0.35)]",
         brand:
-          "bg-[var(--brand)] text-white shadow-sm hover:bg-[var(--brand-strong)] hover:shadow-md",
+          "bg-[var(--brand)] text-white shadow-[0_6px_18px_-10px_color-mix(in_oklab,var(--brand)_70%,transparent)] hover:bg-[var(--brand-strong)] hover:shadow-[0_10px_26px_-10px_color-mix(in_oklab,var(--brand)_75%,transparent)]",
         outline:
           "border border-border-strong bg-transparent text-foreground hover:border-foreground/30 hover:bg-muted",
         secondary: "bg-muted text-foreground hover:bg-muted-strong",
         ghost: "text-muted-foreground hover:bg-muted hover:text-foreground",
-        link: "h-auto rounded-none px-0 text-[var(--brand)] underline-offset-4 hover:underline",
+        link: "h-auto rounded-none px-0 text-[var(--brand)] underline-slide",
       },
       size: {
         sm: "h-10 px-4 text-[14px]",
