@@ -4,87 +4,69 @@
 
 **You know TypeScript. Now learn Go and Rust.**
 
-A side-by-side interactive learning platform for experienced TypeScript developers.<br />
-Every lesson teaches one concept through three complete, verified programs: **TypeScript**, **Go**, and **Rust**.
+One concept. Three working programs. A reason for every line.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)](https://go.dev/)
+[![Rust](https://img.shields.io/badge/Rust-E43717?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![Bun](https://img.shields.io/badge/Bun-1.4-FBF0DF?style=flat-square&logo=bun&logoColor=000000)](https://bun.sh/)
-[![Examples](https://img.shields.io/badge/Lessons-34_/_102_Verified_Examples-0D9488?style=flat-square)](#code-validation)
 
-[Preview](#preview) · [Features](#features) · [Curriculum](#curriculum) · [Quick Start](#quick-start) · [Code Validation](#code-validation) · [Local-First Storage](#local-first-storage) · [Project Structure](#project-structure)
+[The comparison](#the-same-program-three-ways) · [The course](#the-course) · [Run it](#run-it) · [Checked code](#checked-code)
 
 <br />
 
-<img src="docs/screenshots/home.png" alt="BeyondTS Home Page: You know TypeScript. Now learn Go and Rust." width="100%" />
+<img src="docs/screenshots/home.png" alt="BeyondTS home page. You know TypeScript. Now learn Go and Rust." width="100%" />
 
 </div>
 
 ---
 
-## Preview
+## The same program, three ways
+
+<img src="docs/screenshots/lesson.png" alt="A BeyondTS lesson with TypeScript, Go, and Rust side by side. Go and Rust include a stepped explanation under the code." width="100%" />
+
+Every lesson puts the three programs in one row. The cards share a height, taken from the tallest sample, so a shorter TypeScript example does not collapse the row. Go and Rust carry a stepped explanation: pick a line, or move to the next step, and read why it is there. A second line says what TypeScript does instead. The output under each program is the output of a real run.
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <strong>Side-by-Side Lesson View</strong><br />
-      <sub>Compare TypeScript, Go, and Rust with line numbers, a stepped explanation, verified stdout, and full-screen mode.</sub><br /><br />
-      <img src="docs/screenshots/lesson.png" alt="BeyondTS Lesson View" width="100%" />
+    <td width="33%" valign="top">
+      <strong>01 · Start with TypeScript</strong><br />
+      <sub>Name the idea in the language you already use, before the other two versions appear.</sub>
     </td>
-    <td width="50%" valign="top">
-      <strong>Full 6-Module Curriculum</strong><br />
-      <sub>34 ready lessons ordered from first program to backend services and real projects.</sub><br /><br />
-      <img src="docs/screenshots/course.png" alt="BeyondTS Course Curriculum" width="100%" />
+    <td width="33%" valign="top">
+      <strong>02 · Read Go and Rust</strong><br />
+      <sub>The samples follow each language. They are working programs, not a line-by-line translation.</sub>
     </td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top">
-      <strong>Local-First Learning Dashboard</strong><br />
-      <sub>Track completed lessons, module progress, learning focus, and export/import your profile JSON. No account required.</sub><br /><br />
-      <img src="docs/screenshots/dashboard.png" alt="BeyondTS Learning Dashboard" width="100%" />
+    <td width="33%" valign="top">
+      <strong>03 · Ask why</strong><br />
+      <sub>Step through the lines. The note stays under the code, so the program itself stays readable.</sub>
     </td>
   </tr>
 </table>
 
----
-
-## Why BeyondTS?
-
-Most Go and Rust tutorials start from scratch and explain what a variable or a function is. If you already ship TypeScript every day, you don't need Programming 101. You need a direct translation of the mental models you already have, plus honest callouts where the comparison breaks down.
-
-BeyondTS pairs every concept with three runnable, output-verified programs side by side, complete with inline line-by-line comparisons, exercises, quizzes, and a local-first workflow with zero accounts or API keys.
+A lesson also includes the place where the comparison stops, a short list of things to remember, an exercise with a hint, a three-question quiz, and copy-ready prompts for your own AI tool. Those prompts never leave your machine.
 
 ---
 
-## Features
+## The course
 
-- **Side-by-side 3-language code panels**: Compare idiomatic TypeScript, Go, and Rust with server-rendered Shiki syntax highlighting, aligned verified stdout blocks, copy buttons, and a **Go + Rust only** toggle.
-- **Stepped explanations**: Line numbers on every panel. Step through a Go or Rust sample, or choose a line, to read why it is there and how TypeScript compares.
-- **Full-screen & responsive code viewer**: Expand any single language or open all three side by side in a full-screen modal. Desktop shows three columns; tablet and mobile switch cleanly to accessible language tabs.
-- **Interactive lessons**: Every lesson includes a TypeScript-first explanation, Go & Rust difference cards, a *"where the comparison stops"* caveat, practical takeaways, an exercise with a revealable hint, and a 3-question quiz with explanations.
-- **AI prompt builder**: Copy-ready prompts for explaining, generating, reviewing, and debugging code using your own AI tool. No API keys are stored, and no code is sent to any server.
-- **Local-first dashboard & profile backup**: Track completed lessons, learning focus, quiz answers, and exercise notes in `localStorage`, and move your progress between devices with a downloadable JSON profile file.
-- **Light & dark themes**: System-aware theming with **Plus Jakarta Sans** for UI/prose and **JetBrains Mono** for code.
+<img src="docs/screenshots/course.png" alt="The BeyondTS course page. All 34 lessons are ready, and the first module is marked complete." width="100%" />
 
----
+Six modules. Thirty-four lessons. One hundred and two examples. All of them are ready.
 
-## Curriculum
-
-All **6 modules** and **34 lessons** (**102 verified code examples**) are complete.
-
-| # | Module | Focus | Lessons |
+| # | Module | What you practice | Lessons |
 | :-: | :--- | :--- | :-: |
-| 1 | **Getting started** | Why Go & Rust, language differences, first program | 3 |
-| 2 | **Core language fundamentals** | Variables, types, functions, control flow, slices/vectors, structs/enums | 6 |
-| 3 | **Intermediate concepts** | Maps, methods, interfaces, traits, generics, errors & `Result`, `Option` | 7 |
-| 4 | **Important language differences** | Pointers, ownership & borrowing, mutability, memory management, iterators | 5 |
-| 5 | **Practical backend development** | Files, JSON, HTTP servers, REST APIs, SQLite, async, goroutines, threads, testing | 9 |
-| 6 | **Real projects** | CLI app, REST API, URL shortener, concurrent task processor | 4 |
+| 01 | **Getting started** | Why these languages, where they differ, your first program | 3 |
+| 02 | **Core language** | Values, types, functions, loops, collections, structs and enums | 6 |
+| 03 | **Intermediate** | Maps, methods, interfaces, traits, generics, errors, missing values | 7 |
+| 04 | **Where they diverge** | Pointers, ownership, mutability, memory, iterators | 5 |
+| 05 | **Backend work** | Files, JSON, HTTP, REST, SQLite, async, goroutines, threads, tests | 9 |
+| 06 | **Real projects** | A CLI, a REST API, a URL shortener, a concurrent task processor | 4 |
 
 <details>
-<summary><strong>View all 34 lessons</strong></summary>
+<summary><strong>All 34 lessons</strong></summary>
 
 1. Why learn Go and Rust?
 2. How Go and Rust differ from TypeScript
@@ -125,124 +107,118 @@ All **6 modules** and **34 lessons** (**102 verified code examples**) are comple
 
 ---
 
-## Quick Start
+## Your progress stays in the browser
 
-Install [Bun](https://bun.sh/docs/installation), then clone and run:
+<img src="docs/screenshots/dashboard.png" alt="The BeyondTS dashboard, with 8 of 34 lessons complete and the next lesson ready to open." width="100%" />
+
+There is no account and no server-side profile. Completed lessons, your focus (Go, Rust, or both), quiz answers, and exercise notes live in `localStorage`. From the dashboard you can download a `beyondts-profile` JSON file and open it on another computer.
+
+| Key | What it stores |
+| :--- | :--- |
+| `beyondts:completed:v1` | Completed lesson slugs |
+| `beyondts:focus:v1` | `both`, `go`, or `rust` |
+| `beyondts:quiz:<slug>` | Saved quiz answers |
+| `beyondts:exercise:<slug>` | Exercise notes and completion |
+
+---
+
+## Run it
+
+Install [Bun](https://bun.sh/docs/installation), then:
 
 ```bash
 bun install
 bun run dev
 ```
 
-Open **[http://localhost:3000](http://localhost:3000)** in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
-> **Note:** This project uses **Bun** exclusively (`bun.lock`). Avoid `npm install` so you don't create a competing `package-lock.json`.
+This repo uses Bun only (`bun.lock`). Skip `npm install`, or you will grow a second lockfile.
 
-### Available Scripts
-
-| Command | Description |
+| Command | What it does |
 | :--- | :--- |
-| `bun run dev` | Start the Next.js development server |
-| `bun run build` | Build the production bundle and statically generate all lesson pages |
-| `bun run start` | Serve the production build |
-| `bun run lint` | Run ESLint across the repository |
-| `bun run typecheck` | Run strict TypeScript type checking (`tsc --noEmit`) |
-| `bun run validate:examples` | Compile, execute, and verify all 102 TS/Go/Rust lesson examples |
+| `bun run dev` | Start the app |
+| `bun run build` | Production build, with every lesson page generated |
+| `bun run start` | Serve that build |
+| `bun run lint` | ESLint |
+| `bun run typecheck` | Strict `tsc --noEmit` |
+| `bun run validate:examples` | Compile, run, and check all 102 examples |
 
 ---
 
-## Tech Stack
+## Stack
 
-| Layer | Technology |
+| | |
 | :--- | :--- |
-| **Framework** | Next.js 16 (App Router, SSG for lessons) & React 19 |
-| **Language** | TypeScript (strict mode) |
-| **Styling** | Tailwind CSS 4 with custom design tokens & `next-themes` |
-| **Typography** | Plus Jakarta Sans & JetBrains Mono (`next/font/google`) |
-| **Syntax Highlighting** | Shiki (server-rendered dual light/dark themes) |
-| **UI & Icons** | Lucide React, `class-variance-authority`, `clsx`, `tailwind-merge` |
-| **Runtime & Tooling** | Bun 1.4, ESLint, `tsx` |
-| **Backend / Auth** | None: 100% local-first in the browser |
+| **App** | Next.js 16 (App Router) and React 19. Lesson pages are static. |
+| **Language** | TypeScript, strict |
+| **Look** | Tailwind CSS 4, Plus Jakarta Sans, JetBrains Mono, light and dark |
+| **Code color** | Shiki, rendered on the server for both themes |
+| **Pieces** | Lucide, `class-variance-authority`, `clsx`, `tailwind-merge` |
+| **Tools** | Bun 1.4, ESLint, `tsx` |
+| **Accounts** | None |
 
 ---
 
-## Code Validation
+## Checked code
 
-`bun run validate:examples` runs a real compile-and-execute verification pass across every lesson:
+`bun run validate:examples` does not trust the samples. It runs them.
 
-- **TypeScript**: Type-checked with strict compiler settings and executed via `tsx`.
-- **Go**: Compiled and executed with the local Go toolchain (the SQLite lesson pins `modernc.org/sqlite` in a temporary Go module).
-- **Rust**: Compiled with `rustc` and executed locally, with automatic fallback to the official Rust Playground API when a local linker is unavailable or when a lesson uses curated crates (`hyper`, `tokio`, `serde_json`, `rusqlite`).
-- **Output matching**: Actual `stdout` is compared directly against the output shown in each lesson, including real HTTP responses and database queries.
-- **Readability guard**: Every source line is capped at **42 characters** so three-column desktop comparisons stay readable without horizontal scrolling.
-- **Content integrity**: Verifies that `src/content/catalog.ts` and `src/content/lessons/index.ts` agree, quizzes/takeaways are well-formed, and every non-blank line in annotated Go/Rust samples has a matching line note.
-
----
-
-## Local-First Storage
-
-All learner data stays in your browser's `localStorage`. There are no accounts, no database, and no tracking.
-
-| Key | Purpose |
-| :--- | :--- |
-| `beyondts:completed:v1` | Completed lesson slugs |
-| `beyondts:focus:v1` | Learning focus (`both`, `go`, or `rust`) |
-| `beyondts:quiz:<lesson-slug>` | Saved quiz answers per lesson |
-| `beyondts:exercise:<lesson-slug>` | Exercise notes and completion state per lesson |
-
-From the **Dashboard → Your profile** card, you can **Download** a validated `beyondts-profile-YYYY-MM-DD.json` backup or **Upload** one on another device to restore your progress.
+- **TypeScript** is type-checked in strict mode and executed with `tsx`.
+- **Go** is compiled and run with the local toolchain. The SQLite lesson pins `modernc.org/sqlite` in a temporary module.
+- **Rust** is compiled with `rustc`. If a local linker is missing, or a lesson needs `hyper`, `tokio`, `serde_json`, or `rusqlite`, the check falls back to the official Rust Playground.
+- **Output** on the page is compared with the real `stdout`, including HTTP responses and database queries.
+- **Line length** is capped at 42 characters, so three columns fit on a desktop without a horizontal scrollbar.
+- **Line notes** must cover every non-blank line in an annotated Go or Rust sample. The catalog and the lesson index have to agree.
 
 ---
 
-## Project Structure
+## Repo map
 
 ```text
 src/
 ├── app/
-│   ├── page.tsx                 # Home page with live 3-language preview
-│   ├── course/page.tsx          # Full 6-module / 34-lesson curriculum
-│   ├── dashboard/page.tsx       # Progress tracker & profile backup
-│   ├── lessons/[slug]/page.tsx  # Statically generated lesson pages
-│   ├── prompts/page.tsx         # AI prompt builder & review checklist
-│   ├── setup/page.tsx           # Local TypeScript, Go & Rust setup guide
-│   ├── about/page.tsx           # Teaching method & accuracy notes
-│   └── globals.css              # Design tokens, code styles & motion
+│   ├── page.tsx                 # Home, with a live three-language preview
+│   ├── course/page.tsx          # Six modules, 34 lessons
+│   ├── dashboard/page.tsx       # Progress and profile backup
+│   ├── lessons/[slug]/page.tsx  # One static page per lesson
+│   ├── prompts/page.tsx         # Prompts you copy into your own AI tool
+│   ├── setup/page.tsx           # Local TypeScript, Go, and Rust setup
+│   └── about/page.tsx           # How the lessons are taught
 ├── components/
-│   ├── code-compare.tsx         # Server-side Shiki highlighting
-│   ├── code-comparison.tsx      # 3-panel desktop, mobile tabs & full-screen modal
-│   ├── lesson/                  # Quiz, exercise, AI help, navigation & sidebar
-│   ├── course/                  # Curriculum cards & progress
-│   ├── dashboard/               # Dashboard views & profile import/export
-│   └── ui/                      # Button, badge & progress primitives
+│   ├── code-comparison.tsx      # The three panels, steps, and full-screen view
+│   ├── lesson/                  # Quiz, exercise, prompts, sidebar
+│   ├── course/                  # Curriculum and progress
+│   └── dashboard/               # Progress and profile import / export
 ├── content/
-│   ├── catalog.ts               # Modules, lesson metadata & available slugs
-│   └── lessons/                 # Typed lesson files (one file per lesson)
+│   ├── catalog.ts               # Modules, slugs, and what is available
+│   └── lessons/                 # One typed file per lesson
 └── lib/
-    ├── profile-storage.ts       # Storage keys, profile JSON format & validation
-    ├── use-local-storage.ts     # Reactive localStorage hook (useSyncExternalStore)
-    └── ...                      # Highlighter, language metadata & utilities
+    └── profile-storage.ts       # Keys, JSON profile, validation
 scripts/
-└── validate-examples.ts         # Compile, execute & verify all 102 examples
+└── validate-examples.ts         # Compile, run, and check every example
 ```
 
 ---
 
-## Adding a Lesson
+## Add a lesson
 
-Lesson content is completely decoupled from UI components:
+Lesson text is separate from the UI.
 
-1. Create a new lesson file in `src/content/lessons/` using the `Lesson` type from `src/content/lessons/types.ts`.
-2. Provide complete TypeScript, Go, and Rust samples with filenames, expected `stdout`, and `lineNotes`.
-3. Export and register the lesson in `src/content/lessons/index.ts`.
+1. Add a file in `src/content/lessons/` using the `Lesson` type in `types.ts`.
+2. Include a TypeScript, Go, and Rust program, each with a filename, expected output, and `lineNotes` on the Go and Rust samples.
+3. Export it from `src/content/lessons/index.ts`.
 4. Add the slug to `availableSlugs` in `src/content/catalog.ts`.
-5. Verify everything passes:
-   ```bash
-   bun run validate:examples && bun run build
-   ```
+5. Check it:
+
+```bash
+bun run validate:examples && bun run build
+```
 
 ---
 
 ## Notes
 
-- Language names and marks belong to their respective owners. BeyondTS is not affiliated with Microsoft, the Go team, or the Rust Foundation.
-- Lessons intentionally avoid claiming that every concept maps 1:1 across languages. Each lesson highlights where the comparison stops.
+Language names and marks belong to their owners. BeyondTS is not affiliated with Microsoft, the Go team, or the Rust Foundation.
+
+Lessons do not pretend every idea maps one-to-one. Each one says where the comparison stops.
