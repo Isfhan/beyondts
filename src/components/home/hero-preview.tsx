@@ -21,8 +21,18 @@ let mut quantity = 3;`,
   },
 };
 
+const logoVar: Record<Language, string> = {
+  typescript: "--logo-ts",
+  go: "--logo-go",
+  rust: "--logo-rust",
+};
+
+/**
+ * The first thing a visitor sees: one idea, written three ways, all at once.
+ * The lanes arrive in the order a lesson teaches them.
+ */
 export async function HeroPreview() {
-  const highlighted = await Promise.all(
+  const lanes = await Promise.all(
     languageOrder.map(async (language) => ({
       language,
       html: await highlightCode(snippets[language].code, language),
@@ -30,47 +40,49 @@ export async function HeroPreview() {
   );
 
   return (
-    <div className="relative reveal reveal-delay-2">
-      <div
-        className="absolute -inset-2 rotate-[1.4deg] rounded-[26px] border border-border bg-muted/45"
-        aria-hidden="true"
-      />
-      <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_80px_-36px_rgb(28_25_23/0.35)] dark:shadow-[0_30px_90px_-40px_rgb(0_0_0/0.85)]">
+    <div className="reveal reveal-delay-2">
+      <div className="panel overflow-hidden">
         <div className="flex h-11 items-center justify-between border-b border-border bg-[var(--code-header)] px-4">
           <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="size-2 rounded-full bg-[#e88b7d]/80" />
-            <span className="size-2 rounded-full bg-[#e8c77d]/80" />
-            <span className="size-2 rounded-full bg-[#8fc9a0]/80" />
+            <span className="size-2 rounded-full bg-[var(--logo-ts)]" />
+            <span className="size-2 rounded-full bg-[var(--logo-go)]" />
+            <span className="size-2 rounded-full bg-[var(--logo-rust)]" />
           </div>
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted-foreground">
-            lesson 04 / variables
+          <span className="text-[12px] font-medium text-muted-foreground">
+            Lesson 04 · Variables
           </span>
-          <span className="hidden font-mono text-[10.5px] text-muted-foreground sm:inline">
-            3 lanes
-          </span>
+          <span className="hidden text-[12px] text-muted-foreground sm:inline">3 languages</span>
         </div>
 
         <div className="p-4 sm:p-5">
           <div className="mb-4 flex items-start justify-between gap-3">
             <div>
-              <p className="text-[15px] font-semibold tracking-tight">Same idea, three rulebooks</p>
-              <p className="mt-1 text-[12.5px] leading-5 text-muted-foreground">
+              <p className="text-[15px] font-semibold tracking-[-0.01em]">
+                Same idea, three rulebooks
+              </p>
+              <p className="mt-1 text-[13px] leading-5 text-muted-foreground">
                 Bind a tax rate. Keep a quantity mutable.
               </p>
             </div>
-            <span className="hidden rounded-full border border-border bg-muted/60 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground sm:inline-block">
+            <span className="hidden rounded-full border border-border bg-muted/60 px-2.5 py-1 text-[11.5px] text-muted-foreground sm:inline-block">
               Beginner · 8 min
             </span>
           </div>
 
           <div className="space-y-2.5">
-            {highlighted.map(({ language, html }) => {
+            {lanes.map(({ language, html }, index) => {
               const meta = languageMeta[language];
               return (
                 <div
                   key={language}
-                  className="overflow-hidden rounded-xl border border-border bg-[var(--code-bg)]"
+                  className="lane-in overflow-hidden rounded-[var(--radius-row)] border border-border bg-[var(--code-bg)]"
+                  style={{ animationDelay: `${250 + index * 120}ms` }}
                 >
+                  <span
+                    className="block h-[2px] w-full"
+                    style={{ backgroundColor: `var(${logoVar[language]})` }}
+                    aria-hidden="true"
+                  />
                   <div className="flex items-center gap-2 border-b border-border px-3 py-2">
                     <LanguageMark language={language} size="sm" />
                     <span className="text-[12.5px] font-medium">{meta.label}</span>
@@ -93,9 +105,7 @@ export async function HeroPreview() {
             <span className="size-1.5 rounded-full bg-[var(--brand)]" aria-hidden="true" />
             One concept. Three mental models.
           </div>
-          <span className="font-mono text-[11px] font-medium text-foreground">
-            Total: $86.36
-          </span>
+          <span className="font-mono text-[11px] font-medium text-foreground">Total: $86.36</span>
         </div>
       </div>
     </div>

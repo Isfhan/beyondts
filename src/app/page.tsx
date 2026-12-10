@@ -12,11 +12,11 @@ import {
 } from "lucide-react";
 import { HeroPreview } from "@/components/home/hero-preview";
 import { CodeCompare } from "@/components/code-compare";
+import { CountUp, Reveal, ScrollLine } from "@/components/motion";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { availableLessons, courseStats, modulesWithLessons } from "@/content/catalog";
 import { getLesson } from "@/content/lessons";
-import { cn } from "@/lib/utils";
 
 const previewLesson = getLesson("objects-structs-enums");
 
@@ -50,10 +50,14 @@ export default function HomePage() {
           className="dot-grid pointer-events-none absolute inset-x-0 top-0 h-[560px] opacity-55"
           aria-hidden="true"
         />
+        <div
+          className="glow-drift pointer-events-none absolute -right-56 -top-56 size-[520px] rounded-full bg-[var(--brand)]/[0.07] blur-[140px]"
+          aria-hidden="true"
+        />
         <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pb-24 lg:pt-20 xl:pb-28">
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 xl:gap-20">
             <div className="reveal">
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 py-1.5 pl-2.5 pr-3.5 text-[12px] font-medium text-muted-foreground shadow-sm backdrop-blur">
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 py-1.5 pl-2.5 pr-3.5 text-[12.5px] font-medium text-muted-foreground shadow-sm backdrop-blur">
                 <span className="relative flex size-2" aria-hidden="true">
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--brand)] opacity-30" />
                   <span className="relative inline-flex size-2 rounded-full bg-[var(--brand)]" />
@@ -70,8 +74,8 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-6 max-w-xl text-pretty text-[17.5px] leading-7 text-muted-foreground sm:text-[18.5px] sm:leading-8">
-                Compare the same concept in TypeScript, Go and Rust. Learn each language&apos;s style
-                and the reason for it.
+                Compare the same concept in TypeScript, Go and Rust. Learn each
+                language&apos;s style and the reason for it.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -98,15 +102,16 @@ export default function HomePage() {
               <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[13px] text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="size-3.5 text-[var(--success)]" />
-                  {courseStats.availableLessons} complete lessons
+                  <CountUp value={courseStats.availableLessons} /> complete lessons
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="size-3.5 text-[var(--success)]" />
-                  {availableLessons.length * 3} runnable examples
+                  <CountUp value={availableLessons.length * 3} /> runnable examples
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="size-3.5 text-[var(--success)]" />
-                  {courseStats.totalLessons}-lesson course
+                  <CountUp value={courseStats.totalLessons} />
+                  -lesson course
                 </span>
               </div>
             </div>
@@ -119,14 +124,14 @@ export default function HomePage() {
       <section className="border-b border-border bg-card/35">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-            <div>
-              <Eyebrow>How it works</Eyebrow>
-              <h2 className="mt-4 max-w-sm text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.1]">
+            <Reveal>
+              <p className="kicker">How it works</p>
+              <h2 className="mt-3 max-w-sm text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.1]">
                 One concept. Three languages.
               </h2>
               <p className="mt-4 max-w-md text-[16px] leading-7 text-muted-foreground">
-                Most courses teach one language at a time. BeyondTS shows all three versions
-                together.
+                Most courses teach one language at a time. BeyondTS shows all
+                three versions together, so you can see what actually changes.
               </p>
               <div className="mt-6 inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 font-mono text-[11.5px] text-muted-foreground">
                 <span className="text-[var(--ts)]">TS</span>
@@ -136,30 +141,36 @@ export default function HomePage() {
                 <span className="text-[var(--rust)]">Rust</span>
                 <span className="ml-1 text-muted-foreground">same lesson</span>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:pt-2">
-              {methodSteps.map((step, index) => (
-                <div
-                  key={step.number}
-                  className={cn(
-                    "grid grid-cols-[40px_1fr] gap-4 py-6 sm:grid-cols-[64px_1fr] sm:gap-6",
-                    index === 0 ? "border-t border-border" : "border-t border-border",
-                    index === methodSteps.length - 1 && "border-b border-border",
-                  )}
+            <Reveal delay={90}>
+              <ol className="relative lg:pt-2">
+                <span
+                  className="absolute left-[15px] top-4 hidden h-[calc(100%-2rem)] w-px bg-border sm:block"
+                  aria-hidden="true"
                 >
-                  <span className="pt-0.5 font-mono text-[12px] font-medium tracking-[0.12em] text-[var(--brand)]">
-                    {step.number}
-                  </span>
-                  <div>
-                    <h3 className="text-[17px] font-semibold tracking-[-0.015em]">{step.title}</h3>
-                    <p className="mt-1.5 max-w-lg text-[15px] leading-6 text-muted-foreground">
-                      {step.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
+                  <ScrollLine />
+                </span>
+                {methodSteps.map((step) => (
+                  <li
+                    key={step.number}
+                    className="group relative grid grid-cols-[32px_1fr] gap-5 py-5 first:pt-0 last:pb-0 sm:grid-cols-[32px_1fr]"
+                  >
+                    <span className="relative z-10 grid size-8 place-items-center rounded-full border border-border bg-card font-mono text-[11px] text-muted-foreground transition-colors duration-200 group-hover:border-[var(--brand-border)] group-hover:text-[var(--brand)]">
+                      {step.number}
+                    </span>
+                    <div className="pt-1">
+                      <h3 className="text-[17px] font-semibold tracking-[-0.015em]">
+                        {step.title}
+                      </h3>
+                      <p className="mt-1.5 max-w-lg text-[15px] leading-6 text-muted-foreground">
+                        {step.description}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -167,14 +178,14 @@ export default function HomePage() {
       <section className="border-b border-border">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
           <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-14">
-            <div>
-              <Eyebrow>Learn with AI</Eyebrow>
-              <h2 className="mt-4 max-w-md text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.35rem] sm:leading-[1.1]">
+            <Reveal>
+              <p className="kicker">Learn with AI</p>
+              <h2 className="mt-3 max-w-md text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.35rem] sm:leading-[1.1]">
                 Let AI write code. Learn to review it.
               </h2>
               <p className="mt-4 max-w-lg text-[15px] leading-7 text-muted-foreground">
-                You do not need to type every line to learn Go or Rust. Ask AI for a small change,
-                read why it works, and check it before running.
+                You do not need to type every line to learn Go or Rust. Ask AI for
+                a small change, read why it works, and check it before running.
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 <Link href="/prompts" className={buttonVariants({ size: "sm" })}>
@@ -188,85 +199,95 @@ export default function HomePage() {
                   Run code locally
                 </Link>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="grid gap-3 sm:grid-cols-3">
+            <Reveal delay={90} className="grid gap-3 sm:grid-cols-3">
               {[
                 {
                   icon: <Code2 className="size-4" />,
                   title: "Generate",
-                  body: "Ask AI for a small code change. Mention your TypeScript experience.",
+                  body: "Ask for a small change with a prompt that includes your TypeScript background.",
                 },
                 {
                   icon: <BookOpen className="size-4" />,
                   title: "Understand",
-                  body: "Read each line and why it is there. Compare it with TypeScript.",
+                  body: "Read the note on each line, including the TypeScript comparison.",
                 },
                 {
                   icon: <ShieldCheck className="size-4" />,
                   title: "Review",
-                  body: "Check types, errors, ownership, security and output before you trust the code.",
+                  body: "Check types, errors, ownership and real output before trusting the code.",
                 },
               ].map((item, index) => (
-                <div key={item.title} className="rounded-2xl border border-border bg-card p-4">
+                <div
+                  key={item.title}
+                  className="panel panel-lift rounded-[var(--radius-card)] p-4"
+                >
                   <div className="flex items-center justify-between">
                     <span className="grid size-8 place-items-center rounded-lg bg-[var(--brand-soft)] text-[var(--brand)]">
                       {item.icon}
                     </span>
-                    <span className="font-mono text-[10.5px] text-muted-foreground" aria-hidden="true">
+                    <span className="font-mono text-[10.5px] text-muted-foreground">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
                   <h3 className="mt-4 text-[14px] font-semibold">{item.title}</h3>
-                  <p className="mt-1.5 text-[12.5px] leading-5 text-muted-foreground">{item.body}</p>
+                  <p className="mt-1.5 text-[12.5px] leading-5 text-muted-foreground">
+                    {item.body}
+                  </p>
                 </div>
               ))}
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <SectionHeading
-          eyebrow="Live comparison"
-          title="One user. Three data models."
-          description="A TypeScript user type becomes a Go struct and a Rust enum. Compare how each language models the same data."
-          action={
-            <Link
-              href="/lessons/objects-structs-enums"
-              className={buttonVariants({ variant: "outline", size: "sm" })}
-            >
-              Open lesson 09
-              <ArrowUpRight className="size-3.5" />
-            </Link>
-          }
-        />
+        <Reveal>
+          <SectionHeading
+            kicker="Live comparison"
+            title="One user. Three data models."
+            description="A familiar TypeScript shape becomes a Go struct and a Rust enum. Compare the same idea in three different forms."
+            action={
+              <Link
+                href="/lessons/objects-structs-enums"
+                className={buttonVariants({ variant: "outline", size: "sm" })}
+              >
+                Open lesson 09
+                <ArrowUpRight className="size-3.5" />
+              </Link>
+            }
+          />
+        </Reveal>
 
-        <div className="mt-9">
+        <Reveal delay={90} className="mt-9">
           <CodeCompare comparison={previewLesson.comparison} fullWidth />
-        </div>
+        </Reveal>
 
-        <div className="mt-4 flex items-start gap-3 rounded-xl border border-border bg-card px-4 py-3.5">
-          <Info className="mt-0.5 size-4 shrink-0 text-[var(--brand)]" aria-hidden="true" />
-          <p className="text-[13.5px] leading-5 text-muted-foreground">
-            <span className="font-medium text-foreground">Important: </span>
-            TypeScript unions and Go constants allow new values at runtime. Rust enums do not,
-            so new variants can expose missing matches in your code.
-          </p>
-        </div>
+        <Reveal delay={160} className="mt-4">
+          <div className="flex items-start gap-3 rounded-[var(--radius-card)] border border-border bg-card px-4 py-3.5">
+            <Info className="mt-0.5 size-4 shrink-0 text-[var(--brand)]" aria-hidden="true" />
+            <p className="text-[13.5px] leading-6 text-muted-foreground">
+              <span className="font-medium text-foreground">Not a one-to-one comparison: </span>
+              TypeScript unions and Go constants are not closed at runtime. A Rust
+              enum is. That is why adding a variant can break every match
+              statement in your codebase, in a good way.
+            </p>
+          </div>
+        </Reveal>
       </section>
 
       <section className="border-y border-border bg-card/35">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <Eyebrow>The lessons</Eyebrow>
-              <h2 className="mt-4 max-w-xl text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.1]">
+              <p className="kicker">The path</p>
+              <h2 className="mt-3 max-w-xl text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.1]">
                 From first programs to backend services.
               </h2>
               <p className="mt-4 max-w-xl text-[16px] leading-7 text-muted-foreground">
-                {courseStats.availableLessons} complete lessons are ready. They move from first
-                programs to backend services.
+                {courseStats.availableLessons} complete lessons are ready,
+                ordered from first program to backend services.
               </p>
             </div>
             <Link
@@ -276,22 +297,22 @@ export default function HomePage() {
               View all lessons
               <ArrowRight className="size-3.5" />
             </Link>
-          </div>
+          </Reveal>
 
-          <div className="mt-10 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          <Reveal delay={90} className="mt-10 grid gap-3 md:grid-cols-2">
             {modulesWithLessons.map((module) => {
               const ready = module.lessons.filter((lesson) => lesson.available).length;
               return (
                 <Link
                   key={module.id}
                   href={`/course#${module.id}`}
-                  className="group flex flex-col rounded-2xl border border-border bg-card p-5 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-md"
+                  className="panel panel-lift group flex flex-col rounded-[var(--radius-card)] p-5"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono text-[11px] text-muted-foreground">
                       Module {String(module.number).padStart(2, "0")}
                     </span>
-                    <Badge variant={ready > 0 ? "available" : "soon"} className="px-2 text-[10.5px]">
+                    <Badge variant={ready > 0 ? "available" : "soon"}>
                       {ready > 0 ? `${ready} ready` : "In development"}
                     </Badge>
                   </div>
@@ -310,55 +331,56 @@ export default function HomePage() {
                 </Link>
               );
             })}
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-4 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-3xl bg-[#181512] text-[#f6f2ec]">
+      <section className="mx-auto max-w-7xl px-4 pb-4 pt-12 sm:px-6 lg:px-8">
+        <Reveal className="overflow-hidden rounded-[var(--radius-panel)] border border-[var(--inverse-border)] bg-[var(--inverse)] text-[var(--inverse-foreground)]">
           <div className="grid gap-8 px-6 py-10 sm:px-10 lg:grid-cols-[1fr_auto] lg:items-center lg:px-12 lg:py-12">
             <div>
-              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#8f8780]">
-                <ShieldCheck className="size-3.5 text-[#5eead4]" aria-hidden="true" />
-                Verified code
+              <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[var(--inverse-muted)]">
+                <ShieldCheck className="size-3.5 text-[var(--logo-go)]" aria-hidden="true" />
+                We check every example
               </div>
               <h2 className="mt-4 max-w-xl text-balance text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
-                We check every example.
+                Compiled, not copy-pasted.
               </h2>
-              <p className="mt-3 max-w-xl text-[15px] leading-6 text-[#b6afa8]">
-                We type-check and run TypeScript code, and compile and run Go and Rust code. Then
-                we compare real output with expected output.
+              <p className="mt-3 max-w-xl text-[15px] leading-6 text-[var(--inverse-muted)]">
+                TypeScript is type-checked. Go and Rust are compiled. Every
+                expected output is checked against real stdout.
               </p>
               <Link
                 href="/about#accuracy"
-                className="mt-5 inline-flex items-center gap-1 text-[13.5px] font-medium text-[#99f6e4] underline-offset-4 hover:underline"
+                className="mt-5 inline-flex items-center gap-1 text-[13.5px] font-medium text-[var(--logo-go)]"
               >
-                How we check the code
+                <span className="underline-slide">How we check the code</span>
                 <ArrowUpRight className="size-3.5" />
               </Link>
             </div>
 
-            <div className="w-full rounded-xl border border-white/10 bg-white/[0.035] p-4 font-mono text-[12.5px] leading-6 text-[#cfc8c1] lg:min-w-[310px]">
-              <div className="text-[#8f8780]">$ bun run validate:examples</div>
-              <div className="mt-2 text-[#7dd3c7]">✓ TypeScript type-checked</div>
-              <div className="text-[#7dd3c7]">✓ Go compiled &amp; executed</div>
-              <div className="text-[#7dd3c7]">✓ Rust compiled &amp; executed</div>
-              <div className="mt-2 border-t border-white/10 pt-2 text-[#8f8780]">
+            <div className="w-full rounded-[var(--radius-row)] border border-[var(--inverse-border)] bg-white/[0.04] p-4 font-mono text-[12.5px] leading-6 text-[var(--inverse-foreground)]/85 lg:min-w-[310px]">
+              <div className="text-[var(--inverse-muted)]">$ bun run validate:examples</div>
+              <div className="mt-2 text-[var(--logo-go)]">✓ TypeScript type-checked</div>
+              <div className="text-[var(--logo-go)]">✓ Go compiled &amp; executed</div>
+              <div className="text-[var(--logo-go)]">✓ Rust compiled &amp; executed</div>
+              <div className="mt-2 border-t border-[var(--inverse-border)] pt-2 text-[var(--inverse-muted)]">
                 {availableLessons.length * 3} examples passed
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-        <div className="mx-auto max-w-3xl text-center">
-          <Eyebrow className="justify-center">Start when you are ready</Eyebrow>
-          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-5xl sm:leading-[1.05]">
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <p className="kicker justify-center">Ready when you are</p>
+          <h2 className="mt-3 text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-5xl sm:leading-[1.05]">
             Start with the TypeScript you already know.
           </h2>
           <p className="mx-auto mt-5 max-w-lg text-pretty text-[16.5px] leading-7 text-muted-foreground">
-            Lesson one takes about eight minutes. There is no account or setup, and no distractions.
+            Lesson one takes about eight minutes. No account, no setup, no
+            distractions.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
@@ -382,33 +404,19 @@ export default function HomePage() {
           <p className="mt-4 text-[12.5px] text-muted-foreground">
             Progress is saved locally in your browser.
           </p>
-        </div>
+        </Reveal>
       </section>
     </main>
   );
 }
 
-function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <p
-      className={cn(
-        "flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground",
-        className,
-      )}
-    >
-      <span className="size-1 rounded-full bg-[var(--brand)]" aria-hidden="true" />
-      {children}
-    </p>
-  );
-}
-
 function SectionHeading({
-  eyebrow,
+  kicker,
   title,
   description,
   action,
 }: {
-  eyebrow: string;
+  kicker: string;
   title: string;
   description: string;
   action?: ReactNode;
@@ -416,11 +424,11 @@ function SectionHeading({
   return (
     <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h2 className="mt-4 max-w-2xl text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.1]">
+        <p className="kicker">{kicker}</p>
+        <h2 className="mt-3 max-w-2xl text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.1]">
           {title}
         </h2>
-        <p className="mt-4 max-w-2xl text-[16px] leading-7 text-muted-foreground">{description}</p>
+        <p className="mt-3 max-w-2xl text-[16px] leading-7 text-muted-foreground">{description}</p>
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
     </div>
