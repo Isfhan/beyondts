@@ -85,7 +85,7 @@ export function DashboardContent() {
             className="language-line absolute inset-x-0 top-0 h-[3px]"
             aria-hidden="true"
           />
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-[12.5px] font-medium text-muted-foreground">
               Overall progress
             </p>
@@ -348,7 +348,7 @@ export function DashboardContent() {
                   type="button"
                   onClick={() => handleFocusChange(option.id)}
                   className={cn(
-                    "rounded-lg py-1.5 text-[12px] font-medium transition-all",
+                    "min-h-10 rounded-lg py-2 text-[12px] font-medium transition-all sm:min-h-0 sm:py-1.5",
                     focusLanguage === option.id
                       ? "bg-background text-foreground shadow-xs"
                       : "text-muted-foreground hover:text-foreground",
@@ -390,11 +390,11 @@ function MiniStat({
   suffix: string;
 }) {
   return (
-    <div className="px-3 first:pl-0 last:pr-0">
+    <div className="px-2 first:pl-0 last:pr-0 sm:px-3">
       <p className="text-[11.5px] font-medium text-muted-foreground">
         {label}
       </p>
-      <p className="mt-1.5 flex items-baseline gap-1">
+      <p className="mt-1.5 flex flex-wrap items-baseline gap-x-1 gap-y-0.5">
         <span className="text-[18px] font-semibold tracking-[-0.03em]">{value}</span>
         <span className="text-[11px] text-muted-foreground">{suffix}</span>
       </p>

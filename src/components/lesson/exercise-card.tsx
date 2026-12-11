@@ -62,7 +62,7 @@ export function ExerciseCard({
             type="button"
             onClick={() => persist(notes, !saved.completed)}
             className={cn(
-              "press inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-medium",
+              "press inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-medium sm:min-h-0",
               saved.completed
                 ? "border-[var(--success-border)] bg-[var(--success-soft)] text-[var(--success)]"
                 : "border-border bg-background text-muted-foreground hover:border-border-strong hover:text-foreground",
@@ -154,7 +154,7 @@ export function ExerciseCard({
                 if (draftNotes !== null) persist(draftNotes, saved.completed);
               }}
               placeholder="Jot down your solution approach, gotchas, or commands you ran…"
-              className="w-full rounded-[var(--radius-row)] border border-border bg-background px-3.5 py-2.5 text-[13.5px] leading-6 outline-none placeholder:text-muted-foreground/60 focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/20"
+              className="w-full rounded-[var(--radius-row)] border border-border bg-background px-3.5 py-2.5 text-[16px] leading-6 outline-none placeholder:text-muted-foreground/60 focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]/20 sm:text-[13.5px]"
             />
           </div>
         ) : null}

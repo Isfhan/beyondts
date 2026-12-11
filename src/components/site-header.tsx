@@ -114,7 +114,7 @@ export function SiteHeader() {
       {open ? (
         <div
           id="mobile-navigation"
-          className="border-t border-border bg-background/95 px-4 py-3 shadow-xl backdrop-blur-xl lg:hidden"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background/95 px-4 py-3 shadow-xl backdrop-blur-xl lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="grid gap-1">
             {navItems.map((item) => {

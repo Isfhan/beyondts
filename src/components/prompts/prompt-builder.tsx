@@ -80,7 +80,7 @@ export function PromptBuilder() {
             value={topic}
             onChange={(event) => setTopic(event.target.value)}
             placeholder="e.g. Rust ownership, Go interfaces, HTTP"
-            className="mt-2 h-11 w-full rounded-[var(--radius-row)] border border-white/15 bg-white/[0.06] px-3.5 text-[13.5px] text-[var(--inverse-foreground)] outline-none transition-colors placeholder:text-[var(--inverse-muted)]/80 focus:border-[var(--logo-go)] focus:ring-2 focus:ring-[var(--logo-go)]/25"
+            className="mt-2 h-11 w-full rounded-[var(--radius-row)] border border-white/15 bg-white/[0.06] px-3.5 text-[16px] text-[var(--inverse-foreground)] outline-none transition-colors placeholder:text-[var(--inverse-muted)]/80 focus:border-[var(--logo-go)] focus:ring-2 focus:ring-[var(--logo-go)]/25 sm:text-[13.5px]"
           />
         </div>
 
@@ -138,7 +138,7 @@ export function PromptBuilder() {
             onChange={(event) => setCode(event.target.value)}
             rows={5}
             placeholder="Paste code or an error. Do not include passwords or keys."
-            className="mt-2 w-full resize-y rounded-[var(--radius-row)] border border-white/15 bg-white/[0.06] px-3.5 py-3 font-mono text-[11.5px] leading-5 text-[var(--inverse-foreground)] outline-none transition-colors placeholder:font-sans placeholder:text-[var(--inverse-muted)]/80 focus:border-[var(--logo-go)] focus:ring-2 focus:ring-[var(--logo-go)]/25"
+            className="mt-2 w-full resize-y rounded-[var(--radius-row)] border border-white/15 bg-white/[0.06] px-3.5 py-3 font-mono text-[16px] leading-5 text-[var(--inverse-foreground)] outline-none transition-colors placeholder:font-sans placeholder:text-[var(--inverse-muted)]/80 focus:border-[var(--logo-go)] focus:ring-2 focus:ring-[var(--logo-go)]/25 sm:text-[11.5px]"
           />
         </div>
 
@@ -148,7 +148,7 @@ export function PromptBuilder() {
       </div>
 
       <div className="panel flex min-h-[420px] flex-col overflow-hidden">
-        <div className="flex items-center justify-between gap-3 border-b border-[var(--inverse-border)] bg-[var(--inverse)] px-4 py-3 text-[var(--inverse-foreground)]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--inverse-border)] bg-[var(--inverse)] px-4 py-3 text-[var(--inverse-foreground)]">
           <div>
             <p className="text-[12.5px] font-semibold">Your prompt</p>
             <p className="mt-0.5 text-[11.5px] text-[var(--inverse-muted)]">

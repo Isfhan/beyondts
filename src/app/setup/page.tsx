@@ -161,7 +161,7 @@ export default function SetupPage() {
 
                 <div className="divide-y divide-[var(--inverse-border)]">
                   {tools.map((tool) => (
-                    <div key={tool.language} className="flex items-center gap-3 px-4 py-3.5">
+                    <div key={tool.language} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3.5">
                       <LanguageMark language={tool.language} size="sm" />
                       <span className="text-[13.5px] font-medium">{tool.label}</span>
                       <code className="ml-auto font-mono text-[12.5px] text-[var(--inverse-foreground)]/80">

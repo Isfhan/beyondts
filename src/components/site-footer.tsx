@@ -77,7 +77,7 @@ function FooterColumn({
       <h2 className="font-mono text-[10.5px] font-medium text-[var(--inverse-muted)]">
         {title}
       </h2>
-      <ul className="mt-4 space-y-2.5">
+      <ul className="mt-4 space-y-1 sm:space-y-2.5">
         {links.map((link) =>
           external ? (
             <li key={link.href}>
@@ -85,7 +85,7 @@ function FooterColumn({
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-1 text-[14px] text-[var(--inverse-foreground)]/85 transition-colors hover:text-[var(--inverse-foreground)]"
+                className="group inline-flex items-center gap-1 py-1 text-[14px] text-[var(--inverse-foreground)]/85 transition-colors hover:text-[var(--inverse-foreground)] sm:py-0"
               >
                 <span className="underline-slide">{link.label}</span>
                 <ArrowUpRight className="size-3 opacity-50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -95,7 +95,7 @@ function FooterColumn({
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="underline-slide text-[14px] text-[var(--inverse-foreground)]/85 transition-colors hover:text-[var(--inverse-foreground)]"
+                className="underline-slide inline-block py-1 text-[14px] text-[var(--inverse-foreground)]/85 transition-colors hover:text-[var(--inverse-foreground)] sm:py-0"
               >
                 {link.label}
               </Link>

@@ -125,10 +125,10 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="relative px-1 pb-4 sm:px-4 lg:px-0">
+            <div className="relative px-1 pr-3 pb-4 sm:px-4 lg:px-0">
               <HeroPreview />
               <div
-                className="absolute -left-4 -top-7 grid size-20 -rotate-[8deg] place-items-center rounded-full border border-foreground bg-[var(--logo-rust)] text-center font-mono text-[8.5px] font-semibold leading-[1.4] text-white shadow-[4px_4px_0_var(--foreground)] sm:-left-7 sm:size-24 sm:text-[9.5px]"
+                className="absolute left-1 -top-6 grid size-20 -rotate-[8deg] place-items-center rounded-full border border-foreground bg-[var(--logo-rust)] text-center font-mono text-[8.5px] font-semibold leading-[1.4] text-white shadow-[4px_4px_0_var(--foreground)] sm:-left-7 sm:-top-7 sm:size-24 sm:text-[9.5px]"
                 aria-hidden="true"
               >
                 3 languages
@@ -358,7 +358,7 @@ export default function HomePage() {
               from first program to backend services.
             </p>
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <span className="font-mono text-[10.5px] text-muted-foreground">
               06 modules / 34 lessons
             </span>

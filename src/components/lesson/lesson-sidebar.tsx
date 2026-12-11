@@ -25,7 +25,7 @@ export function LessonMobileContents({ currentSlug }: { currentSlug: string }) {
         </span>
         <ChevronDown className="size-4 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
       </summary>
-      <div className="max-h-[60vh] overflow-y-auto border-t border-border p-3">
+      <div className="max-h-[60dvh] overflow-y-auto border-t border-border p-3">
         <LessonNavContent currentSlug={currentSlug} compact />
       </div>
     </details>
@@ -129,7 +129,7 @@ function LessonNavContent({
       <div className="mt-5 border-t border-border pt-3">
         <Link
           href="/course"
-          className="flex items-center justify-between gap-2 px-2 py-1 text-[12px] text-muted-foreground transition-colors hover:text-foreground"
+          className="flex items-center justify-between gap-2 px-2 py-2 text-[12px] text-muted-foreground transition-colors hover:text-foreground"
         >
           <span>{courseStats.totalLessons} lessons in the full path</span>
           <ArrowUpRight className="size-3" />

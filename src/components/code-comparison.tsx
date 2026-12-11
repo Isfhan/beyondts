@@ -164,7 +164,7 @@ export function CodeComparison({
             onClick={() => setHideTs((value) => !value)}
             aria-pressed={hideTs}
             className={cn(
-              "press inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-[12px] font-medium sm:h-9 sm:gap-2 sm:px-3.5 sm:text-[12.5px]",
+              "press inline-flex h-9 items-center gap-1.5 rounded-full border px-2.5 text-[12px] font-medium sm:gap-2 sm:px-3.5 sm:text-[12.5px]",
               hideTs
                 ? "border-[var(--brand-border)] bg-[var(--brand-soft)] text-[var(--brand-strong)]"
                 : "border-border bg-card text-muted-foreground hover:border-border-strong hover:text-foreground",
@@ -180,7 +180,7 @@ export function CodeComparison({
               setFullScreenAll(true);
             }}
             aria-haspopup="dialog"
-            className="press inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 text-[12px] font-medium text-muted-foreground hover:border-border-strong hover:text-foreground sm:h-9 sm:gap-2 sm:px-3.5 sm:text-[12.5px]"
+            className="press inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 text-[12px] font-medium text-muted-foreground hover:border-border-strong hover:text-foreground sm:gap-2 sm:px-3.5 sm:text-[12.5px]"
           >
             <Maximize2 className="size-3.5" />
             Full screen
@@ -225,14 +225,14 @@ export function CodeComparison({
               onClick={() => setActive(panel.language)}
               onKeyDown={(event) => handleTabKeyDown(event, index)}
               className={cn(
-                "relative z-10 flex h-11 items-center justify-center gap-2 rounded-[var(--radius-row)] border border-transparent text-[13.5px] font-medium transition-colors duration-200",
+                "relative z-10 flex h-11 min-w-0 items-center justify-center gap-1.5 rounded-[var(--radius-row)] border border-transparent px-1.5 text-[12px] font-medium transition-colors duration-200 sm:gap-2 sm:px-2 sm:text-[13.5px]",
                 selected
                   ? "text-foreground"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
               <LanguageMark language={panel.language} size="sm" />
-              <span>{meta.label}</span>
+              <span className="min-w-0 truncate">{meta.label}</span>
             </button>
           );
         })}
@@ -358,7 +358,7 @@ export function CodeComparison({
                   onClick={() => setHideTs((value) => !value)}
                   aria-pressed={hideTs}
                   className={cn(
-                    "press inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium",
+                    "press inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium",
                     hideTs
                       ? "border-[var(--brand-border)] bg-[var(--brand-soft)] text-[var(--brand-strong)]"
                       : "border-border bg-card text-muted-foreground hover:border-border-strong hover:text-foreground",
@@ -390,14 +390,14 @@ export function CodeComparison({
                     type="button"
                     onClick={() => setActive(panel.language)}
                     className={cn(
-                      "flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-transparent text-[12.5px] font-medium transition-all",
+                      "flex h-9 min-w-0 flex-1 items-center justify-center gap-1 rounded-lg border border-transparent px-1 text-[12px] font-medium transition-all sm:gap-1.5 sm:px-1.5 sm:text-[12.5px]",
                       selected
                         ? "border-border bg-card text-foreground shadow-xs"
                         : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
                     )}
                   >
                     <LanguageMark language={panel.language} size="sm" />
-                    <span>{meta.label}</span>
+                    <span className="min-w-0 truncate">{meta.label}</span>
                   </button>
                 );
               })}
@@ -464,7 +464,7 @@ export function CodeComparison({
             </div>
           </div>
         ) : expandedPanel ? (
-          <div className="flex max-h-[90vh] flex-col">
+          <div className="flex max-h-[92dvh] flex-col sm:max-h-[90vh]">
             <div className="flex items-center gap-2.5 border-b border-border bg-[var(--code-header)] px-4 py-3">
               <LanguageMark language={expandedPanel.language} />
               <div className="min-w-0 flex-1">
@@ -739,7 +739,7 @@ function LineStory({
               aria-current={current ? "step" : undefined}
               aria-label={`Explanation ${beatIndex + 1} of ${beats.length}, ${beatRange}`}
               onClick={() => onChange(beatIndex)}
-              className="group flex h-4 min-w-1 flex-1 items-end focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)]"
+              className="group flex h-6 min-w-1 flex-1 items-end focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)] sm:h-4"
             >
               <span
                 aria-hidden="true"
@@ -767,7 +767,7 @@ function LineStory({
           onClick={() => onChange(index - 1)}
           disabled={index === 0}
           aria-label="Previous explanation"
-          className="inline-flex size-7 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)] disabled:pointer-events-none disabled:opacity-35"
+          className="inline-flex size-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)] disabled:pointer-events-none disabled:opacity-35 sm:size-7"
         >
           <ChevronLeft className="size-3.5" />
         </button>
@@ -776,7 +776,7 @@ function LineStory({
           onClick={() => onChange(index + 1)}
           disabled={index === beats.length - 1}
           aria-label="Next explanation"
-          className="inline-flex size-7 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)] disabled:pointer-events-none disabled:opacity-35"
+          className="inline-flex size-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)] disabled:pointer-events-none disabled:opacity-35 sm:size-7"
         >
           <ChevronRight className="size-3.5" />
         </button>

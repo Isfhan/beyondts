@@ -65,7 +65,7 @@ export function SectionRail() {
               href={`#${section.id}`}
               aria-current={isActive ? "true" : undefined}
               className={cn(
-                "press shrink-0 rounded-full px-3 py-1.5 text-[12.5px] font-medium transition-colors duration-200",
+                "press shrink-0 rounded-full px-3 py-2 text-[12.5px] font-medium transition-colors duration-200 min-h-9 sm:min-h-0 sm:py-1.5",
                 isActive
                   ? "bg-[var(--brand-soft)] text-[var(--brand-strong)]"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground",

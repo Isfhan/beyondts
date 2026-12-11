@@ -46,7 +46,7 @@ export function CommandBlock({
         <CopyButton
           code={command}
           label="command"
-          className={cn("size-8", check && "text-white hover:bg-white/15 hover:text-white")}
+          className={cn("size-9 sm:size-8", check && "text-white hover:bg-white/15 hover:text-white")}
         />
       </div>
       <div
