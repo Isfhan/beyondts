@@ -45,13 +45,21 @@ export default function HomePage() {
 
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-border">
+      <section className="relative overflow-hidden border-b border-border hero-wash">
         <div
           className="dot-grid pointer-events-none absolute inset-x-0 top-0 h-[560px] opacity-55"
           aria-hidden="true"
         />
         <div
-          className="glow-drift pointer-events-none absolute -right-56 -top-56 size-[520px] rounded-full bg-[var(--brand)]/[0.07] blur-[140px]"
+          className="glow-drift pointer-events-none absolute -left-44 -top-44 size-[460px] rounded-full bg-[var(--logo-ts)]/[0.11] blur-[140px]"
+          aria-hidden="true"
+        />
+        <div
+          className="glow-drift pointer-events-none absolute -right-48 top-10 size-[480px] rounded-full bg-[var(--logo-go)]/[0.09] blur-[150px] [animation-delay:-7s]"
+          aria-hidden="true"
+        />
+        <div
+          className="glow-drift pointer-events-none absolute -bottom-52 left-1/3 size-[420px] rounded-full bg-[var(--logo-rust)]/[0.08] blur-[150px] [animation-delay:-13s]"
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pb-24 lg:pt-20 xl:pb-28">
@@ -121,7 +129,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-b border-border bg-[var(--band)]">
+      <section className="border-b border-border band">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <Reveal>
@@ -277,7 +285,7 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      <section className="border-y border-border bg-[var(--band)]">
+      <section className="border-y border-border band">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -336,8 +344,20 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pb-4 pt-12 sm:px-6 lg:px-8">
-        <Reveal className="overflow-hidden rounded-[var(--radius-panel)] border border-[var(--inverse-border)] bg-[var(--inverse)] text-[var(--inverse-foreground)]">
-          <div className="grid gap-8 px-6 py-10 sm:px-10 lg:grid-cols-[1fr_auto] lg:items-center lg:px-12 lg:py-12">
+        <Reveal className="relative overflow-hidden rounded-[var(--radius-panel)] border border-[var(--inverse-border)] bg-[var(--inverse)] text-[var(--inverse-foreground)]">
+          <span
+            className="pointer-events-none absolute -left-20 -top-24 size-72 rounded-full bg-[var(--logo-ts)]/25 blur-3xl"
+            aria-hidden="true"
+          />
+          <span
+            className="pointer-events-none absolute -right-16 top-1/3 size-64 rounded-full bg-[var(--logo-go)]/20 blur-3xl"
+            aria-hidden="true"
+          />
+          <span
+            className="pointer-events-none absolute -bottom-28 left-1/3 size-72 rounded-full bg-[var(--logo-rust)]/20 blur-3xl"
+            aria-hidden="true"
+          />
+          <div className="relative grid gap-8 px-6 py-10 sm:px-10 lg:grid-cols-[1fr_auto] lg:items-center lg:px-12 lg:py-12">
             <div>
               <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[var(--inverse-muted)]">
                 <ShieldCheck className="size-3.5 text-[var(--logo-go)]" aria-hidden="true" />

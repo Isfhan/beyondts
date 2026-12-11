@@ -62,7 +62,7 @@ const accuracyChecks = [
 export default function AboutPage() {
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-border">
+      <section className="relative overflow-hidden border-b border-border hero-wash">
         <div
           className="dot-grid pointer-events-none absolute inset-x-0 top-0 h-[460px] opacity-45"
           aria-hidden="true"
@@ -147,7 +147,7 @@ export default function AboutPage() {
         </div>
       </Reveal>
 
-      <Reveal as="section" id="method" className="scroll-mt-24 border-y border-border bg-[var(--band)]">
+      <Reveal as="section" id="method" className="scroll-mt-24 border-y border-border band">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
             <div>
@@ -273,7 +273,7 @@ export default function AboutPage() {
         </div>
       </Reveal>
 
-      <Reveal as="section" className="border-y border-border bg-[var(--band)]">
+      <Reveal as="section" className="border-y border-border band">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
             <div>

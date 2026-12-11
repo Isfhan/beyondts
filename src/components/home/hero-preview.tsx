@@ -41,7 +41,8 @@ export async function HeroPreview() {
 
   return (
     <div className="reveal reveal-delay-2">
-      <div className="panel overflow-hidden">
+      <div className="panel panel-hero overflow-hidden">
+        <span className="language-line block h-[2px] w-full" aria-hidden="true" />
         <div className="flex h-11 items-center justify-between border-b border-border bg-[var(--code-header)] px-4">
           <div className="flex items-center gap-1.5" aria-hidden="true">
             <span className="size-2 rounded-full bg-[var(--logo-ts)]" />
@@ -83,7 +84,12 @@ export async function HeroPreview() {
                     style={{ backgroundColor: `var(${logoVar[language]})` }}
                     aria-hidden="true"
                   />
-                  <div className="flex items-center gap-2 border-b border-border px-3 py-2">
+                  <div
+                    className="flex items-center gap-2 border-b border-border px-3 py-2"
+                    style={{
+                      backgroundColor: `color-mix(in oklab, var(${logoVar[language]}) 7%, var(--code-header))`,
+                    }}
+                  >
                     <LanguageMark language={language} size="sm" />
                     <span className="text-[12.5px] font-medium">{meta.label}</span>
                     <span className="ml-auto font-mono text-[10.5px] text-muted-foreground">

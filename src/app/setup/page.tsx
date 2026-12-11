@@ -106,7 +106,7 @@ const steps: Step[] = [
 export default function SetupPage() {
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-border bg-[var(--band)]">
+      <section className="relative overflow-hidden border-b border-border hero-wash">
         <div
           className="dot-grid pointer-events-none absolute inset-x-0 top-0 h-[300px] opacity-40"
           aria-hidden="true"

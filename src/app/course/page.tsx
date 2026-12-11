@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function CoursePage() {
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-border bg-[var(--band)]">
+      <section className="relative overflow-hidden border-b border-border hero-wash">
         <div
           className="dot-grid pointer-events-none absolute inset-x-0 top-0 h-[320px] opacity-40"
           aria-hidden="true"

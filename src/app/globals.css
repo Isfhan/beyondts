@@ -27,50 +27,51 @@
 }
 
 :root {
-  /* Light: a cool paper, deep navy ink, and the three language colours. */
-  --background: #f3f6fb;
+  /* Light: cool periwinkle paper, navy ink, and the three language colours.
+     The paper is deliberately blue, so the white cards read as cards. */
+  --background: #edf2f9;
   --foreground: #0b1220;
   --card: #ffffff;
   --card-foreground: #0b1220;
-  --muted: #e8eef7;
-  --muted-strong: #d9e2ef;
-  --muted-foreground: #55627a;
-  --border: #dde5f0;
-  --border-strong: #c6d2e3;
-  --band: #e9f0fa;
-  --primary: #2d70ba;
+  --muted: #e5edf8;
+  --muted-strong: #d5e1f0;
+  --muted-foreground: #4f5d75;
+  --border: #d9e3f1;
+  --border-strong: #bfcee3;
+  --band: #e3ecf8;
+  --primary: #2a68b0;
   --primary-foreground: #ffffff;
-  --brand: #2d70ba;
-  --brand-strong: #1f5a99;
-  --brand-soft: #e3eefb;
-  --brand-border: #b9d5f5;
+  --brand: #2a68b0;
+  --brand-strong: #1d548f;
+  --brand-soft: #dfeafb;
+  --brand-border: #b3d0f3;
   --success: #166534;
   --success-soft: #e6f5ea;
   --success-border: #bfe3cb;
   --warn: #b45309;
-  --ring: #2d70ba;
-  --ts: #2d70ba;
-  --ts-soft: #e3eefb;
-  --ts-border: #b9d5f5;
-  --go: #007a99;
-  --go-soft: #dff3fa;
-  --go-border: #a9dff0;
-  --rust: #c8402a;
-  --rust-soft: #fde9e2;
-  --rust-border: #f5c3b4;
+  --ring: #2a68b0;
+  --ts: #2a68b0;
+  --ts-soft: #dfeafb;
+  --ts-border: #b3d0f3;
+  --go: #006f8e;
+  --go-soft: #dcf2f9;
+  --go-border: #a3dcee;
+  --rust: #b93a25;
+  --rust-soft: #fde8e1;
+  --rust-border: #f3bfae;
   /* The official logo colours. For marks and bars, never for body text. */
   --logo-ts: #3178c6;
   --logo-go: #00add8;
   --logo-rust: #ce422b;
-  --code-bg: #f5f8fc;
+  --code-bg: #f4f8fd;
   --code-header: #ffffff;
-  --line-number: #a9b4c6;
-  --dot: #d3dcea;
+  --line-number: #9fabc0;
+  --dot: #cbd8e9;
   --inverse: #0b1220;
   --inverse-foreground: #f8fafd;
   --inverse-muted: #a7b3c8;
   --inverse-border: #24304a;
-  --shadow-color: 18 40 90;
+  --shadow-color: 20 45 95;
 
   /* Shape: a panel, a card and a chip are deliberately different. */
   --radius-panel: 1.25rem;
@@ -320,6 +321,60 @@
     background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
     background-size: 22px 22px;
     mask-image: linear-gradient(to bottom, black 0%, rgba(0, 0, 0, 0.35) 65%, transparent 100%);
+  }
+
+  /* A pale wash of the three language colours behind a page opener. */
+  .hero-wash {
+    background-color: var(--band);
+    background-image:
+      radial-gradient(
+        52% 82% at 6% -4%,
+        color-mix(in oklab, var(--logo-ts) 18%, transparent),
+        transparent 68%
+      ),
+      radial-gradient(
+        46% 74% at 96% 0%,
+        color-mix(in oklab, var(--logo-go) 14%, transparent),
+        transparent 68%
+      ),
+      radial-gradient(
+        38% 62% at 50% 112%,
+        color-mix(in oklab, var(--logo-rust) 10%, transparent),
+        transparent 72%
+      );
+  }
+
+  /* A quieter tint for full-width bands inside a page. */
+  .band {
+    background-color: var(--band);
+    background-image:
+      linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--logo-ts) 7%, transparent),
+        transparent 60%
+      ),
+      radial-gradient(
+        60% 120% at 100% 0%,
+        color-mix(in oklab, var(--logo-go) 7%, transparent),
+        transparent 70%
+      );
+  }
+
+  /* The three languages, named once in a hairline. */
+  .language-line {
+    background-image: linear-gradient(
+      90deg,
+      var(--logo-ts) 0 33.33%,
+      var(--logo-go) 33.33% 66.66%,
+      var(--logo-rust) 66.66% 100%
+    );
+  }
+
+  /* The hero panel sits above the wash on a soft blue shadow. */
+  .panel-hero {
+    box-shadow:
+      0 1px 2px rgb(var(--shadow-color) / 0.07),
+      0 36px 80px -42px color-mix(in oklab, var(--logo-ts) 55%, transparent);
   }
 
   .editorial-rule {

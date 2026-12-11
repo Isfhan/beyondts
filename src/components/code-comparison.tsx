@@ -250,7 +250,12 @@ export function CodeComparison({
                 style={{ backgroundColor: `var(${meta.cssVar})` }}
                 aria-hidden="true"
               />
-              <header className="flex min-h-[58px] items-center gap-2.5 border-b border-border bg-[var(--code-header)] px-3.5 py-2.5 transition-colors duration-200 group-hover:bg-muted/40">
+              <header
+                className="flex min-h-[58px] items-center gap-2.5 border-b border-border bg-[var(--code-header)] px-3.5 py-2.5 transition-colors duration-200 group-hover:bg-muted/40"
+                style={{
+                  backgroundImage: `linear-gradient(180deg, color-mix(in oklab, var(${meta.cssVar}) 8%, transparent), transparent)`,
+                }}
+              >
                 <LanguageMark language={panel.language} />
                 <div className="min-w-0 flex-1">
                   <div className="text-[13.5px] font-semibold leading-tight">{meta.label}</div>

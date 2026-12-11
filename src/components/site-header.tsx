@@ -54,6 +54,10 @@ export function SiteHeader() {
           : "border-transparent bg-background/70",
       )}
     >
+      <span
+        className="language-line absolute inset-x-0 top-0 h-[2px]"
+        aria-hidden="true"
+      />
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Logo />
 
@@ -69,8 +73,8 @@ export function SiteHeader() {
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors",
                   active
-                    ? "bg-muted text-foreground"
-                    : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
+                    ? "bg-[var(--brand-soft)] text-[var(--brand-strong)]"
+                    : "text-muted-foreground hover:bg-[var(--brand-soft)]/60 hover:text-foreground",
                 )}
               >
                 <Icon
@@ -124,8 +128,8 @@ export function SiteHeader() {
                   className={cn(
                     "flex items-center justify-between rounded-xl px-3 py-3 text-[16px] font-medium transition-colors",
                     active
-                      ? "bg-muted text-foreground"
-                      : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
+                      ? "bg-[var(--brand-soft)] text-[var(--brand-strong)]"
+                      : "text-muted-foreground hover:bg-[var(--brand-soft)]/60 hover:text-foreground",
                   )}
                 >
                   <span className="inline-flex items-center gap-2.5">

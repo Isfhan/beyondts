@@ -24,7 +24,11 @@ const referenceLinks = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-border bg-card/40">
+    <footer className="relative mt-24 band">
+      <span
+        className="language-line absolute inset-x-0 top-0 h-[2px]"
+        aria-hidden="true"
+      />
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr] md:gap-8">
           <div>
