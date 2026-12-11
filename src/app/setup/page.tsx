@@ -21,6 +21,13 @@ const tools: { language: Language; label: string; command: string }[] = [
   { language: "rust", label: "Rust", command: "rustc --version" },
 ];
 
+const stepAccents = [
+  { solid: "var(--logo-ts)", ink: "#ffffff" },
+  { solid: "var(--logo-go)", ink: "#042a33" },
+  { solid: "var(--logo-rust)", ink: "#ffffff" },
+  { solid: "var(--foreground)", ink: "var(--background)" },
+] as const;
+
 type Step = {
   id: string;
   number: string;
@@ -115,8 +122,9 @@ export default function SetupPage() {
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 xl:gap-20">
             <div className="reveal">
               <p className="kicker">Local setup</p>
-              <h1 className="mt-3 text-balance text-4xl font-semibold tracking-[-0.045em] sm:text-5xl lg:text-[3.6rem] lg:leading-[1.02]">
-                Run the examples on your own machine.
+              <h1 className="display mt-4 text-[2.9rem] sm:text-[3.7rem] lg:text-[3.9rem]">
+                Run the examples on{" "}
+                <span className="text-[var(--brand)]">your own machine</span>.
               </h1>
               <p className="mt-4 max-w-xl text-pretty text-[16px] leading-7 text-muted-foreground">
                 You can read every lesson without installing anything. To run the
@@ -137,26 +145,27 @@ export default function SetupPage() {
             </div>
 
             <div className="reveal reveal-delay-1">
-              <div className="panel overflow-hidden">
-                <div className="flex h-11 items-center justify-between border-b border-border bg-[var(--code-header)] px-4">
+              <div className="relative overflow-hidden rounded-[var(--radius-panel)] bg-[var(--inverse)] text-[var(--inverse-foreground)] shadow-[8px_8px_0_var(--logo-ts)]">
+                <div className="language-line h-1" />
+                <div className="flex h-11 items-center justify-between border-b border-[var(--inverse-border)] px-4">
                   <div className="flex items-center gap-1.5" aria-hidden="true">
                     <span className="size-2 rounded-full bg-[var(--logo-ts)]" />
                     <span className="size-2 rounded-full bg-[var(--logo-go)]" />
                     <span className="size-2 rounded-full bg-[var(--logo-rust)]" />
                   </div>
-                  <span className="text-[12px] font-medium text-muted-foreground">
+                  <span className="font-mono text-[10.5px] uppercase tracking-[0.14em]">
                     Check what you have
                   </span>
-                  <span className="text-[12px] text-muted-foreground">Terminal</span>
+                  <span className="font-mono text-[10.5px] text-[var(--inverse-muted)]">Terminal</span>
                 </div>
 
-                <div className="divide-y divide-border">
+                <div className="divide-y divide-[var(--inverse-border)]">
                   {tools.map((tool) => (
                     <div key={tool.language} className="flex items-center gap-3 px-4 py-3.5">
                       <LanguageMark language={tool.language} size="sm" />
                       <span className="text-[13.5px] font-medium">{tool.label}</span>
-                      <code className="ml-auto font-mono text-[12.5px] text-muted-foreground">
-                        <span className="mr-2 select-none" aria-hidden="true">
+                      <code className="ml-auto font-mono text-[12.5px] text-[var(--inverse-foreground)]/80">
+                        <span className="mr-2 select-none text-[var(--inverse-muted)]" aria-hidden="true">
                           $
                         </span>
                         {tool.command}
@@ -165,7 +174,7 @@ export default function SetupPage() {
                   ))}
                 </div>
 
-                <div className="border-t border-border bg-[var(--code-header)] px-4 py-3 text-[12px] leading-5 text-muted-foreground">
+                <div className="border-t border-[var(--inverse-border)] px-4 py-3 text-[12px] leading-5 text-[var(--inverse-muted)]">
                   Each command prints a version number. If it says the command is not
                   found, install that tool, then open a new terminal.
                 </div>
@@ -186,64 +195,77 @@ export default function SetupPage() {
           </aside>
 
           <div className="min-w-0 space-y-6">
-            {steps.map((step) => (
-              <Reveal
-                as="section"
-                key={step.id}
-                id={step.id}
-                className="panel scroll-mt-24 p-5 sm:p-6"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="flex min-w-0 items-start gap-3.5">
-                    <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border bg-muted font-mono text-[11px] font-medium text-muted-foreground">
-                      {step.number}
-                    </span>
-                    <div className="min-w-0">
-                      <h2 className="text-[20px] font-semibold tracking-[-0.03em] sm:text-[22px]">
-                        {step.title}
-                      </h2>
-                      <p className="mt-1.5 max-w-xl text-[13.5px] leading-6 text-muted-foreground">
-                        {step.description}
-                      </p>
+            {steps.map((step, index) => {
+              const accent = stepAccents[index % stepAccents.length];
+
+              return (
+                <Reveal
+                  as="section"
+                  key={step.id}
+                  id={step.id}
+                  className="panel relative scroll-mt-24 overflow-hidden p-5 pt-6 sm:p-6 sm:pt-7"
+                >
+                  <span
+                    className="absolute inset-x-0 top-0 h-[3px]"
+                    style={{ backgroundColor: accent.solid }}
+                    aria-hidden="true"
+                  />
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="flex min-w-0 items-start gap-3.5">
+                      <span
+                        className="grid size-9 shrink-0 place-items-center rounded-[7px] font-display text-[13px] font-semibold tracking-[-0.02em]"
+                        style={{ backgroundColor: accent.solid, color: accent.ink }}
+                        aria-hidden="true"
+                      >
+                        {step.number}
+                      </span>
+                      <div className="min-w-0">
+                        <h2 className="text-[22px] font-semibold tracking-[-0.03em] sm:text-[25px]">
+                          {step.title}
+                        </h2>
+                        <p className="mt-1.5 max-w-xl text-[13.5px] leading-6 text-muted-foreground">
+                          {step.description}
+                        </p>
+                      </div>
                     </div>
+                    {step.link ? (
+                      <a
+                        href={step.link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={buttonVariants({
+                          size: "sm",
+                          variant: "outline",
+                          className: "shrink-0",
+                        })}
+                      >
+                        {step.link.label}
+                        <ArrowUpRight className="size-3.5" />
+                      </a>
+                    ) : null}
                   </div>
-                  {step.link ? (
-                    <a
-                      href={step.link.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={buttonVariants({
-                        size: "sm",
-                        variant: "outline",
-                        className: "shrink-0",
-                      })}
-                    >
-                      {step.link.label}
-                      <ArrowUpRight className="size-3.5" />
-                    </a>
+
+                  <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                    {step.blocks.map((block) => (
+                      <CommandBlock
+                        key={block.label}
+                        command={block.command}
+                        label={block.label}
+                        check={block.check}
+                        className={cn((block.check || block.wide) && "sm:col-span-2")}
+                      />
+                    ))}
+                  </div>
+
+                  {step.note ? (
+                    <p className="mt-4 flex items-start gap-2 text-[12.5px] leading-5 text-muted-foreground">
+                      <Terminal className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+                      <span>{step.note}</span>
+                    </p>
                   ) : null}
-                </div>
-
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {step.blocks.map((block) => (
-                    <CommandBlock
-                      key={block.label}
-                      command={block.command}
-                      label={block.label}
-                      check={block.check}
-                      className={cn((block.check || block.wide) && "sm:col-span-2")}
-                    />
-                  ))}
-                </div>
-
-                {step.note ? (
-                  <p className="mt-4 flex items-start gap-2 text-[12.5px] leading-5 text-muted-foreground">
-                    <Terminal className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-                    <span>{step.note}</span>
-                  </p>
-                ) : null}
-              </Reveal>
-            ))}
+                </Reveal>
+              );
+            })}
 
             <Reveal className="panel p-5">
               <p className="text-[13.5px] font-semibold">Official references</p>

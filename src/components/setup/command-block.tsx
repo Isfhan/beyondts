@@ -20,7 +20,7 @@ export function CommandBlock({
     <div
       className={cn(
         "overflow-hidden rounded-[var(--radius-row)] border bg-[var(--code-bg)]",
-        check ? "border-[var(--brand-border)]" : "border-border",
+        check ? "border-[var(--stage)]" : "border-border",
         className,
       )}
     >
@@ -28,17 +28,26 @@ export function CommandBlock({
         className={cn(
           "flex items-center justify-between gap-3 border-b px-3 py-1",
           check
-            ? "border-[var(--brand-border)] bg-[var(--brand-soft)]/50"
+            ? "border-[var(--stage)] bg-[var(--stage)] text-white"
             : "border-border bg-[var(--code-header)]",
         )}
       >
-        <span className="flex items-center gap-1.5 text-[11.5px] font-medium text-muted-foreground">
+        <span
+          className={cn(
+            "flex items-center gap-1.5 text-[11.5px] font-medium",
+            check ? "text-white" : "text-muted-foreground",
+          )}
+        >
           {check ? (
-            <CheckCircle2 className="size-3.5 text-[var(--brand)]" aria-hidden="true" />
+            <CheckCircle2 className="size-3.5 text-white" aria-hidden="true" />
           ) : null}
           {name}
         </span>
-        <CopyButton code={command} label="command" className="size-8" />
+        <CopyButton
+          code={command}
+          label="command"
+          className={cn("size-8", check && "text-white hover:bg-white/15 hover:text-white")}
+        />
       </div>
       <div
         className="code-scroll overflow-x-auto px-3.5 py-3"

@@ -33,11 +33,15 @@ export function ProgressRing({
   value,
   size = 128,
   strokeWidth = 8,
+  trackColor = "var(--muted-strong)",
+  barColor = "var(--brand)",
   children,
 }: {
   value: number;
   size?: number;
   strokeWidth?: number;
+  trackColor?: string;
+  barColor?: string;
   children?: React.ReactNode;
 }) {
   const clamped = Math.max(0, Math.min(100, value));
@@ -57,7 +61,7 @@ export function ProgressRing({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="var(--muted-strong)"
+          stroke={trackColor}
           strokeWidth={strokeWidth}
         />
         <circle
@@ -65,7 +69,7 @@ export function ProgressRing({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="var(--brand)"
+          stroke={barColor}
           strokeWidth={strokeWidth}
           strokeLinecap="round"
           strokeDasharray={circumference}

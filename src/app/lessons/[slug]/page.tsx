@@ -102,7 +102,8 @@ export default async function LessonPage({
             </nav>
 
             <header className="mt-6">
-              <div className="flex flex-wrap items-center gap-2">
+              <span className="language-line block h-1 w-16 rounded-full" aria-hidden="true" />
+              <div className="mt-4 flex flex-wrap items-center gap-2">
                 <Badge variant="outline" className="font-mono text-[10px] tracking-[0.12em]">
                   Lesson {String(lesson.number).padStart(2, "0")}
                 </Badge>
@@ -114,7 +115,7 @@ export default async function LessonPage({
                 </span>
               </div>
 
-              <h1 className="mt-4 max-w-4xl text-balance text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.045em] sm:text-5xl">
+              <h1 className="display mt-4 max-w-4xl text-[2.7rem] sm:text-[3.4rem] lg:text-[3.7rem]">
                 {lesson.title}
               </h1>
               <p className="mt-4 max-w-3xl text-pretty text-[16.5px] leading-7 text-muted-foreground">
@@ -139,7 +140,8 @@ export default async function LessonPage({
                 </span>
               </div>
 
-              <div className="panel mt-8 rounded-[var(--radius-panel)] p-5 sm:p-6">
+              <div className="panel relative mt-8 overflow-hidden rounded-[var(--radius-panel)] p-5 pt-7 sm:p-6 sm:pt-7">
+                <span className="language-line absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
                 <p className="kicker">What you&apos;ll leave with</p>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-3 sm:gap-6">
                   {lesson.learn.map((item) => (
@@ -336,15 +338,29 @@ function LessonSectionHeader({
   kicker: string;
   title: string;
 }) {
+  const accent =
+    index === "01"
+      ? "var(--logo-ts)"
+      : index === "02"
+        ? "var(--logo-go)"
+        : index === "03"
+          ? "var(--logo-rust)"
+          : "var(--foreground)";
+  const ink =
+    index === "02" ? "#042a33" : index === "01" || index === "03" ? "#ffffff" : "var(--background)";
+
   return (
     <div>
       <div className="flex items-center gap-2.5">
-        <span className="grid size-6 shrink-0 place-items-center rounded-full border border-border bg-muted text-[11px] font-medium text-muted-foreground">
+        <span
+          className="grid size-6 shrink-0 place-items-center rounded-[5px] font-mono text-[10.5px] font-semibold"
+          style={{ backgroundColor: accent, color: ink }}
+        >
           {index}
         </span>
         <span className="kicker">{kicker}</span>
       </div>
-      <h2 className="mt-3 max-w-3xl text-balance text-[26px] font-semibold tracking-[-0.03em] sm:text-[30px]">
+      <h2 className="display mt-3 max-w-3xl text-[1.75rem] sm:text-[2.1rem]">
         {title}
       </h2>
     </div>

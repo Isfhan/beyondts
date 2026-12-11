@@ -11,6 +11,18 @@ import type { HighlightedLine } from "@/lib/highlight";
 import { languageMeta, type LanguageKey } from "@/lib/languages";
 import { cn } from "@/lib/utils";
 
+const panelColor: Record<LanguageKey, string> = {
+  typescript: "--logo-ts",
+  go: "--logo-go",
+  rust: "--logo-rust",
+};
+
+const panelInk: Record<LanguageKey, string> = {
+  typescript: "#ffffff",
+  go: "#042a33",
+  rust: "#ffffff",
+};
+
 export type CodePanelData = {
   language: LanguageKey;
   tokens: HighlightedLine[];
@@ -246,20 +258,21 @@ export function CodeComparison({
               )}
             >
               <div
-                className="h-[2px] w-full opacity-80 transition-opacity duration-200 group-hover:opacity-100"
-                style={{ backgroundColor: `var(${meta.cssVar})` }}
+                className="h-[3px] w-full opacity-90 transition-opacity duration-200 group-hover:opacity-100"
+                style={{ backgroundColor: `var(${panelColor[panel.language]})` }}
                 aria-hidden="true"
               />
-              <header
-                className="flex min-h-[58px] items-center gap-2.5 border-b border-border bg-[var(--code-header)] px-3.5 py-2.5 transition-colors duration-200 group-hover:bg-muted/40"
+              <div
+                className="flex min-h-[58px] items-center gap-2.5 border-b border-transparent px-3.5 py-2.5"
                 style={{
-                  backgroundImage: `linear-gradient(180deg, color-mix(in oklab, var(${meta.cssVar}) 8%, transparent), transparent)`,
+                  backgroundColor: `var(${panelColor[panel.language]})`,
+                  color: panelInk[panel.language],
                 }}
               >
-                <LanguageMark language={panel.language} />
+                <LanguageMark language={panel.language} tone="onColor" />
                 <div className="min-w-0 flex-1">
                   <div className="text-[13.5px] font-semibold leading-tight">{meta.label}</div>
-                  <div className="mt-0.5 truncate font-mono text-[11px] text-muted-foreground/80">
+                  <div className="mt-0.5 truncate font-mono text-[11px]">
                     {panel.filename}
                   </div>
                 </div>
@@ -274,11 +287,16 @@ export function CodeComparison({
                   aria-label={`Expand ${meta.label} code`}
                   title="Expand code"
                   aria-haspopup="dialog"
+                  className="text-current hover:bg-white/15 hover:text-current"
                 >
                   <Maximize2 className="size-4" />
                 </Button>
-                <CopyButton code={panel.source} label={`${meta.label} code`} />
-              </header>
+                <CopyButton
+                  code={panel.source}
+                  label={`${meta.label} code`}
+                  className="text-current hover:bg-white/15 hover:text-current"
+                />
+              </div>
 
               <CodeLines
                 className="min-h-0 min-w-0"

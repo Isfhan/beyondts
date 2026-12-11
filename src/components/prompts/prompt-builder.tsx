@@ -69,7 +69,8 @@ export function PromptBuilder() {
 
   return (
     <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
-      <div className="panel p-5 sm:p-6">
+      <div className="relative overflow-hidden rounded-[var(--radius-panel)] bg-[var(--inverse)] p-5 text-[var(--inverse-foreground)] shadow-[7px_7px_0_var(--logo-go)] sm:p-6">
+        <div className="language-line absolute inset-x-0 top-0 h-1" aria-hidden="true" />
         <div>
           <label htmlFor="prompt-topic" className="text-[12.5px] font-semibold">
             What do you want to understand?
@@ -79,7 +80,7 @@ export function PromptBuilder() {
             value={topic}
             onChange={(event) => setTopic(event.target.value)}
             placeholder="e.g. Rust ownership, Go interfaces, HTTP"
-            className="mt-2 h-11 w-full rounded-[var(--radius-row)] border border-border bg-background px-3.5 text-[13.5px] outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-border)]"
+            className="mt-2 h-11 w-full rounded-[var(--radius-row)] border border-white/15 bg-white/[0.06] px-3.5 text-[13.5px] text-[var(--inverse-foreground)] outline-none transition-colors placeholder:text-[var(--inverse-muted)]/80 focus:border-[var(--logo-go)] focus:ring-2 focus:ring-[var(--logo-go)]/25"
           />
         </div>
 
@@ -97,20 +98,27 @@ export function PromptBuilder() {
                   className={cn(
                     "press rounded-[var(--radius-row)] border p-3 text-left",
                     selected
-                      ? "border-[var(--brand-border)] bg-[var(--brand-soft)]"
-                      : "border-border bg-background/40 hover:border-border-strong hover:bg-muted/40",
+                      ? "border-transparent bg-[var(--inverse-foreground)] text-[var(--inverse)]"
+                      : "border-white/12 bg-white/[0.03] text-[var(--inverse-foreground)] hover:border-white/30 hover:bg-white/[0.07]",
                   )}
                 >
-                  <span
-                    className={cn(
-                      "flex items-center gap-2 text-[12px] font-medium",
-                      selected ? "text-[var(--brand-strong)]" : "text-foreground",
-                    )}
-                  >
-                    {item.icon}
+                  <span className="flex items-center gap-2 text-[12px] font-medium">
+                    <span
+                      className={cn(
+                        "shrink-0",
+                        selected ? "text-[var(--logo-ts)]" : "text-[var(--on-inverse-go)]",
+                      )}
+                    >
+                      {item.icon}
+                    </span>
                     {item.label}
                   </span>
-                  <span className="mt-1.5 block text-[11.5px] leading-5 text-muted-foreground">
+                  <span
+                    className={cn(
+                      "mt-1.5 block text-[11.5px] leading-5",
+                      selected ? "text-[var(--inverse)]/65" : "text-[var(--inverse-muted)]",
+                    )}
+                  >
                     {item.description}
                   </span>
                 </button>
@@ -121,7 +129,8 @@ export function PromptBuilder() {
 
         <div className="mt-5">
           <label htmlFor="prompt-code" className="text-[12.5px] font-semibold">
-            Paste code or an error <span className="font-normal text-muted-foreground">(optional)</span>
+            Paste code or an error{" "}
+            <span className="font-normal text-[var(--inverse-muted)]">(optional)</span>
           </label>
           <textarea
             id="prompt-code"
@@ -129,24 +138,28 @@ export function PromptBuilder() {
             onChange={(event) => setCode(event.target.value)}
             rows={5}
             placeholder="Paste code or an error. Do not include passwords or keys."
-            className="mt-2 w-full resize-y rounded-[var(--radius-row)] border border-border bg-background px-3.5 py-3 font-mono text-[11.5px] leading-5 outline-none transition-colors placeholder:font-sans placeholder:text-muted-foreground/60 focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand-border)]"
+            className="mt-2 w-full resize-y rounded-[var(--radius-row)] border border-white/15 bg-white/[0.06] px-3.5 py-3 font-mono text-[11.5px] leading-5 text-[var(--inverse-foreground)] outline-none transition-colors placeholder:font-sans placeholder:text-[var(--inverse-muted)]/80 focus:border-[var(--logo-go)] focus:ring-2 focus:ring-[var(--logo-go)]/25"
           />
         </div>
 
-        <p className="mt-3 text-[11.5px] leading-5 text-muted-foreground">
+        <p className="mt-3 text-[11.5px] leading-5 text-[var(--inverse-muted)]">
           BeyondTS creates the prompt in your browser. It does not send your code anywhere.
         </p>
       </div>
 
       <div className="panel flex min-h-[420px] flex-col overflow-hidden">
-        <div className="flex items-center justify-between gap-3 border-b border-border bg-[var(--code-header)] px-4 py-3">
+        <div className="flex items-center justify-between gap-3 border-b border-[var(--inverse-border)] bg-[var(--inverse)] px-4 py-3 text-[var(--inverse-foreground)]">
           <div>
             <p className="text-[12.5px] font-semibold">Your prompt</p>
-            <p className="mt-0.5 text-[11.5px] text-muted-foreground">
+            <p className="mt-0.5 text-[11.5px] text-[var(--inverse-muted)]">
               Paste this into ChatGPT, Claude, or another AI tool
             </p>
           </div>
-          <CopyPromptButton prompt={prompt} variant="outline">
+          <CopyPromptButton
+            prompt={prompt}
+            variant="outline"
+            className="border-white/25 bg-white/10 text-[var(--inverse-foreground)] hover:border-white/40 hover:bg-white/20 hover:text-[var(--inverse-foreground)]"
+          >
             Copy prompt
           </CopyPromptButton>
         </div>

@@ -62,7 +62,7 @@ export function SetupRail({ steps }: { steps: SetupStepLink[] }) {
                 className={cn(
                   "press flex items-center gap-2.5 rounded-[var(--radius-row)] px-2.5 py-2 text-[13.5px]",
                   isActive
-                    ? "bg-[var(--brand-soft)] font-medium text-foreground"
+                    ? "bg-foreground font-medium text-background"
                     : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
                 )}
               >
@@ -70,7 +70,7 @@ export function SetupRail({ steps }: { steps: SetupStepLink[] }) {
                   className={cn(
                     "grid size-6 shrink-0 place-items-center rounded-full border font-mono text-[10.5px]",
                     isActive
-                      ? "border-[var(--brand-border)] bg-card text-[var(--brand)]"
+                      ? "border-transparent bg-background text-foreground"
                       : "border-border text-muted-foreground",
                   )}
                 >

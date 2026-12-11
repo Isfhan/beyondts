@@ -24,31 +24,38 @@ const referenceLinks = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative mt-24 band">
-      <span
-        className="language-line absolute inset-x-0 top-0 h-[2px]"
-        aria-hidden="true"
-      />
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr] md:gap-8">
+    <footer className="relative bg-[var(--inverse)] text-[var(--inverse-foreground)]">
+      <div className="language-line h-1" />
+
+      <div className="mx-auto max-w-7xl px-4 pb-8 pt-14 sm:px-6 lg:px-8 lg:pt-16">
+        <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div>
-            <Logo />
-            <p className="mt-4 max-w-xs text-[15px] leading-7 text-muted-foreground">
-              You know TypeScript. Now learn Go and Rust by seeing the same idea through three
-              languages, not three separate courses.
+            <Logo inverse />
+            <p className="display mt-10 text-[3.1rem] leading-[0.92] sm:text-[4.3rem]">
+              Learn by
+              <span className="block w-fit bg-[linear-gradient(90deg,var(--logo-ts),var(--logo-go),var(--logo-rust))] bg-clip-text text-transparent">
+                comparison.
+              </span>
             </p>
-            <p className="mt-5 text-[12.5px] text-muted-foreground/80">
+            <p className="mt-5 max-w-sm text-[14px] leading-6 text-[var(--inverse-muted)]">
+              You know TypeScript. Now learn Go and Rust by seeing the same idea
+              through three languages, not three separate courses.
+            </p>
+            <p className="mt-6 font-mono text-[10.5px] text-[var(--inverse-muted)]">
               Built for developers, not classrooms.
             </p>
           </div>
 
-          <FooterColumn title="Learn" links={learnLinks} />
-          <FooterColumn title="About" links={aboutLinks} />
-          <FooterColumn title="Reference" links={referenceLinks} external />
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+            <FooterColumn title="Learn" links={learnLinks} />
+            <FooterColumn title="About" links={aboutLinks} />
+            <FooterColumn title="Reference" links={referenceLinks} external />
+          </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-2 border-t border-[var(--inverse-border)] pt-6 font-mono text-[10.5px] text-[var(--inverse-muted)] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} BeyondTS. Learn by comparison.</p>
+          <p>34 lessons / 102 checked examples</p>
           <p>Progress is stored in this browser only.</p>
         </div>
       </div>
@@ -67,7 +74,7 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h2 className="text-[12.5px] font-semibold tracking-[-0.01em] text-foreground">
+      <h2 className="font-mono text-[10.5px] font-medium text-[var(--inverse-muted)]">
         {title}
       </h2>
       <ul className="mt-4 space-y-2.5">
@@ -78,7 +85,7 @@ function FooterColumn({
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-1 text-[14.5px] text-muted-foreground hover:text-foreground"
+                className="group inline-flex items-center gap-1 text-[14px] text-[var(--inverse-foreground)]/85 transition-colors hover:text-[var(--inverse-foreground)]"
               >
                 <span className="underline-slide">{link.label}</span>
                 <ArrowUpRight className="size-3 opacity-50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -88,7 +95,7 @@ function FooterColumn({
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="underline-slide text-[14.5px] text-muted-foreground hover:text-foreground"
+                className="underline-slide text-[14px] text-[var(--inverse-foreground)]/85 transition-colors hover:text-[var(--inverse-foreground)]"
               >
                 {link.label}
               </Link>

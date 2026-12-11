@@ -60,7 +60,7 @@ export function DashboardContent() {
         <p className="kicker">Learning dashboard</p>
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
+            <h1 className="display text-[2.9rem] sm:text-[3.7rem]">
               {completedAvailable.length > 0 ? "Welcome back." : "Your path starts here."}
             </h1>
             <p className="mt-3 max-w-xl text-[16px] leading-7 text-muted-foreground">
@@ -80,7 +80,11 @@ export function DashboardContent() {
       </div>
 
       <div className="mt-10 grid gap-4 lg:grid-cols-[1.12fr_0.88fr]">
-        <section className="panel p-6 sm:p-7">
+        <section className="panel relative overflow-hidden p-6 pt-7 sm:p-7 sm:pt-7">
+          <span
+            className="language-line absolute inset-x-0 top-0 h-[3px]"
+            aria-hidden="true"
+          />
           <div className="flex items-center justify-between gap-3">
             <p className="text-[12.5px] font-medium text-muted-foreground">
               Overall progress
@@ -136,6 +140,10 @@ export function DashboardContent() {
         </section>
 
         <section className="relative overflow-hidden rounded-[var(--radius-panel)] border border-[var(--inverse-border)] bg-[var(--inverse)] p-6 text-[var(--inverse-foreground)] sm:p-7">
+          <span
+            className="language-line absolute inset-x-0 top-0 h-[3px]"
+            aria-hidden="true"
+          />
           <div
             className="pointer-events-none absolute -right-14 -top-16 size-48 rounded-full border border-white/[0.06]"
             aria-hidden="true"
@@ -147,7 +155,7 @@ export function DashboardContent() {
 
           <div className="relative flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--inverse-muted)]">
-              <Sparkles className="size-3 text-[var(--logo-go)]" />
+              <Sparkles className="size-3 text-[var(--on-inverse-go)]" />
               {allComplete ? "Review" : completedAvailable.length > 0 ? "Up next" : "Start here"}
             </span>
             <div className="flex -space-x-1.5 opacity-90" aria-hidden="true">
@@ -164,7 +172,7 @@ export function DashboardContent() {
                 <span className="size-1 rounded-full bg-[var(--logo-go)]" aria-hidden="true" />
                 <span>{nextModule?.title}</span>
               </div>
-              <h2 className="mt-3 text-balance text-[27px] font-semibold leading-[1.12] tracking-[-0.035em]">
+              <h2 className="mt-3 text-balance font-display text-[27px] font-semibold leading-[1.08] tracking-[-0.035em]">
                 {nextLesson.title}
               </h2>
               <p className="mt-3 text-[14px] leading-6 text-[var(--inverse-muted)]">{nextLesson.description}</p>
@@ -206,7 +214,9 @@ export function DashboardContent() {
               <p className="text-[12.5px] font-medium text-muted-foreground">
                 Module progress
               </p>
-              <h2 className="mt-2 text-[23px] font-semibold tracking-[-0.03em]">Where you are</h2>
+              <h2 className="mt-2 font-display text-[26px] font-semibold tracking-[-0.03em]">
+                Where you are
+              </h2>
             </div>
             <Link
               href="/course"
@@ -218,21 +228,27 @@ export function DashboardContent() {
           </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            {modulesWithLessons.map((module) => {
+            {modulesWithLessons.map((module, index) => {
               const ready = module.lessons.filter((lesson) => lesson.available);
               const done = ready.filter((lesson) => isComplete(lesson.slug)).length;
               const modulePercent = ready.length ? (done / ready.length) * 100 : 0;
               const containsNext = ready.some((lesson) => lesson.number === nextLesson?.number);
+              const accent = ["var(--logo-ts)", "var(--logo-go)", "var(--logo-rust)"][index % 3];
 
               return (
                 <Link
                   key={module.id}
                   href={`/course#${module.id}`}
                   className={cn(
-                    "panel panel-lift group rounded-[var(--radius-card)] p-4",
+                    "panel panel-lift group relative overflow-hidden rounded-[var(--radius-card)] p-4 pt-5",
                     containsNext && "border-[var(--brand-border)]",
                   )}
                 >
+                  <span
+                    className="absolute inset-x-0 top-0 h-[3px]"
+                    style={{ backgroundColor: accent }}
+                    aria-hidden="true"
+                  />
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-[12px] font-medium text-muted-foreground">
                       Module {String(module.number).padStart(2, "0")}

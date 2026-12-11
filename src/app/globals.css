@@ -4,6 +4,7 @@
 
 @theme inline {
   --font-sans: var(--font-app-sans);
+  --font-display: var(--font-app-display);
   --font-mono: var(--font-app-mono);
 
   --color-background: var(--background);
@@ -27,65 +28,76 @@
 }
 
 :root {
-  /* Light: cool periwinkle paper, navy ink, and the three language colours.
-     The paper is deliberately blue, so the white cards read as cards. */
-  --background: #edf2f9;
-  --foreground: #0b1220;
-  --card: #ffffff;
-  --card-foreground: #0b1220;
-  --muted: #e5edf8;
-  --muted-strong: #d5e1f0;
-  --muted-foreground: #4f5d75;
-  --border: #d9e3f1;
-  --border-strong: #bfcee3;
-  --band: #e3ecf8;
-  --primary: #2a68b0;
-  --primary-foreground: #ffffff;
-  --brand: #2a68b0;
-  --brand-strong: #1d548f;
-  --brand-soft: #dfeafb;
-  --brand-border: #b3d0f3;
+  /* Light: warm gallery paper, hard ink, and three saturated language colours.
+     White cards sit on the paper; colour is used in blocks, not as a wash. */
+  --background: #f5f4ef;
+  --foreground: #101014;
+  --card: #fffdf8;
+  --card-foreground: #101014;
+  --muted: #eae8e0;
+  --muted-strong: #dcd9cf;
+  --muted-foreground: #55534c;
+  --border: #dfdcd3;
+  --border-strong: #c6c2b7;
+  --band: #ece9e1;
+  --primary: #101014;
+  --primary-foreground: #fffdf8;
+  --brand: #1f5fc4;
+  --brand-strong: #164a9c;
+  --brand-soft: #e7efff;
+  --brand-border: #c4d8ff;
   --success: #166534;
   --success-soft: #e6f5ea;
   --success-border: #bfe3cb;
   --warn: #b45309;
-  --ring: #2a68b0;
-  --ts: #2a68b0;
-  --ts-soft: #dfeafb;
-  --ts-border: #b3d0f3;
-  --go: #006f8e;
-  --go-soft: #dcf2f9;
-  --go-border: #a3dcee;
-  --rust: #b93a25;
-  --rust-soft: #fde8e1;
-  --rust-border: #f3bfae;
-  /* The official logo colours. For marks and bars, never for body text. */
+  --ring: #1f5fc4;
+  --ts: #1f5fc4;
+  --ts-soft: #e7efff;
+  --ts-border: #c4d8ff;
+  --go: #006c85;
+  --go-soft: #e0f6fb;
+  --go-border: #ade4ef;
+  --rust: #b03521;
+  --rust-soft: #fce9e3;
+  --rust-border: #f2c3b5;
+  /* The official logo colours. Solid blocks and marks only. */
   --logo-ts: #3178c6;
   --logo-go: #00add8;
   --logo-rust: #ce422b;
-  --code-bg: #f4f8fd;
-  --code-header: #ffffff;
-  --line-number: #9fabc0;
-  --dot: #cbd8e9;
-  --inverse: #0b1220;
-  --inverse-foreground: #f8fafd;
-  --inverse-muted: #a7b3c8;
-  --inverse-border: #24304a;
-  --shadow-color: 20 45 95;
+  --code-bg: #f4f2ec;
+  --code-header: #fffdf8;
+  --line-number: #a7a399;
+  --dot: #cfcbc0;
+  --inverse: #111114;
+  --inverse-foreground: #f7f5ee;
+  --inverse-muted: #aaa79e;
+  --inverse-border: #2d2d32;
+  /* Tints of the language colours that stay legible on the near-black inverse. */
+  --on-inverse-ts: #7db4f0;
+  --on-inverse-go: #3fd1f0;
+  --on-inverse-rust: #ff836f;
+  /* The final call to action is always a deep blue stage, in both themes. */
+  --stage: #16458f;
+  --stage-foreground: #ffffff;
+  --stage-muted: #c9d8ef;
+  --stage-border: #3f6db4;
+  --shadow-color: 24 26 34;
 
   /* Shape: a panel, a card and a chip are deliberately different. */
-  --radius-panel: 1.25rem;
-  --radius-card: 0.875rem;
-  --radius-row: 0.625rem;
+  --radius-panel: 1.5rem;
+  --radius-card: 1rem;
+  --radius-row: 0.7rem;
   --radius-chip: 999px;
 
-  /* Depth: two levels, so raised things read as raised. */
+  /* Depth: a crisp edge first, a soft shadow second. */
   --shadow-soft:
-    0 1px 2px rgb(var(--shadow-color) / 0.05),
-    0 10px 24px -16px rgb(var(--shadow-color) / 0.16);
+    0 1px 0 rgb(var(--shadow-color) / 0.05),
+    0 1px 2px rgb(var(--shadow-color) / 0.04),
+    0 18px 36px -28px rgb(var(--shadow-color) / 0.22);
   --shadow-lift:
-    0 2px 6px rgb(var(--shadow-color) / 0.07),
-    0 24px 48px -24px rgb(var(--shadow-color) / 0.26);
+    0 1px 0 rgb(var(--shadow-color) / 0.06),
+    0 2px 4px rgb(var(--shadow-color) / 0.05),
+    0 30px 60px -30px rgb(var(--shadow-color) / 0.28);
 
   /* Motion: one easing family, three speeds. */
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -96,34 +108,34 @@
 }
 
 .dark {
-  --background: #0a0a0b;
-  --foreground: #fafafa;
-  --card: #131316;
-  --card-foreground: #fafafa;
-  --muted: #1b1b1f;
-  --muted-strong: #27272c;
-  --muted-foreground: #a1a1aa;
-  --border: #27272c;
-  --border-strong: #3b3b43;
-  --band: #0f1013;
-  --primary: #fafafa;
-  --primary-foreground: #0a0a0a;
-  --brand: #5b9ef0;
-  --brand-strong: #8dbcff;
-  --brand-soft: #10233a;
-  --brand-border: #1d3f66;
+  --background: #0c0c0d;
+  --foreground: #f5f3ed;
+  --card: #151516;
+  --card-foreground: #f5f3ed;
+  --muted: #1e1e20;
+  --muted-strong: #2b2b2e;
+  --muted-foreground: #a9a69e;
+  --border: #29292c;
+  --border-strong: #414146;
+  --band: #111113;
+  --primary: #f5f3ed;
+  --primary-foreground: #0c0c0d;
+  --brand: #6ea8ff;
+  --brand-strong: #a8c8ff;
+  --brand-soft: #11243f;
+  --brand-border: #23426b;
   --success: #4ade80;
   --success-soft: #0f2a1a;
   --success-border: #1f5135;
   --warn: #fbbf24;
-  --ring: #5b9ef0;
-  --ts: #5b9ef0;
-  --ts-soft: #10233a;
-  --ts-border: #1d3f66;
-  --go: #2cc9ee;
+  --ring: #6ea8ff;
+  --ts: #6ea8ff;
+  --ts-soft: #11243f;
+  --ts-border: #23426b;
+  --go: #36d0ee;
   --go-soft: #0b2530;
   --go-border: #16495b;
-  --rust: #f07c5f;
+  --rust: #ff7a5c;
   --rust-soft: #2c1712;
   --rust-border: #5a2a1f;
   --logo-ts: #3178c6;
@@ -137,6 +149,10 @@
   --inverse-foreground: #fafafa;
   --inverse-muted: #a1a1aa;
   --inverse-border: #2c2c33;
+  --stage: #184a97;
+  --stage-foreground: #ffffff;
+  --stage-muted: #c9d8ef;
+  --stage-border: #2f5ea8;
   --shadow-color: 0 0 0;
 }
 
@@ -172,7 +188,12 @@
 
   h1,
   h2,
-  h3,
+  h3 {
+    font-family: var(--font-app-display), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
   h4 {
     letter-spacing: -0.025em;
     text-wrap: balance;
@@ -186,6 +207,18 @@
 @layer utilities {
   .font-mono {
     font-family: var(--font-app-mono), ui-monospace, SFMono-Regular, monospace;
+  }
+
+  .font-display {
+    font-family: var(--font-app-display), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .display {
+    font-family: var(--font-app-display), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 0.94;
+    text-wrap: balance;
   }
 
   .text-balance {
@@ -214,30 +247,37 @@
   }
 
   .panel-lift:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
     box-shadow: var(--shadow-lift);
     border-color: var(--border-strong);
   }
 
-  /* A section label in plain sentence case, led by the three language colours. */
+  /* The hero panel is a print-like object: hard edge, hard blue shadow. */
+  .panel-hero {
+    border: 1.5px solid var(--foreground);
+    box-shadow: 10px 10px 0 var(--logo-ts);
+  }
+
+  /* A section label, led by a small three-colour square. */
   .kicker {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: 0.005em;
-    color: var(--brand);
+    gap: 0.55rem;
+    font-family: var(--font-app-mono), ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.015em;
+    color: var(--muted-foreground);
   }
 
   .kicker:first-child::before {
     content: "";
     flex: none;
-    width: 1.125rem;
-    height: 3px;
-    border-radius: 999px;
-    background: linear-gradient(
-      90deg,
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 2px;
+    background: conic-gradient(
+      from 0deg,
       var(--logo-ts) 0 33.4%,
       var(--logo-go) 33.4% 66.7%,
       var(--logo-rust) 66.7% 100%
@@ -323,41 +363,96 @@
     mask-image: linear-gradient(to bottom, black 0%, rgba(0, 0, 0, 0.35) 65%, transparent 100%);
   }
 
-  /* A pale wash of the three language colours behind a page opener. */
+  /* Page openers get a hard grid, a blue corner and a three-colour base line. */
   .hero-wash {
-    background-color: var(--band);
+    position: relative;
+    isolation: isolate;
+    background-color: var(--background);
     background-image:
       radial-gradient(
-        52% 82% at 6% -4%,
-        color-mix(in oklab, var(--logo-ts) 18%, transparent),
-        transparent 68%
+        38% 80% at 104% -10%,
+        color-mix(in oklab, var(--logo-ts) 16%, transparent),
+        transparent 70%
       ),
       radial-gradient(
-        46% 74% at 96% 0%,
-        color-mix(in oklab, var(--logo-go) 14%, transparent),
-        transparent 68%
+        30% 60% at -6% 112%,
+        color-mix(in oklab, var(--logo-rust) 9%, transparent),
+        transparent 70%
       ),
-      radial-gradient(
-        38% 62% at 50% 112%,
-        color-mix(in oklab, var(--logo-rust) 10%, transparent),
-        transparent 72%
+      linear-gradient(
+        to right,
+        color-mix(in oklab, var(--foreground) 4%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--foreground) 4%, transparent) 1px,
+        transparent 1px
       );
+    background-size:
+      auto,
+      auto,
+      72px 72px,
+      72px 72px;
   }
 
-  /* A quieter tint for full-width bands inside a page. */
-  .band {
-    background-color: var(--band);
+  .hero-wash::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 1;
+    height: 5px;
+    background-image: linear-gradient(
+      90deg,
+      var(--logo-ts) 0 33.33%,
+      var(--logo-go) 33.33% 66.66%,
+      var(--logo-rust) 66.66% 100%
+    );
+  }
+
+  /* The home hero grid, fading towards the fold. */
+  .hero-grid {
     background-image:
       linear-gradient(
-        180deg,
-        color-mix(in oklab, var(--logo-ts) 7%, transparent),
-        transparent 60%
+        to right,
+        color-mix(in oklab, var(--foreground) 5%, transparent) 1px,
+        transparent 1px
       ),
-      radial-gradient(
-        60% 120% at 100% 0%,
-        color-mix(in oklab, var(--logo-go) 7%, transparent),
-        transparent 70%
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--foreground) 5%, transparent) 1px,
+        transparent 1px
       );
+    background-size: 64px 64px;
+    mask-image: linear-gradient(to bottom, black 0%, rgba(0, 0, 0, 0.4) 70%, transparent 100%);
+  }
+
+  /* Full-width bands are paper, not a colour wash. */
+  .band {
+    background-color: var(--band);
+  }
+
+  /* A seamless ticker. The track holds two identical groups. */
+  .ticker {
+    overflow: hidden;
+  }
+
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker 42s linear infinite;
+    will-change: transform;
+  }
+
+  .ticker:hover .ticker-track {
+    animation-play-state: paused;
+  }
+
+  /* Oversized outlined figures for section corners. */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--border-strong);
   }
 
   /* The three languages, named once in a hairline. */
@@ -368,13 +463,6 @@
       var(--logo-go) 33.33% 66.66%,
       var(--logo-rust) 66.66% 100%
     );
-  }
-
-  /* The hero panel sits above the wash on a soft blue shadow. */
-  .panel-hero {
-    box-shadow:
-      0 1px 2px rgb(var(--shadow-color) / 0.07),
-      0 36px 80px -42px color-mix(in oklab, var(--logo-ts) 55%, transparent);
   }
 
   .editorial-rule {
@@ -496,6 +584,15 @@
   }
   to {
     transform: translate3d(3%, 2%, 0) scale(1.08);
+  }
+}
+
+@keyframes ticker {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 

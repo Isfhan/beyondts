@@ -11,10 +11,12 @@ const sizes = {
 export function LanguageMark({
   language,
   size = "md",
+  tone = "soft",
   className,
 }: {
   language: LanguageKey;
   size?: keyof typeof sizes;
+  tone?: "soft" | "onColor";
   className?: string;
 }) {
   const meta = languageMeta[language];
@@ -25,11 +27,19 @@ export function LanguageMark({
         sizes[size],
         className,
       )}
-      style={{
-        color: `var(${meta.cssVar})`,
-        backgroundColor: `var(${meta.softVar})`,
-        borderColor: `var(${meta.cssVar}-border)`,
-      }}
+      style={
+        tone === "onColor"
+          ? {
+              color: "#101014",
+              backgroundColor: "rgb(255 255 255 / 0.92)",
+              borderColor: "transparent",
+            }
+          : {
+              color: `var(${meta.cssVar})`,
+              backgroundColor: `var(${meta.softVar})`,
+              borderColor: `var(${meta.cssVar}-border)`,
+            }
+      }
       aria-hidden="true"
     >
       {meta.mark}

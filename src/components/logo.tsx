@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({
+  className,
+  inverse = false,
+}: {
+  className?: string;
+  inverse?: boolean;
+}) {
   return (
     <Link
       href="/"
@@ -11,8 +17,15 @@ export function Logo({ className }: { className?: string }) {
       )}
       aria-label="BeyondTS home"
     >
-      <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-[var(--inverse)] text-[var(--inverse-foreground)] shadow-sm ring-1 ring-white/10 transition-transform duration-300 group-hover:-rotate-2">
-        <svg viewBox="0 0 32 32" className="size-[22px]" aria-hidden="true" fill="none">
+      <span
+        className={cn(
+          "grid size-9 shrink-0 place-items-center rounded-[10px] shadow-sm ring-1 transition-transform duration-300 group-hover:-rotate-3",
+          inverse
+            ? "bg-[var(--inverse-foreground)] text-[var(--inverse)] ring-white/20"
+            : "bg-[var(--inverse)] text-[var(--inverse-foreground)] ring-black/10",
+        )}
+      >
+        <svg viewBox="0 0 32 32" className="size-[23px]" aria-hidden="true" fill="none">
           <defs>
             <linearGradient
               id="logo-languages"
@@ -43,8 +56,8 @@ export function Logo({ className }: { className?: string }) {
           />
         </svg>
       </span>
-      <span className="text-[16px] font-semibold tracking-[-0.02em]">
-        Beyond<span className="text-[var(--brand)]">TS</span>
+      <span className="font-display text-[19px] font-semibold tracking-[-0.04em]">
+        Beyond<span className={inverse ? "text-[var(--on-inverse-ts)]" : "text-[var(--brand)]"}>TS</span>
       </span>
     </Link>
   );

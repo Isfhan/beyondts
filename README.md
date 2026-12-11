@@ -17,7 +17,7 @@ One concept. Three working programs. A reason for every line.
 
 <br />
 
-<img src="docs/screenshots/home.png" alt="BeyondTS home page on a cool paper background. You know TypeScript. Now learn Go and Rust." width="100%" />
+<img src="docs/screenshots/home.png" alt="BeyondTS home page on a warm paper background. You know TypeScript. Now learn Go and Rust." width="100%" />
 
 </div>
 

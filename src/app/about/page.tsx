@@ -71,8 +71,9 @@ export default function AboutPage() {
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
             <div className="reveal">
               <Eyebrow>About BeyondTS</Eyebrow>
-              <h1 className="mt-3 text-balance text-4xl font-semibold leading-[1.04] tracking-[-0.045em] sm:text-5xl lg:text-[3.6rem]">
-                BeyondTS: one course, three languages.
+              <h1 className="display mt-4 text-[2.9rem] sm:text-[3.7rem] lg:text-[3.9rem]">
+                BeyondTS: one course,{" "}
+                <span className="text-[var(--brand)]">three languages</span>.
               </h1>
               <p className="mt-5 max-w-xl text-pretty text-[17px] leading-7 text-muted-foreground">
                 BeyondTS is for developers who know types, functions and async work. It does not
@@ -110,7 +111,7 @@ export default function AboutPage() {
         <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
           <div>
             <Eyebrow>Why these two?</Eyebrow>
-            <h2 className="mt-3 max-w-sm text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.08]">
+            <h2 className="display mt-4 max-w-sm text-[2.4rem] sm:text-[2.9rem]">
               Two languages. Two different strengths.
             </h2>
             <p className="mt-4 max-w-md text-[16px] leading-7 text-muted-foreground">
@@ -152,7 +153,7 @@ export default function AboutPage() {
           <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
             <div>
               <Eyebrow>How we teach</Eyebrow>
-              <h2 className="mt-3 max-w-sm text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.08]">
+              <h2 className="display mt-4 max-w-sm text-[2.4rem] sm:text-[2.9rem]">
                 Learn the reasons, not just the syntax.
               </h2>
               <p className="mt-4 max-w-md text-[16px] leading-7 text-muted-foreground">
@@ -166,25 +167,40 @@ export default function AboutPage() {
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
-              {method.map((item) => (
-                <div
-                  key={item.number}
-                  className="panel rounded-[var(--radius-card)] p-5"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-[var(--brand)]">
-                      {item.number}
-                    </span>
-                    <span className="size-1.5 rounded-full bg-border-strong" aria-hidden="true" />
+              {method.map((item, index) => {
+                const accent = ["var(--logo-ts)", "var(--logo-go)", "var(--logo-rust)", "var(--logo-ts)"][index];
+                return (
+                  <div
+                    key={item.number}
+                    className="panel relative overflow-hidden rounded-[var(--radius-card)] p-5 pt-6"
+                  >
+                    <span
+                      className="absolute inset-x-0 top-0 h-[3px]"
+                      style={{ backgroundColor: accent }}
+                      aria-hidden="true"
+                    />
+                    <div className="flex items-center justify-between">
+                      <span
+                        className="font-display text-[1.5rem] font-semibold leading-none tracking-[-0.04em]"
+                        style={{ color: accent }}
+                      >
+                        {item.number}
+                      </span>
+                      <span
+                        className="size-1.5 rounded-full"
+                        style={{ backgroundColor: accent }}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <h3 className="mt-4 text-[16px] font-semibold tracking-[-0.015em]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-[13.5px] leading-6 text-muted-foreground">
+                      {item.description}
+                    </p>
                   </div>
-                  <h3 className="mt-5 text-[16px] font-semibold tracking-[-0.015em]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-[13.5px] leading-6 text-muted-foreground">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
@@ -194,7 +210,7 @@ export default function AboutPage() {
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-16">
           <div>
             <Eyebrow>Code checks</Eyebrow>
-            <h2 className="mt-3 max-w-xl text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.08]">
+            <h2 className="display mt-4 max-w-xl text-[2.4rem] sm:text-[2.9rem]">
               We verify every example.
             </h2>
             <p className="mt-4 max-w-xl text-[16px] leading-7 text-muted-foreground">
@@ -241,26 +257,26 @@ export default function AboutPage() {
             <div className="bg-[var(--inverse)] p-5 font-mono text-[12.5px] leading-6 text-[var(--inverse-foreground)]/85">
               <p className="text-[var(--inverse-muted)]">$ bun run validate:examples</p>
               <p className="mt-3">
-                <span className="text-[var(--logo-go)]">✓</span> Curriculum and lesson files consistent
+                <span className="text-[var(--on-inverse-go)]">✓</span> Curriculum and lesson files consistent
               </p>
               <p>
-                <span className="text-[var(--logo-go)]">✓</span> TypeScript: type-checked + executed
+                <span className="text-[var(--on-inverse-go)]">✓</span> TypeScript: type-checked + executed
               </p>
               <p>
-                <span className="text-[var(--logo-go)]">✓</span> Go: compiled + executed
+                <span className="text-[var(--on-inverse-go)]">✓</span> Go: compiled + executed
               </p>
               <p>
-                <span className="text-[var(--logo-go)]">✓</span> Rust: compiled + executed
+                <span className="text-[var(--on-inverse-go)]">✓</span> Rust: compiled + executed
               </p>
               <p>
-                <span className="text-[var(--logo-go)]">✓</span> Outputs match expected stdout
+                <span className="text-[var(--on-inverse-go)]">✓</span> Outputs match expected stdout
               </p>
               <div className="mt-4 border-t border-[var(--inverse-border)] pt-3 text-[var(--inverse-muted)]">
                 <p>
                   {courseStats.availableLessons} lessons · {courseStats.availableLessons * 3}{" "}
                   examples · 3 languages
                 </p>
-                <p className="mt-1 text-[var(--logo-go)]">
+                <p className="mt-1 text-[var(--on-inverse-go)]">
                   ✓ all examples passed
                 </p>
               </div>
@@ -278,7 +294,7 @@ export default function AboutPage() {
           <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
             <div>
               <Eyebrow>Course limits</Eyebrow>
-              <h2 className="mt-3 max-w-sm text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-[2.5rem] sm:leading-[1.08]">
+              <h2 className="display mt-4 max-w-sm text-[2.4rem] sm:text-[2.9rem]">
                 A clear focus and clear limits.
               </h2>
               <p className="mt-4 max-w-md text-[16px] leading-7 text-muted-foreground">
@@ -315,7 +331,7 @@ export default function AboutPage() {
       <Reveal as="section" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-3xl text-center">
           <Eyebrow className="text-center">Start learning</Eyebrow>
-          <h2 className="mt-3 text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
+          <h2 className="display mt-4 text-[2.3rem] sm:text-[2.9rem]">
             The first lesson is about eight minutes.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-[16px] leading-7 text-muted-foreground">
@@ -354,56 +370,56 @@ function Eyebrow({ children, className }: { children: ReactNode; className?: str
 
 function BridgeDiagram() {
   return (
-    <div className="panel overflow-hidden">
-      <div className="flex items-center justify-between border-b border-border bg-[var(--code-header)] px-4 py-3">
-        <span className="text-[12.5px] font-medium text-muted-foreground">
-          How the comparisons work
+    <div className="relative overflow-hidden rounded-[var(--radius-panel)] border-[1.5px] border-foreground bg-card shadow-[8px_8px_0_var(--logo-rust)]">
+      <div className="flex items-center justify-between gap-3 bg-[var(--inverse)] px-4 py-3 text-[var(--inverse-foreground)]">
+        <span className="font-mono text-[10.5px] uppercase tracking-[0.14em]">
+          How comparisons work
         </span>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground">
-          <span className="size-1 rounded-full bg-[var(--brand)]" />
+        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[var(--inverse-muted)]">
+          <span className="size-1.5 rounded-full bg-[var(--logo-go)]" aria-hidden="true" />
           one concept
         </span>
       </div>
 
-      <div className="p-5 sm:p-6">
-        <div className="rounded-[var(--radius-row)] border border-[var(--ts-border)] bg-[var(--ts-soft)]/55 p-4">
+      <div className="p-4 sm:p-5">
+        <div className="rounded-[var(--radius-row)] bg-[var(--logo-ts)] p-4 text-white">
           <div className="flex items-center gap-2.5">
-            <LanguageMark language="typescript" />
+            <LanguageMark language="typescript" tone="onColor" />
             <div>
               <p className="text-[14px] font-semibold">TypeScript</p>
-              <p className="text-[11.5px] text-muted-foreground">The language you know</p>
+              <p className="text-[11.5px]">The language you know</p>
             </div>
-            <span className="ml-auto font-mono text-[10px] text-[var(--ts)]">familiar</span>
+            <span className="ml-auto font-mono text-[10px]">familiar</span>
           </div>
-          <p className="mt-3 overflow-x-auto whitespace-nowrap rounded-md bg-card/70 px-3 py-2 font-mono text-[12px] text-muted-foreground">
-            <span className="text-[var(--ts)]">type</span> User = {`{ ... }`}
+          <p className="mt-3 overflow-x-auto whitespace-nowrap rounded-md bg-black/20 px-3 py-2 font-mono text-[12px] text-white">
+            <span className="font-semibold">type</span> User = {`{ ... }`}
           </p>
         </div>
 
         <div className="relative h-8" aria-hidden="true">
-          <span className="absolute left-1/2 top-0 h-full w-px bg-border-strong" />
-          <span className="absolute left-1/4 right-1/4 top-1/2 h-px bg-border-strong" />
+          <span className="absolute left-1/2 top-0 h-full w-px bg-foreground/30" />
+          <span className="absolute left-1/4 right-1/4 top-1/2 h-px bg-foreground/30" />
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-[var(--radius-row)] border border-[var(--go-border)] bg-[var(--go-soft)]/45 p-4">
+          <div className="rounded-[var(--radius-row)] bg-[var(--logo-go)] p-4 text-[#042a33]">
             <div className="flex items-center gap-2">
-              <LanguageMark language="go" size="sm" />
+              <LanguageMark language="go" size="sm" tone="onColor" />
               <p className="text-[13px] font-semibold">Go</p>
-              <span className="ml-auto font-mono text-[9.5px] text-[var(--go)]">explicit</span>
+              <span className="ml-auto font-mono text-[9.5px]">explicit</span>
             </div>
-            <p className="mt-3 overflow-x-auto whitespace-nowrap rounded-md bg-card/70 px-2.5 py-2 font-mono text-[11.5px] text-muted-foreground">
-              <span className="text-[var(--go)]">struct</span> User
+            <p className="mt-3 overflow-x-auto whitespace-nowrap rounded-md bg-white/30 px-2.5 py-2 font-mono text-[11.5px] text-[#042a33]">
+              <span className="font-semibold">struct</span> User
             </p>
           </div>
-          <div className="rounded-[var(--radius-row)] border border-[var(--rust-border)] bg-[var(--rust-soft)]/45 p-4">
+          <div className="rounded-[var(--radius-row)] bg-[var(--logo-rust)] p-4 text-white">
             <div className="flex items-center gap-2">
-              <LanguageMark language="rust" size="sm" />
+              <LanguageMark language="rust" size="sm" tone="onColor" />
               <p className="text-[13px] font-semibold">Rust</p>
-              <span className="ml-auto font-mono text-[9.5px] text-[var(--rust)]">precise</span>
+              <span className="ml-auto font-mono text-[9.5px]">precise</span>
             </div>
-            <p className="mt-3 overflow-x-auto whitespace-nowrap rounded-md bg-card/70 px-2.5 py-2 font-mono text-[11.5px] text-muted-foreground">
-              <span className="text-[var(--rust)]">struct</span> User
+            <p className="mt-3 overflow-x-auto whitespace-nowrap rounded-md bg-black/20 px-2.5 py-2 font-mono text-[11.5px] text-white">
+              <span className="font-semibold">struct</span> User
             </p>
           </div>
         </div>
@@ -411,8 +427,8 @@ function BridgeDiagram() {
         <div className="mt-5 flex items-center gap-2 border-t border-border pt-4 text-[12px] text-muted-foreground">
           <LanguageMark language="typescript" size="sm" />
           <ArrowRight className="size-3 text-muted-foreground" />
-          <LanguageMark language="go" size="sm"  />
-          <LanguageMark language="rust" size="sm"  />
+          <LanguageMark language="go" size="sm" />
+          <LanguageMark language="rust" size="sm" />
           <span className="ml-1">Same idea. Different code in each language.</span>
         </div>
       </div>
@@ -432,7 +448,12 @@ function LanguageReason({
   points: string[];
 }) {
   return (
-    <div className="panel rounded-[var(--radius-card)] p-5">
+    <div className="panel relative overflow-hidden rounded-[var(--radius-card)] p-5 pt-6">
+      <span
+        className="absolute inset-x-0 top-0 h-[3px]"
+        style={{ backgroundColor: `var(--logo-${language})` }}
+        aria-hidden="true"
+      />
       <div className="flex items-center gap-2.5">
         <LanguageMark language={language} />
         <span className="text-[12px] text-muted-foreground">
@@ -472,13 +493,15 @@ function ScopeCard({
     <div
       className={cn(
         "panel rounded-[var(--radius-card)] p-5",
-        positive ? "border-[var(--brand-border)] bg-[var(--brand-soft)]/30" : "border-border bg-card",
+        positive
+          ? "border-transparent bg-[var(--stage)] text-white shadow-[5px_5px_0_var(--logo-go)]"
+          : "border-border bg-card",
       )}
     >
       <div
         className={cn(
           "flex items-center gap-2 text-[13.5px] font-semibold",
-          positive ? "text-[var(--brand-strong)]" : "text-foreground",
+          positive ? "text-white" : "text-foreground",
         )}
       >
         {icon}
@@ -486,11 +509,17 @@ function ScopeCard({
       </div>
       <ul className="mt-4 space-y-3">
         {items.map((item) => (
-          <li key={item} className="flex items-start gap-2 text-[13px] leading-5 text-muted-foreground">
+          <li
+            key={item}
+            className={cn(
+              "flex items-start gap-2 text-[13px] leading-5",
+              positive ? "text-white/85" : "text-muted-foreground",
+            )}
+          >
             <span
               className={cn(
                 "mt-2 size-1 shrink-0 rounded-full",
-                positive ? "bg-[var(--brand)]" : "bg-border-strong",
+                positive ? "bg-white/80" : "bg-border-strong",
               )}
               aria-hidden="true"
             />

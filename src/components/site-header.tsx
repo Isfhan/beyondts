@@ -73,14 +73,14 @@ export function SiteHeader() {
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors",
                   active
-                    ? "bg-[var(--brand-soft)] text-[var(--brand-strong)]"
-                    : "text-muted-foreground hover:bg-[var(--brand-soft)]/60 hover:text-foreground",
+                    ? "bg-foreground text-background"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
                 <Icon
                   className={cn(
                     "size-3.5 shrink-0",
-                    active ? "text-[var(--brand)]" : "opacity-70",
+                    active ? "text-background" : "opacity-70",
                   )}
                 />
                 {item.label}
@@ -128,15 +128,15 @@ export function SiteHeader() {
                   className={cn(
                     "flex items-center justify-between rounded-xl px-3 py-3 text-[16px] font-medium transition-colors",
                     active
-                      ? "bg-[var(--brand-soft)] text-[var(--brand-strong)]"
-                      : "text-muted-foreground hover:bg-[var(--brand-soft)]/60 hover:text-foreground",
+                      ? "bg-foreground text-background"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground",
                   )}
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <Icon
                       className={cn(
                         "size-4 shrink-0",
-                        active ? "text-[var(--brand)]" : "opacity-70",
+                        active ? "text-background" : "opacity-70",
                       )}
                     />
                     {item.label}

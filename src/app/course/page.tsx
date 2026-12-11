@@ -21,8 +21,8 @@ export default function CoursePage() {
           <div className="grid gap-10 lg:grid-cols-[1fr_360px] lg:items-start lg:gap-16">
             <div className="reveal">
               <p className="kicker">Curriculum</p>
-              <h1 className="mt-4 max-w-2xl text-balance text-4xl font-semibold tracking-[-0.045em] sm:text-5xl sm:leading-[1.03]">
-                Learn one module at a time.
+              <h1 className="display mt-4 max-w-2xl text-[2.9rem] sm:text-[3.8rem] lg:text-[4.1rem]">
+                Learn <span className="text-[var(--brand)]">one module</span> at a time.
               </h1>
               <p className="mt-4 max-w-2xl text-pretty text-[16.5px] leading-7 text-muted-foreground">
                 {availableLessons.length === courseStats.totalLessons

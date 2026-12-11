@@ -27,55 +27,93 @@ export function CourseProgressSummary() {
     availableLessons.find((lesson) => !completed.includes(lesson.slug)) ?? availableLessons[0];
 
   return (
-    <div className="panel rounded-[var(--radius-panel)] p-5 sm:p-6">
-      <div className="flex items-center gap-5">
-        <ProgressRing value={hydrated ? percent : 0} size={90} strokeWidth={6}>
-          <div className="text-center">
-            <span className="block text-[21px] font-semibold leading-none tracking-[-0.03em]">
-              {hydrated ? Math.round(percent) : "–"}
-              <span className="text-[12px] font-medium text-muted-foreground">%</span>
-            </span>
-          </div>
-        </ProgressRing>
-        <div className="min-w-0">
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted-foreground">
+    <div className="relative overflow-hidden rounded-[var(--radius-panel)] bg-[var(--inverse)] text-[var(--inverse-foreground)] shadow-[7px_7px_0_var(--logo-go)]">
+      <div className="language-line h-1" />
+      <div className="p-5 sm:p-6">
+        <div className="flex items-center justify-between gap-3">
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[var(--inverse-muted)]">
             Your progress
           </p>
-          <p className="mt-1.5 text-[18px] font-semibold tracking-[-0.02em]">
-            {hydrated ? completedAvailable.length : "–"} of {availableLessons.length} lessons
-          </p>
-          <p className="mt-1 text-[13px] leading-5 text-muted-foreground">
-            {hydrated && completedAvailable.length > 0
-              ? "Keep going."
-              : "Start with lesson 01."}
-          </p>
+          <span className="font-mono text-[10px] text-[var(--inverse-muted)]">
+            Saved on this device
+          </span>
         </div>
-      </div>
 
-      <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
-        <div className="min-w-0">
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-            {completedAvailable.length === availableLessons.length ? "Review" : "Up next"}
-          </p>
-          <p className="mt-0.5 truncate text-[13.5px] font-medium">
-            {nextLesson ? `${String(nextLesson.number).padStart(2, "0")} · ${nextLesson.title}` : "Curriculum"}
-          </p>
-        </div>
-        {nextLesson ? (
-          <Link
-            href={`/lessons/${nextLesson.slug}`}
-            className={buttonVariants({ size: "default", className: "shrink-0" })}
+        <div className="mt-5 flex items-center gap-5">
+          <ProgressRing
+            value={hydrated ? percent : 0}
+            size={94}
+            strokeWidth={7}
+            trackColor="rgb(255 255 255 / 0.16)"
+            barColor="var(--logo-go)"
           >
-            Continue
-            <ArrowRight className="size-3.5" />
-          </Link>
-        ) : null}
+            <div className="text-center">
+              <span className="block text-[23px] font-semibold leading-none tracking-[-0.04em]">
+                {hydrated ? Math.round(percent) : "–"}
+                <span className="text-[12px] font-medium text-[var(--inverse-muted)]">%</span>
+              </span>
+            </div>
+          </ProgressRing>
+          <div className="min-w-0">
+            <p className="text-[19px] font-semibold leading-tight tracking-[-0.025em]">
+              {hydrated ? completedAvailable.length : "–"} of {availableLessons.length} lessons
+            </p>
+            <p className="mt-1.5 text-[13px] leading-5 text-[var(--inverse-muted)]">
+              {hydrated && completedAvailable.length > 0
+                ? "Keep going. The next comparison is waiting."
+                : "Start with lesson 01. It takes about eight minutes."}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-5 flex items-center justify-between gap-3 border-t border-[var(--inverse-border)] pt-4">
+          <div className="min-w-0">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--inverse-muted)]">
+              {completedAvailable.length === availableLessons.length ? "Review" : "Up next"}
+            </p>
+            <p className="mt-0.5 truncate text-[13.5px] font-medium">
+              {nextLesson
+                ? `${String(nextLesson.number).padStart(2, "0")} · ${nextLesson.title}`
+                : "Curriculum"}
+            </p>
+          </div>
+          {nextLesson ? (
+            <Link
+              href={`/lessons/${nextLesson.slug}`}
+              className="press inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[var(--inverse-foreground)] px-4 text-[12.5px] font-semibold text-[var(--inverse)]"
+            >
+              Continue
+              <ArrowRight className="size-3.5" />
+            </Link>
+          ) : null}
+        </div>
       </div>
     </div>
   );
 }
 
 type Filter = "all" | "available";
+
+const moduleAccents = [
+  {
+    solid: "var(--logo-ts)",
+    ink: "#ffffff",
+    bar: "bg-[var(--logo-ts)]",
+    rowHover: "transition-colors hover:bg-[var(--ts-soft)]/55",
+  },
+  {
+    solid: "var(--logo-go)",
+    ink: "#042a33",
+    bar: "bg-[var(--logo-go)]",
+    rowHover: "transition-colors hover:bg-[var(--go-soft)]/55",
+  },
+  {
+    solid: "var(--logo-rust)",
+    ink: "#ffffff",
+    bar: "bg-[var(--logo-rust)]",
+    rowHover: "transition-colors hover:bg-[var(--rust-soft)]/55",
+  },
+] as const;
 
 export function CourseCurriculum() {
   const [filter, setFilter] = useState<Filter>("available");
@@ -127,12 +165,17 @@ export function CourseCurriculum() {
           const ready = module.lessons.filter((lesson) => lesson.available);
           const completedReady = ready.filter((lesson) => completed.includes(lesson.slug)).length;
           const modulePercent = ready.length ? (completedReady / ready.length) * 100 : 0;
+          const accent = moduleAccents[(module.number - 1) % moduleAccents.length];
 
           return (
             <Reveal as="section" key={module.id} id={module.id} className="scroll-mt-24">
               <div className="grid gap-5 sm:grid-cols-[1fr_auto] sm:items-end">
                 <div className="flex gap-4">
-                  <span className="mt-1 grid size-7 shrink-0 place-items-center rounded-full bg-[var(--brand-soft)] font-mono text-[11px] font-medium text-[var(--brand)]">
+                  <span
+                    className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-[7px] font-display text-[13px] font-semibold tracking-[-0.02em]"
+                    style={{ backgroundColor: accent.solid, color: accent.ink }}
+                    aria-hidden="true"
+                  >
                     {String(module.number).padStart(2, "0")}
                   </span>
                   <div className="min-w-0">
@@ -142,7 +185,12 @@ export function CourseCurriculum() {
                     </p>
                     {ready.length > 0 ? (
                       <div className="mt-4 flex max-w-sm items-center gap-3 sm:hidden">
-                        <ProgressBar value={modulePercent} className="h-1" label={`${module.title} progress`} />
+                        <ProgressBar
+                          value={modulePercent}
+                          className="h-1"
+                          barClassName={accent.bar}
+                          label={`${module.title} progress`}
+                        />
                         <span className="whitespace-nowrap font-mono text-[10.5px] text-muted-foreground">
                           {hydrated ? completedReady : "–"}/{ready.length}
                         </span>
@@ -154,7 +202,12 @@ export function CourseCurriculum() {
                 <div className="flex items-center gap-3 pl-8 sm:pl-0">
                   {ready.length > 0 ? (
                     <div className="hidden items-center gap-2.5 sm:flex">
-                      <ProgressBar value={modulePercent} className="h-1 w-20" label={`${module.title} progress`} />
+                      <ProgressBar
+                        value={modulePercent}
+                        className="h-1 w-20"
+                        barClassName={accent.bar}
+                        label={`${module.title} progress`}
+                      />
                       <span className="whitespace-nowrap font-mono text-[10.5px] text-muted-foreground">
                         {hydrated ? completedReady : "–"}/{ready.length} complete
                       </span>
@@ -168,7 +221,12 @@ export function CourseCurriculum() {
                 </div>
               </div>
 
-              <div className="panel mt-5 overflow-hidden rounded-[var(--radius-panel)]">
+              <div className="panel relative mt-5 overflow-hidden rounded-[var(--radius-panel)]">
+                <span
+                  className="absolute inset-x-0 top-0 z-[1] h-[3px]"
+                  style={{ backgroundColor: accent.solid }}
+                  aria-hidden="true"
+                />
                 {module.visibleLessons.map((lesson, index) => {
                   const complete = hydrated && isComplete(lesson.slug);
                   const isLast = index === module.visibleLessons.length - 1;
@@ -178,9 +236,7 @@ export function CourseCurriculum() {
                       className={cn(
                         "group grid gap-3 px-4 py-4 sm:grid-cols-[38px_1fr_auto] sm:items-center sm:gap-4 sm:px-5",
                         !isLast && "border-b border-border",
-                        lesson.available
-                          ? "transition-colors hover:bg-[var(--brand-soft)]/45"
-                          : "bg-muted/15",
+                        lesson.available ? accent.rowHover : "bg-muted/15",
                       )}
                     >
                       <div className="flex items-center gap-2 sm:block">
