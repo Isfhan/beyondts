@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -10,6 +11,7 @@ import {
 } from "lucide-react";
 import { HeroPreview } from "@/components/home/hero-preview";
 import { CodeCompare } from "@/components/code-compare";
+import { LanguageMark } from "@/components/language-mark";
 import { CountUp, Reveal } from "@/components/motion";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -38,6 +40,39 @@ const methodSteps = [
     title: "Learn why it works",
     description: "Learn the rule behind the difference, so the compiler errors make sense.",
     color: "var(--logo-rust)",
+  },
+];
+
+const ecosystemCards = [
+  {
+    language: "typescript" as const,
+    number: "01",
+    label: "TypeScript",
+    tag: "Your reference",
+    copy: "Types on top of JavaScript, shipped everywhere. This is the translation layer for everything that follows.",
+    photo: "/photos/silicon-chip.jpg",
+    alt: "Macro photograph of a silicon processor chip on a blue circuit board",
+    accent: "var(--logo-ts)",
+  },
+  {
+    language: "go" as const,
+    number: "02",
+    label: "Go",
+    tag: "Simple by design",
+    copy: "Explicit code, quick builds, and concurrency that stays readable when the service grows.",
+    photo: "/photos/network-cables.jpg",
+    alt: "Cyan fibre-optic cables plugged into a rack of network switches",
+    accent: "var(--logo-go)",
+  },
+  {
+    language: "rust" as const,
+    number: "03",
+    label: "Rust",
+    tag: "Precise by default",
+    copy: "Ownership, pattern matching, and zero-cost abstractions, checked before the code ever runs.",
+    photo: "/photos/precision-lens.jpg",
+    alt: "Close-up of a cinema camera lens with geared focus rings",
+    accent: "var(--logo-rust)",
   },
 ];
 
@@ -239,6 +274,84 @@ export default function HomePage() {
               </ol>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      <section className="border-b border-border">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+          <Reveal className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div>
+              <p className="kicker">Three ecosystems</p>
+              <h2 className="display mt-5 max-w-2xl text-[3.1rem] sm:text-[4rem]">
+                One idea. <span className="text-outline">Three</span> native homes.
+              </h2>
+            </div>
+            <p className="max-w-md text-[15.5px] leading-7 text-muted-foreground lg:max-w-xs lg:text-right">
+              Each language has a different centre of gravity. Learn the shape of
+              all three before you pick a favourite.
+            </p>
+          </Reveal>
+
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {ecosystemCards.map((card, index) => (
+              <Reveal key={card.language} delay={index * 80}>
+                <article className="group relative isolate overflow-hidden rounded-[var(--radius-card)] border border-border-strong bg-[var(--inverse)]">
+                  <div className="relative aspect-[4/5]">
+                    <Image
+                      src={card.photo}
+                      alt={card.alt}
+                      fill
+                      sizes="(min-width: 768px) 33vw, 100vw"
+                      className="object-cover brightness-110 grayscale transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                    <div
+                      className="absolute inset-0 mix-blend-color"
+                      style={{ backgroundColor: card.accent }}
+                      aria-hidden="true"
+                    />
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/10"
+                      aria-hidden="true"
+                    />
+                    <div className="absolute inset-0 flex flex-col justify-between p-5 text-white sm:p-6">
+                      <div className="flex items-start justify-between">
+                        <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-white/60">
+                          Plate {card.number}
+                        </span>
+                        <LanguageMark language={card.language} tone="onColor" size="lg" />
+                      </div>
+                      <div>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/60">
+                          {card.tag}
+                        </p>
+                        <h3 className="mt-2 font-display text-[2.1rem] font-semibold leading-none tracking-[-0.04em]">
+                          {card.label}
+                        </h3>
+                        <p className="mt-3 max-w-[19rem] text-[13.5px] leading-6 text-white/75">
+                          {card.copy}
+                        </p>
+                        <span
+                          className="mt-5 block h-[3px] w-9"
+                          style={{ backgroundColor: card.accent }}
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+
+          <p className="mt-4 text-right font-mono text-[10px] text-muted-foreground">
+            Photographs: Jimmy Chan, Brett Sayles, Pixabay ·{" "}
+            <a
+              href="https://www.pexels.com/license/"
+              className="underline decoration-border-strong underline-offset-2 transition-colors hover:text-foreground"
+            >
+              Pexels
+            </a>
+          </p>
         </div>
       </section>
 

@@ -11,6 +11,7 @@ import {
 import { CodeCompare } from "@/components/code-compare";
 import { ExerciseCard } from "@/components/lesson/exercise-card";
 import { LessonAiHelp } from "@/components/lesson/lesson-ai-help";
+import { LessonAudio } from "@/components/lesson/lesson-audio";
 import { LessonFooter } from "@/components/lesson/lesson-footer";
 import { LessonMobileContents, LessonSidebar } from "@/components/lesson/lesson-sidebar";
 import { ReadingProgress } from "@/components/lesson/reading-progress";
@@ -138,6 +139,7 @@ export default async function LessonPage({
                   <Clock className="size-3.5" />
                   {lesson.minutes} min
                 </span>
+                <LessonAudio title={lesson.title} description={lesson.description} />
               </div>
 
               <div className="panel relative mt-8 overflow-hidden rounded-[var(--radius-panel)] p-5 pt-7 sm:p-6 sm:pt-7">
@@ -204,7 +206,7 @@ export default async function LessonPage({
               <p className="mt-4 max-w-3xl text-[15px] leading-7 text-muted-foreground">
                 <InlineCode text={lesson.comparison.problem} />
               </p>
-              <div className="mt-6">
+              <div className="mt-6" data-audio-skip>
                 <CodeCompare comparison={lesson.comparison} />
               </div>
               {lesson.comparison.note ? (
@@ -387,7 +389,7 @@ function DifferenceCard({
         <LanguageMark language={language} />
         <div>
           <h3 className="text-[14.5px] font-semibold leading-tight">{title}</h3>
-          <p className="mt-0.5 text-[12px] text-muted-foreground">
+          <p className="mt-0.5 text-[12px] text-muted-foreground" data-audio-skip>
             {meta.label} idioms
           </p>
         </div>

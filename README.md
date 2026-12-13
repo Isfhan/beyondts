@@ -19,6 +19,8 @@ One concept. Three working programs. A reason for every line.
 
 <img src="docs/screenshots/home.png" alt="BeyondTS home page on a warm paper background. You know TypeScript. Now learn Go and Rust." width="100%" />
 
+<img src="docs/screenshots/ecosystems.png" alt="Three photographic plates: a silicon chip in TypeScript blue, fibre-optic cabling in Go cyan, and a geared cinema lens in Rust red." width="100%" />
+
 </div>
 
 ---
@@ -47,6 +49,8 @@ Every lesson puts the three programs in one row. The cards share a height, taken
 </table>
 
 A lesson also includes the place where the comparison stops, a short list of things to remember, an exercise with a hint, a three-question quiz, and copy-ready prompts for your own AI tool. Those prompts never leave your machine.
+
+Every lesson can read itself aloud. The **Listen** button in the lesson header uses your browser's built-in speech engine, with pause, resume, and stop. There are no audio files to download, and the narration never leaves the page.
 
 ---
 
@@ -154,8 +158,11 @@ This repo uses Bun only (`bun.lock`). Skip `npm install`, or you will grow a sec
 | :--- | :--- |
 | **App** | Next.js 16 (App Router) and React 19. Lesson pages are static. |
 | **Language** | TypeScript, strict |
-| **Look** | Tailwind CSS 4. Cool paper in the light theme, black in the dark theme. Color is reserved for TypeScript, Go, and Rust. Plus Jakarta Sans and JetBrains Mono. |
+| **Look** | Tailwind CSS 4. Warm gallery paper and near-black ink. TypeScript blue, Go cyan, and Rust red as solid blocks, never decoration. Bricolage Grotesque for display, Plus Jakarta Sans for text, JetBrains Mono for code. |
+| **Marks** | Official TypeScript, Go, and Rust glyphs from [Simple Icons](https://simpleicons.org/) (CC0), drawn inline |
+| **Photography** | Three Pexels photographs, duotoned in the language colours. Credits in [`docs/PHOTO-CREDITS.md`](docs/PHOTO-CREDITS.md). |
 | **Code color** | Shiki, rendered on the server for both themes |
+| **Audio** | Browser `speechSynthesis`, with no recorded assets |
 | **Pieces** | Lucide, `class-variance-authority`, `clsx`, `tailwind-merge` |
 | **Tools** | Bun 1.4, ESLint, `tsx` |
 | **Accounts** | None |
@@ -180,7 +187,7 @@ This repo uses Bun only (`bun.lock`). Skip `npm install`, or you will grow a sec
 ```text
 src/
 ├── app/
-│   ├── page.tsx                 # Home, with a live three-language preview
+│   ├── page.tsx                 # Home, with a live preview and photo plates
 │   ├── course/page.tsx          # Six modules, 34 lessons
 │   ├── dashboard/page.tsx       # Progress and profile backup
 │   ├── lessons/[slug]/page.tsx  # One static page per lesson
@@ -189,7 +196,8 @@ src/
 │   └── about/page.tsx           # How the lessons are taught
 ├── components/
 │   ├── code-comparison.tsx      # The three panels, steps, and full-screen view
-│   ├── lesson/                  # Quiz, exercise, prompts, sidebar
+│   ├── language-logo.tsx        # Official inline SVG marks
+│   ├── lesson/                  # Quiz, exercise, prompts, sidebar, audio
 │   ├── course/                  # Curriculum and progress
 │   └── dashboard/               # Progress and profile import / export
 ├── content/
@@ -221,6 +229,6 @@ bun run validate:examples && bun run build
 
 ## Notes
 
-Language names and marks belong to their owners. BeyondTS is not affiliated with Microsoft, the Go team, or the Rust Foundation.
+Language names and marks belong to their owners. BeyondTS is not affiliated with Microsoft, the Go team, or the Rust Foundation. The marks come from Simple Icons under CC0; the home-page photographs come from Pexels, with sources recorded in [`docs/PHOTO-CREDITS.md`](docs/PHOTO-CREDITS.md).
 
 Lessons do not pretend every idea maps one-to-one. Each one says where the comparison stops.
