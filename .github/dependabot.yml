@@ -1,0 +1,20 @@
+version: 2
+updates:
+  # npm/bun dependencies: weekly, minor and patch updates grouped into one PR.
+  - package-ecosystem: "bun"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+
+  # Keep the pinned GitHub Actions SHAs up to date.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
