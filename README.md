@@ -19,8 +19,6 @@ One concept. Three working programs. A reason for every line.
 
 <img src="docs/screenshots/home.png" alt="BeyondTS home page on a warm paper background. You know TypeScript. Now learn Go and Rust." width="100%" />
 
-<img src="docs/screenshots/ecosystems.png" alt="Three photographic plates: a silicon chip in TypeScript blue, fibre-optic cabling in Go cyan, and a geared cinema lens in Rust red." width="100%" />
-
 </div>
 
 ---
@@ -160,7 +158,6 @@ This repo uses Bun only (`bun.lock`). Skip `npm install`, or you will grow a sec
 | **Language** | TypeScript, strict |
 | **Look** | Tailwind CSS 4. Warm gallery paper and near-black ink. TypeScript blue, Go cyan, and Rust red as solid blocks, never decoration. Bricolage Grotesque for display, Plus Jakarta Sans for text, JetBrains Mono for code. |
 | **Marks** | Official TypeScript, Go, and Rust glyphs from [Simple Icons](https://simpleicons.org/) (CC0), drawn inline |
-| **Photography** | Three Pexels photographs, duotoned in the language colours. Credits in [`docs/PHOTO-CREDITS.md`](docs/PHOTO-CREDITS.md). |
 | **Code color** | Shiki, rendered on the server for both themes |
 | **Audio** | Browser `speechSynthesis`, with no recorded assets |
 | **Pieces** | Lucide, `class-variance-authority`, `clsx`, `tailwind-merge` |
@@ -187,7 +184,7 @@ This repo uses Bun only (`bun.lock`). Skip `npm install`, or you will grow a sec
 ```text
 src/
 ├── app/
-│   ├── page.tsx                 # Home, with a live preview and photo plates
+│   ├── page.tsx                 # Home, with a live three-language preview
 │   ├── course/page.tsx          # Six modules, 34 lessons
 │   ├── dashboard/page.tsx       # Progress and profile backup
 │   ├── lessons/[slug]/page.tsx  # One static page per lesson
@@ -229,6 +226,6 @@ bun run validate:examples && bun run build
 
 ## Notes
 
-Language names and marks belong to their owners. BeyondTS is not affiliated with Microsoft, the Go team, or the Rust Foundation. The marks come from Simple Icons under CC0; the home-page photographs come from Pexels, with sources recorded in [`docs/PHOTO-CREDITS.md`](docs/PHOTO-CREDITS.md).
+Language names and marks belong to their owners. BeyondTS is not affiliated with Microsoft, the Go team, or the Rust Foundation. The marks come from Simple Icons under CC0.
 
 Lessons do not pretend every idea maps one-to-one. Each one says where the comparison stops.
