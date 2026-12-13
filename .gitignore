@@ -49,3 +49,6 @@ next-env.d.ts
 /screenshots
 /.audit
 quiz-spacing-check.mjs
+
+# cloudflare build output
+/.cloudflare
