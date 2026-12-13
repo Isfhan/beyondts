@@ -18,7 +18,7 @@ export default function CoursePage() {
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <div className="grid gap-10 lg:grid-cols-[1fr_360px] lg:items-start lg:gap-16">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_360px] lg:items-start lg:gap-16">
             <div className="reveal">
               <p className="kicker">Curriculum</p>
               <h1 className="display mt-4 max-w-2xl text-[2.9rem] sm:text-[3.8rem] lg:text-[4.1rem]">

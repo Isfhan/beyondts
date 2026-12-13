@@ -56,7 +56,7 @@ export function SectionRail() {
       <span className="hidden shrink-0 text-[12px] text-muted-foreground sm:inline">
         In this lesson
       </span>
-      <div className="flex min-w-0 items-center gap-1 overflow-x-auto py-0.5">
+      <div className="flex min-w-0 items-center gap-1 overflow-x-auto py-0.5 [-ms-overflow-style:none] [mask-image:linear-gradient(to_right,black_82%,transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:[mask-image:none]">
         {LESSON_SECTIONS.map((section) => {
           const isActive = section.id === active;
           return (

@@ -168,9 +168,14 @@ export function DashboardContent() {
           {nextLesson ? (
             <div className="relative mt-7">
               <div className="flex items-center gap-2 font-mono text-[11px] text-[var(--inverse-muted)]">
-                <span>Lesson {String(nextLesson.number).padStart(2, "0")}</span>
-                <span className="size-1 rounded-full bg-[var(--logo-go)]" aria-hidden="true" />
-                <span>{nextModule?.title}</span>
+                <span className="whitespace-nowrap">
+                  Lesson {String(nextLesson.number).padStart(2, "0")}
+                </span>
+                <span
+                  className="size-1 shrink-0 rounded-full bg-[var(--logo-go)]"
+                  aria-hidden="true"
+                />
+                <span className="min-w-0">{nextModule?.title}</span>
               </div>
               <h2 className="mt-3 text-balance font-display text-[27px] font-semibold leading-[1.08] tracking-[-0.035em]">
                 {nextLesson.title}
@@ -207,7 +212,7 @@ export function DashboardContent() {
         </section>
       </div>
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_300px]">
+      <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_300px]">
         <Reveal as="section">
           <div className="flex items-end justify-between gap-4">
             <div>

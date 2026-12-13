@@ -66,8 +66,8 @@ export function CourseProgressSummary() {
           </div>
         </div>
 
-        <div className="mt-5 flex items-center justify-between gap-3 border-t border-[var(--inverse-border)] pt-4">
-          <div className="min-w-0">
+        <div className="mt-5 flex flex-col items-start gap-3 border-t border-[var(--inverse-border)] pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="w-full min-w-0 sm:w-auto">
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--inverse-muted)]">
               {completedAvailable.length === availableLessons.length ? "Review" : "Up next"}
             </p>
@@ -80,7 +80,7 @@ export function CourseProgressSummary() {
           {nextLesson ? (
             <Link
               href={`/lessons/${nextLesson.slug}`}
-              className="press inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[var(--inverse-foreground)] px-4 text-[12.5px] font-semibold text-[var(--inverse)]"
+              className="press inline-flex h-9 w-full shrink-0 items-center justify-center gap-1.5 rounded-full bg-[var(--inverse-foreground)] px-4 text-[12.5px] font-semibold text-[var(--inverse)] sm:w-auto"
             >
               Continue
               <ArrowRight className="size-3.5" />

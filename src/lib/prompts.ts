@@ -234,7 +234,7 @@ ${guardrails}`;
 
 Teach me this topic in simple words: ${subject}${codeContext}
 
-Start with the TypeScript idea I know. Then show Go and Rust versions that follow each language&apos;s style. Explain:
+Start with the TypeScript idea I know. Then show Go and Rust versions that follow each language's style. Explain:
 1. What changes in Go.
 2. What changes in Rust.
 3. Why each language works this way.
