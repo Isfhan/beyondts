@@ -17,7 +17,7 @@ One concept. Three working programs. A reason for every line.
 
 <br />
 
-<img src="docs/screenshots/home.png" alt="BeyondTS home page on a warm paper background. You know TypeScript. Now learn Go and Rust." width="100%" />
+<img src="docs/screenshots/home.png" alt="BeyondTS home page on a near-black background in the dark theme. You know TypeScript. Now learn Go and Rust." width="100%" />
 
 </div>
 
@@ -25,7 +25,7 @@ One concept. Three working programs. A reason for every line.
 
 ## The same program, three ways
 
-<img src="docs/screenshots/lesson.png" alt="A BeyondTS lesson with TypeScript, Go, and Rust side by side. Go and Rust include a stepped explanation under the code." width="100%" />
+<img src="docs/screenshots/lesson.png" alt="A BeyondTS lesson in the dark theme, with TypeScript, Go, and Rust side by side. Go and Rust include a stepped explanation under the code." width="100%" />
 
 Every lesson puts the three programs in one row. The cards share a height, taken from the tallest sample, so a shorter TypeScript example does not collapse the row. Go and Rust carry a stepped explanation: pick a line, or move to the next step, and read why it is there. A second line says what TypeScript does instead. The output under each program is the output of a real run.
 
@@ -54,7 +54,7 @@ Every lesson can read itself aloud. The **Listen** button in the lesson header u
 
 ## The course
 
-<img src="docs/screenshots/course.png" alt="The BeyondTS course page. All 34 lessons are ready, and the first module is marked complete." width="100%" />
+<img src="docs/screenshots/course.png" alt="The BeyondTS course page in the dark theme. All 34 lessons are ready, and the first module is marked complete." width="100%" />
 
 Six modules. Thirty-four lessons. One hundred and two examples. All of them are ready.
 
@@ -111,7 +111,7 @@ Six modules. Thirty-four lessons. One hundred and two examples. All of them are 
 
 ## Your progress stays in the browser
 
-<img src="docs/screenshots/dashboard.png" alt="The BeyondTS dashboard, with 8 of 34 lessons complete and the next lesson ready to open." width="100%" />
+<img src="docs/screenshots/dashboard.png" alt="The BeyondTS dashboard in the dark theme, with 8 of 34 lessons complete and the next lesson ready to open." width="100%" />
 
 There is no account and no server-side profile. Completed lessons, your focus (Go, Rust, or both), quiz answers, and exercise notes live in `localStorage`. From the dashboard you can download a `beyondts-profile` JSON file and open it on another computer.
 
