@@ -11,6 +11,7 @@ One concept. Three working programs. A reason for every line.
 [![Live site](https://img.shields.io/badge/live-beyondts.pages.dev-F38020?style=flat-square&logo=cloudflarepages&logoColor=white)](https://beyondts.pages.dev)
 [![Build and deploy](https://img.shields.io/github/actions/workflow/status/Isfhan/beyondts/deploy.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=deploy)](https://github.com/Isfhan/beyondts/actions/workflows/deploy.yml)
 [![Lessons](https://img.shields.io/badge/lessons-34-111111?style=flat-square)](https://beyondts.pages.dev/course)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-D22128?style=flat-square&logo=apache&logoColor=white)](LICENSE)
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
@@ -257,3 +258,9 @@ bun run validate:examples && bun run build
 Language names and marks belong to their owners. BeyondTS is not affiliated with Microsoft, the Go team, or the Rust Foundation. The marks come from Simple Icons under CC0.
 
 Lessons do not pretend every idea maps one-to-one. Each one says where the comparison stops.
+
+---
+
+## License
+
+[Apache License 2.0](LICENSE). You can use, change, and share the code and lessons, including commercially. Keep the license and copyright notice, and say what you changed.
