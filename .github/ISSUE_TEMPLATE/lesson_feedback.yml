@@ -1,0 +1,29 @@
+name: Lesson feedback
+description: A wrong example, an unclear explanation, or an idea for a lesson.
+labels: ["lesson"]
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson
+      description: The lesson's URL or title. Leave empty for a new lesson idea.
+      placeholder: https://beyondts.pages.dev/lessons/ownership-and-borrowing
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - TypeScript
+        - Go
+        - Rust
+        - More than one
+        - Not about code
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What should change
+      description: Quote the line or explanation, and say what is wrong or missing.
+    validations:
+      required: true
