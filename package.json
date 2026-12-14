@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "bunx wrangler@4.173.1 pages dev out",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "validate:examples": "tsx scripts/validate-examples.ts"
