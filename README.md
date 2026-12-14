@@ -6,6 +6,12 @@
 
 One concept. Three working programs. A reason for every line.
 
+### [Open the live site → beyondts.pages.dev](https://beyondts.pages.dev)
+
+[![Live site](https://img.shields.io/badge/live-beyondts.pages.dev-F38020?style=flat-square&logo=cloudflarepages&logoColor=white)](https://beyondts.pages.dev)
+[![Build and deploy](https://img.shields.io/github/actions/workflow/status/Isfhan/beyondts/deploy.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=deploy)](https://github.com/Isfhan/beyondts/actions/workflows/deploy.yml)
+[![Lessons](https://img.shields.io/badge/lessons-34-111111?style=flat-square)](https://beyondts.pages.dev/course)
+
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -13,7 +19,7 @@ One concept. Three working programs. A reason for every line.
 [![Rust](https://img.shields.io/badge/Rust-E43717?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![Bun](https://img.shields.io/badge/Bun-1.4-FBF0DF?style=flat-square&logo=bun&logoColor=000000)](https://bun.sh/)
 
-[The comparison](#the-same-program-three-ways) · [The course](#the-course) · [Run it](#run-it) · [Checked code](#checked-code)
+[Live site](https://beyondts.pages.dev) · [The comparison](#the-same-program-three-ways) · [The course](#the-course) · [Run it](#run-it) · [Deploy](#deploy) · [Checked code](#checked-code)
 
 <br />
 
@@ -142,11 +148,32 @@ This repo uses Bun only (`bun.lock`). Skip `npm install`, or you will grow a sec
 | Command | What it does |
 | :--- | :--- |
 | `bun run dev` | Start the app |
-| `bun run build` | Production build, with every lesson page generated |
-| `bun run start` | Serve that build |
+| `bun run build` | Static export to `out/`, with every lesson page generated |
+| `bun run start` | Serve `out/` locally the way Cloudflare Pages does, headers included |
 | `bun run lint` | ESLint |
 | `bun run typecheck` | Strict `tsc --noEmit` |
 | `bun run validate:examples` | Compile, run, and check all 102 examples |
+
+---
+
+## Deploy
+
+The site is a static export served from [Cloudflare Pages](https://pages.cloudflare.com/) at **[beyondts.pages.dev](https://beyondts.pages.dev)**. No server, no database.
+
+Every push and pull request runs lint, typecheck, and build in [GitHub Actions](.github/workflows/deploy.yml). Only a push to `main` deploys. The Cloudflare token lives in the `production` environment, which only `main` can use, and it can only deploy Pages.
+
+| Piece | Where |
+| :--- | :--- |
+| Workflow | [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) |
+| Security headers and CSP | [`public/_headers`](public/_headers) |
+| Dependency updates | Dependabot, weekly ([`.github/dependabot.yml`](.github/dependabot.yml)) |
+
+To deploy by hand instead:
+
+```bash
+bun run build
+bunx wrangler pages deploy out --project-name beyondts --branch main
+```
 
 ---
 
@@ -154,7 +181,8 @@ This repo uses Bun only (`bun.lock`). Skip `npm install`, or you will grow a sec
 
 | | |
 | :--- | :--- |
-| **App** | Next.js 16 (App Router) and React 19. Lesson pages are static. |
+| **App** | Next.js 16 (App Router) and React 19, exported as static HTML |
+| **Hosting** | Cloudflare Pages, deployed from GitHub Actions |
 | **Language** | TypeScript, strict |
 | **Look** | Tailwind CSS 4. Warm gallery paper and near-black ink. TypeScript blue, Go cyan, and Rust red as solid blocks, never decoration. Bricolage Grotesque for display, Plus Jakarta Sans for text, JetBrains Mono for code. |
 | **Marks** | Official TypeScript, Go, and Rust glyphs from [Simple Icons](https://simpleicons.org/) (CC0), drawn inline |
